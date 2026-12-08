@@ -1,12 +1,12 @@
 .lumi-spotlight { padding:0; border:none; border-radius:0; background:transparent; color:var(--mui-primary-main); max-width:100%; }
 .lumi-spotlight::backdrop { background:transparent; }
 .lumi-spotlight svg { display:block; }
-.lumi-spotlight-panel { position:relative; box-sizing:border-box; padding:8px 16px 16px; border:none; box-shadow:var(--mui-elevation-3); border-radius:var(--mui-radius-dialog); background:var(--mui-surface-raised); color:var(--mui-text); font-size:13px; }
+.lumi-spotlight-panel { position:relative; box-sizing:border-box; padding:8px 16px 16px; border:none; box-shadow:var(--mui-elevation-3); border-radius:var(--mui-radius-dialog); background:var(--mui-surface-raised); color:var(--mui-text); font-size: var(--mui-font-13); }
 .lumi-spotlight-header { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
 .lumi-spotlight-heading { display:flex; flex-direction:column; gap:0; }
-.lumi-spotlight-heading strong { font-size:14px; font-weight:600; }
-.lumi-spotlight-header p { margin:0; font-size:12px; color:var(--mui-text-secondary); }
-.lumi-spotlight button { box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; min-height:44px; height:44px; border:0; padding:8px 12px; font-size:13px; overflow:clip; }
+.lumi-spotlight-heading strong { font-size: var(--mui-font-14); font-weight:600; }
+.lumi-spotlight-header p { margin:0; font-size: var(--mui-font-12); color:var(--mui-text-secondary); }
+.lumi-spotlight button { box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; min-height:44px; height:44px; border:0; padding:8px 12px; font-size: var(--mui-font-13); overflow:clip; }
 .lumi-spotlight button span { display:block; margin:0; }
 .lumi-spotlight .lumi-spotlight-close { width:44px; height:44px; padding:10px; }
 .lumi-spotlight-actions { display:flex; align-items:center; gap:12px; margin-top:8px; }

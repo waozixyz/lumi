@@ -1,3 +1,5 @@
+import {systemTheme} from "../../modules/mui/system";
+const appearance=systemTheme();
 import "../../modules/mui";
 import "./app.css";
 import {signal,readData,writeData} from "ziran";
@@ -17,7 +19,7 @@ function setLocale(value:string) {
   for(let i=0;i<languageCodes.length;i++) if(String(i)===value) {locale.value=i;writeData("lumi","language",i);return;}
 }
 export function App() {
-  return <main className="mui lumi-app" lang={languageCodes[locale.value]} dir={languageDirections[locale.value]}>
+  return <main className={appearance.className()+" lumi-app"} style={appearance.style()} onFrame={appearance.frame} lang={languageCodes[locale.value]} dir={languageDirections[locale.value]}>
     <header className="lumi-app-header"><h1>Lumi</h1>
       <select id="lumi-language" aria-label={t(locale.value,"language_label")} value={String(locale.value)} onChange={setLocale}>
         {languageNames.map((name,index)=><option key={languageCodes[index]} value={String(index)} lang={languageCodes[index]} dir={languageDirections[index]}>{name}</option>)}
@@ -36,4 +38,4 @@ export function App() {
       onPrevious={tour.previous} onNext={tour.next} onClose={()=>{tour.dismiss();}}/>
   </main>;
 }
-export default <window title="Lumi" w={700} h={800} bg="#fafafa"><App/></window>;
+export default <window title="Lumi" w={700} h={800} bg={appearance.result.value.state==="ready"?appearance.result.value.theme.colors.window:undefined}><App/></window>;
