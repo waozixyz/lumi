@@ -1,27 +1,79 @@
-import {Spotlight} from "./spotlight";
-import type {Element} from "ziran";
+import { Spotlight } from "./spotlight";
+import type { Element } from "ziran";
 
 export interface GuideLabels {
-  previous:()=>string;next:()=>string;finish:()=>string;close:()=>string;
-  progress:(current:number,total:number)=>string;
+  previous: () => string;
+  next: () => string;
+  finish: () => string;
+  close: () => string;
+  progress: (current: number, total: number) => string;
 }
+
 export interface GuideProps {
-  id:string;open:()=>boolean;anchor:()=>string;text:()=>string;
-  index:()=>number;count:number;labels:GuideLabels;
-  shape?:()=>"pill"|"rounded";
-  onPrevious:()=>void;onNext:()=>void;onClose:()=>void;
+  id: string;
+  open: () => boolean;
+  anchor: () => string;
+  text: () => string;
+  index: () => number;
+  count: number;
+  labels: GuideLabels;
+  shape?: () => "pill" | "rounded";
+  onPrevious: () => void;
+  onNext: () => void;
+  onClose: () => void;
 }
-function Arrow(props:{back?:boolean}):Element {
-  return <svg width={20} height={20} viewBox="0 0 24 24" aria-hidden={true}>
-    <path d={props.back?"M19 12L5 12M12 5L5 12L12 19":"M5 12L19 12M12 5L19 12L12 19"} fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>;
+
+function Arrow(props: { back?: boolean }): Element {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" aria-hidden={true}>
+      <path
+        d={props.back ? "M19 12L5 12M12 5L5 12L12 19" : "M5 12L19 12M12 5L19 12L12 19"}
+        fill="none"
+        stroke="currentColor"
+        stroke-width={2}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
 }
-export function Guide(props:GuideProps):Element {
-  return <Spotlight id={props.id} open={props.open} anchor={props.anchor} text={props.text} shape={props.shape}
-    label={()=>"Lumi"} progress={()=>props.labels.progress(props.index()+1,props.count)}
-    previousLabel={props.labels.previous} nextLabel={()=>props.index()===props.count-1?props.labels.finish():props.labels.next()}
-    closeLabel={props.labels.close} hasPrevious={()=>props.index()>0}
-    previousIcon={<Arrow back/>} nextIcon={<div when={props.index()<props.count-1}><Arrow/></div>}
-    closeIcon={<svg width={24} height={24} viewBox="0 0 24 24" aria-hidden={true}><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round"/></svg>}
-    onPrevious={props.onPrevious} onNext={props.onNext} onClose={props.onClose}/>;
+
+export function Guide(props: GuideProps): Element {
+  return (
+    <Spotlight
+      id={props.id}
+      open={props.open}
+      anchor={props.anchor}
+      text={props.text}
+      shape={props.shape}
+      label={() => "Lumi"}
+      progress={() => props.labels.progress(props.index() + 1, props.count)}
+      previousLabel={props.labels.previous}
+      nextLabel={() =>
+        props.index() === props.count - 1 ? props.labels.finish() : props.labels.next()
+      }
+      closeLabel={props.labels.close}
+      hasPrevious={() => props.index() > 0}
+      previousIcon={<Arrow back />}
+      nextIcon={
+        <div when={props.index() < props.count - 1}>
+          <Arrow />
+        </div>
+      }
+      closeIcon={
+        <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden={true}>
+          <path
+            d="M6 6L18 18M18 6L6 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width={2}
+            stroke-linecap="round"
+          />
+        </svg>
+      }
+      onPrevious={props.onPrevious}
+      onNext={props.onNext}
+      onClose={props.onClose}
+    />
+  );
 }

@@ -2,7 +2,7 @@
 
 Lumi is a standalone guide app and an embeddable guide implementation for Ziran apps.
 It lives in the independent [Lumi repository](https://git.waozi.xyz/waozi/lumi).
-The canonical checkout is `apps/lumi` beside the host apps in the Ziran SDK.
+The canonical checkout is `apps/waozi/lumi` beside the host apps in the Ziran SDK.
 Habits imports the same guide implementation used by Lumi itself.
 
 `guide/tour.ts` owns progression, replay, dismissal and owner-scope invalidation.
@@ -27,7 +27,7 @@ Its 109 exposed language catalogs have complete key coverage; new prose uses
 machine translations and still needs native-speaker review.
 
 ```tsx
-import "../../modules/mui";
+import "../../../modules/mui";
 import {createTour} from "../lumi/guide/tour";
 import {Guide} from "../lumi/guide/view";
 ```
@@ -40,8 +40,8 @@ From the enclosing SDK:
 
 ```sh
 npm run check:lumi
-./ziran build apps/lumi/lumi.tsx --target web -o build/lumi-web
-./ziran build apps/lumi/lumi.tsx --target native -o build/lumi
+./ziran build apps/waozi/lumi/lumi.tsx --target web -o build/lumi-web
+./ziran build apps/waozi/lumi/lumi.tsx --target native -o build/lumi
 ```
 
 Temporary local checks exercise the controller's completion failure and owner
