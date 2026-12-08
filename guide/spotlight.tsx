@@ -186,6 +186,7 @@ export function Spotlight(props: SpotlightProps): Element {
               width={(panelWidth() - 44) / 2}
               when={props.hasPrevious()}
               className="mui-tonal"
+              aria-label={props.previousLabel()}
               onClick={() => {
                 props.onPrevious();
                 return true;
@@ -200,6 +201,7 @@ export function Spotlight(props: SpotlightProps): Element {
               id={`${props.id}-next`}
               width={(panelWidth() - 44) / 2}
               className="lumi-spotlight-next mui-filled"
+              aria-label={props.nextLabel()}
               autoFocus={true}
               onClick={() => {
                 props.onNext();

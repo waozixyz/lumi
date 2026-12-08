@@ -32,9 +32,10 @@
 .lumi-spotlight-heading {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 3px;
 }
 .lumi-spotlight-heading strong {
+  display: block;
   font-size: var(--mui-font-14);
   font-weight: 600;
 }
