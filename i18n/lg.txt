@@ -1,0 +1,11 @@
+language_label|Olulimi
+guide_title|Obulagirizi
+back_button|Okudda emabega
+next_button|Ekiddako
+close_button|Ggalawo
+tutorial_step_progress|Omutendera %d gwa %d
+welcome|Mwaniriziddwa mu Lumi
+introduction|Lumi ekulungamya mu apps zo, omutendera gumu ku gumu. Buli app egaba guide yaayo, nga erina ebikulu bye bimu ebitegeerekeka obulungi n’ebifuga.
+replay_title|Noonyereza ku sipiidi yo
+replay_help|Genda mu maaso oba emabega ng’oyita mu kiragiro, kiggale oba ddamu okuzannya buli lw’oyagala. Okuddamu okuzannya guide kikuuma data ya app yo.
+language_help|Londa olulimi lwo wano. Ekiwandiiko ekilungamya kigoberera olulimi olulondeddwa mu pulogulaamu yaakyo ey’okukyaza.

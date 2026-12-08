@@ -1,0 +1,11 @@
+language_label|语言
+guide_title|指南
+back_button|返回
+next_button|下一步
+close_button|关闭
+tutorial_step_progress|步骤 %d / %d
+welcome|欢迎来到绿米
+introduction|Lumi 一次一步地引导您完成应用程序。每个应用程序都提供自己的指南，具有相同的清晰亮点和控件。
+replay_title|按照自己的节奏探索
+replay_help|在指南中向前或向后移动、关闭它或随时重播它。重播指南会保留您的应用程序数据。
+language_help|在此选择您的语言。指南文本遵循其主机应用程序中选择的语言。

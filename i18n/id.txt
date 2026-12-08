@@ -1,0 +1,11 @@
+language_label|Bahasa
+guide_title|Panduan
+back_button|Kembali
+next_button|Selanjutnya
+close_button|Tutup
+tutorial_step_progress|Langkah %d dari %d
+welcome|Selamat datang di Lumi
+introduction|Lumi memandu Anda melalui aplikasi, selangkah demi selangkah. Setiap aplikasi menyediakan panduannya sendiri, dengan sorotan dan kontrol yang sama jelasnya.
+replay_title|Jelajahi sesuai keinginan Anda
+replay_help|Bergerak maju atau mundur melalui panduan, tutup, atau putar ulang kapan pun Anda mau. Memutar ulang panduan akan menyimpan data aplikasi Anda.
+language_help|Pilih bahasa Anda di sini. Teks panduan mengikuti bahasa yang dipilih di aplikasi hostnya.

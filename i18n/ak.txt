@@ -1,0 +1,11 @@
+language_label|Kasa a wɔde di dwuma
+guide_title|Akwankyerɛ
+back_button|Akyi
+next_button|Nea edi hɔ
+close_button|To mu
+tutorial_step_progress|Anamɔn %d a ɛwɔ %d mu
+welcome|Yɛma wo akwaaba ba Lumi
+introduction|Lumi kyerɛ wo kwan wɔ wo apps mu, anammɔn biako biara. App biara de n’ankasa akwankyerɛ ma, a nsɛntitiriw ne nea wɔde di dwuma pefee koro no ara ka ho.
+replay_title|Hwehwɛ mu wɔ w’ankasa wo ahoɔhare so
+replay_help|Fa akwankyerɛ bi so kɔ w’anim anaa san w’akyi, to mu, anaa san bɔ bere biara a wopɛ. Sɛ wosan bɔ akwankyerɛ bi a, ɛma wo app data no kɔ so tra hɔ.
+language_help|Paw wo kasa wɔ ha. Guide text di kasa a wɔapaw wɔ ne host app no ​​mu akyi.

@@ -1,0 +1,11 @@
+language_label|Wiemɔ
+guide_title|Gbɛtsɔɔmɔ
+back_button|Sɛɛ
+next_button|Nɔ ni nyiɛ sɛɛ
+close_button|Gbalamɔ
+tutorial_step_progress|Gbɛ %d kɛjɛ %d
+welcome|Wɔhereɔ bo kɛbaa Lumi
+introduction|Lumi kudɔɔ bo kɛtsɔɔ o-apps lɛ amli, gbɛ kome nɔ kome. App fɛɛ app kɛ lɛ diɛŋtsɛ egbɛtsɔɔmɔ haa, ni eyɛ nibii ni yɔɔ faŋŋ kɛ nibii ni akudɔɔ lɛ nɔŋŋ.
+replay_title|Kwɛmɔ mli yɛ bo diɛŋtsɛ ohe oyaiyeli naa
+replay_help|Yaa hiɛ loo sɛɛ kɛtsɔ gbɛtsɔɔmɔ ko nɔ, ŋamɔ, loo tswaa lɛ ekoŋŋ be fɛɛ be ni osumɔɔ. Gbɛtsɔɔmɔ ni oootswa ekoŋŋ lɛ haa o-app lɛ mli saji lɛ hiɔ shi.
+language_help|Halamɔ owiemɔ yɛ biɛ. Gbɛtsɔɔmɔ niŋmaa lɛ nyiɛɔ wiemɔ ni ahala yɛ e-host app lɛ mli lɛ sɛɛ.

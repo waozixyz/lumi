@@ -1,0 +1,11 @@
+language_label|Keel
+guide_title|Juhend
+back_button|Tagasi
+next_button|Edasi
+close_button|Sule
+tutorial_step_progress|Samm %d/%d
+welcome|Tere tulemast Lumisse
+introduction|Lumi juhendab teid sammhaaval teie rakendustes. Igal rakendusel on oma juhend, millel on samad selged esiletõstmised ja juhtelemendid.
+replay_title|Avastage omas tempos
+replay_help|Liikuge juhendis edasi või tagasi, sulgege see või esitage seda millal iganes soovite. Juhendi uuesti esitamine säilitab teie rakenduse andmed.
+language_help|Valige siin oma keel. Juhendi tekst järgib hostirakenduses valitud keelt.

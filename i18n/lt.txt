@@ -1,0 +1,11 @@
+language_label|Kalba
+guide_title|Vadovas
+back_button|Atgal
+next_button|Kitas
+close_button|Uždaryti
+tutorial_step_progress|%d veiksmas iš %d
+welcome|Sveiki atvykę į Lumi
+introduction|„Lumi“ padės jums naudoti programas po vieną žingsnį. Kiekviena programa pateikia savo vadovą su tais pačiais aiškiais akcentais ir valdikliais.
+replay_title|Naršykite savo tempu
+replay_help|Pereikite į priekį arba atgal per vadovą, uždarykite jį arba paleiskite jį, kai tik norite. Pakartotinai paleidus vadovą išsaugomi programos duomenys.
+language_help|Čia pasirinkite savo kalbą. Vadovo tekstas atitinka pagrindinėje programoje pasirinktą kalbą.

@@ -1,0 +1,11 @@
+language_label|Sprog
+guide_title|Vejledning
+back_button|Tilbage
+next_button|Næste
+close_button|Luk
+tutorial_step_progress|Trin %d af %d
+welcome|Velkommen til Lumi
+introduction|Lumi guider dig gennem dine apps, et trin ad gangen. Hver app leverer sin egen guide med de samme klare fremhævelser og kontroller.
+replay_title|Udforsk i dit eget tempo
+replay_help|Gå frem eller tilbage gennem en guide, luk den, eller afspil den igen, når du vil. Genafspilning af en guide bevarer dine appdata.
+language_help|Vælg dit sprog her. Vejledningstekst følger det sprog, der er valgt i dens værtsapp.

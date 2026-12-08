@@ -1,0 +1,11 @@
+language_label|Dil
+guide_title|Bələdçi
+back_button|Geri
+next_button|Sonrakı
+close_button|Bağlayın
+tutorial_step_progress|%d addımdan %d addım
+welcome|Lumi-yə xoş gəlmisiniz
+introduction|Lumi sizə hər dəfə bir addım olaraq proqramlarınızda bələdçilik edir. Hər bir proqram eyni aydın məqamlar və idarəetmə ilə öz bələdçisini təqdim edir.
+replay_title|Öz sürətinizlə araşdırın
+replay_help|Bələdçi vasitəsilə irəli və ya geri hərəkət edin, onu bağlayın və ya istədiyiniz zaman təkrar oxuyun. Bələdçini təkrar oxutmaq tətbiq məlumatlarınızı saxlayır.
+language_help|Burada dilinizi seçin. Bələdçi mətni host proqramında seçilmiş dili izləyir.

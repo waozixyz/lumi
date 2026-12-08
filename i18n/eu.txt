@@ -1,0 +1,11 @@
+language_label|Hizkuntza
+guide_title|Gida
+back_button|Atzera
+next_button|Hurrengoa
+close_button|Itxi
+tutorial_step_progress|%d/%d urratsa
+welcome|Ongi etorri Lumi-ra
+introduction|Lumi-k zure aplikazioetan zehar gidatzen zaitu, urratsez urrats. Aplikazio bakoitzak bere gida hornitzen du, aipamen eta kontrol argi berberekin.
+replay_title|Arakatu zure erritmoan
+replay_help|Mugitu aurrera edo atzera gida batetik, itxi edo errepikatu nahi duzunean. Gida bat errepikatuz gero, aplikazioaren datuak gordetzen dira.
+language_help|Aukeratu zure hizkuntza hemen. Gida-testuak bere ostalari-aplikazioan hautatutako hizkuntzari jarraitzen dio.

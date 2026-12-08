@@ -1,0 +1,11 @@
+language_label|Taal
+guide_title|Gids
+back_button|Werom
+next_button|Folgjende
+close_button|Slute
+tutorial_step_progress|Stap %d fan %d
+welcome|Welcome to Lumi
+introduction|Lumi liedt jo troch jo apps, ien stap foar ien. Elke app leveret in eigen gids, mei deselde dúdlike hichtepunten en kontrôles.
+replay_title|Ferkenne yn jo eigen tempo
+replay_help|Gean foarút of werom troch in gids, slute it, of spielje it opnij as jo wolle. It werjaan fan in gids hâldt jo appgegevens.
+language_help|Kies hjir dyn taal. Gidstekst folget de taal selekteare yn syn host-app.

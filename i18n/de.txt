@@ -1,0 +1,11 @@
+language_label|Sprache
+guide_title|Anleitung
+back_button|Zurück
+next_button|Weiter
+close_button|Schließen
+tutorial_step_progress|Schritt %d von %d
+welcome|Willkommen bei Lumi
+introduction|Lumi führt Sie Schritt für Schritt durch Ihre Apps. Jede App bietet ihren eigenen Leitfaden mit den gleichen klaren Markierungen und Steuerelementen.
+replay_title|Entdecken Sie in Ihrem eigenen Tempo
+replay_help|Navigieren Sie vorwärts oder rückwärts durch eine Anleitung, schließen Sie sie oder spielen Sie sie erneut ab, wann immer Sie möchten. Durch die Wiedergabe eines Leitfadens bleiben Ihre App-Daten erhalten.
+language_help|Wählen Sie hier Ihre Sprache. Der Anleitungstext richtet sich nach der in der Host-App ausgewählten Sprache.

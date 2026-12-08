@@ -1,0 +1,11 @@
+language_label|Olelo
+guide_title|alakai
+back_button|Ka hope
+next_button|A laila
+close_button|Pili
+tutorial_step_progress|Kaʻanuʻu %d o %d
+welcome|Welina mai iā Lumi
+introduction|Alakaʻi ʻo Lumi iā ʻoe ma kāu mau polokalamu, hoʻokahi kaʻina i ka manawa. Hāʻawi kēlā me kēia app i kāna alakaʻi ponoʻī, me nā mea koʻikoʻi like a me nā mana.
+replay_title|E ʻimi ma kāu wikiwiki
+replay_help|E neʻe i mua a i hope paha ma o ke alakaʻi, pani a hoʻokani hou iā ia i nā manawa āu e makemake ai. ʻO ka hoʻokani hou ʻana i kahi alakaʻi e mālama i kāu ʻikepili app.
+language_help|E koho i kāu ʻōlelo ma aneʻi. E hahai ana ka kikokikona alakaʻi i ka ʻōlelo i koho ʻia ma kāna polokalamu hoʻokipa.

@@ -1,0 +1,11 @@
+language_label|Leb
+guide_title|Lanyut
+back_button|Dok cen
+next_button|Ma lubo
+close_button|Ceng
+tutorial_step_progress|Tyelo %d me %d
+welcome|Wajolo i Lumi
+introduction|Lumi telo in i kin jami ma itiyo kwede, acel acel. Gin acel acel ma ki lwongo ni App miiyo pwony ne, ki jami ma nen maber ki jami ma ki tiyo kwede.
+replay_title|Yeny jami ma imito
+replay_help|Wot anyim onyo angec ki i gin ma nyutu piny, cego ne, onyo dwoko cen ka imito. dwoko cen gin ma nyutu piny ni gwoko ngec pa app ni.
+language_help|Yer leb ni kany. Coc ma ki nyutu lubo leb ma ki yero i app ma ki tiyo kwede.

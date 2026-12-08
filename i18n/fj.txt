@@ -1,0 +1,11 @@
+language_label|Vosa
+guide_title|iDusidusi
+back_button|Lesu tale
+next_button|Tarava
+close_button|Voleka
+tutorial_step_progress|Kalawa %d ni %d
+welcome|Vinaka vakalevu na Lumi .
+introduction|Lumi e dusimaki iko ena nomu apps, e dua na ikalawa ena dua na gauna. Na app yadua e vakarautaka na kena idusidusi, kei na veivakasama matata vata ga kei na kena lewa.
+replay_title|Vakasaqara ena nomu gauna .
+replay_help|Toso ki liu se lesu tale ena dua na idusidusi, sogota, se vakatagitaka tale ena gauna cava ga o vinakata. Na vakatagitaki tale ni dua na idusidusi e maroroya na nomu itukutuku ni app.
+language_help|Digia na nomu vosa eke. Na ivola ni idusidusi e muria na vosa e digitaki ena kena app ni mataivalu.

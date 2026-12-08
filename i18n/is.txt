@@ -1,0 +1,11 @@
+language_label|Tungumál
+guide_title|Leiðbeiningar
+back_button|Til baka
+next_button|Næst
+close_button|Loka
+tutorial_step_progress|Skref %d af %d
+welcome|Velkomin til Lumi
+introduction|Lumi leiðir þig í gegnum forritin þín, eitt skref í einu. Hvert app veitir sína eigin leiðarvísi, með sömu skýru hápunktunum og stjórntækjum.
+replay_title|Kannaðu á þínum eigin hraða
+replay_help|Farðu fram eða til baka í gegnum leiðarvísi, lokaðu honum eða spilaðu það aftur hvenær sem þú vilt. Með því að spila aftur leiðarvísi geymist forritagögnin þín.
+language_help|Veldu tungumál þitt hér. Leiðbeiningartexti fylgir tungumálinu sem valið er í hýsingarforritinu.

@@ -1,0 +1,11 @@
+language_label|Arunaka
+guide_title|Uñakipañataki
+back_button|Qhipa tuqiru
+next_button|Ukatxa
+close_button|Jist’antaña
+tutorial_step_progress|Paso %d ukax %d ukankiwa.
+welcome|Lumi ukarux walikpun jutapxtaxa
+introduction|Lumi ukax apps ukanakan irpxaruwayi, mä paso mä paso. Sapa app ukax guia ukaruw churaraki, pachpa qhana resaltados ukat controles ukanakampi.
+replay_title|Juman pachpa ritmoparjama yatxatañamawa
+replay_help|Mä guia tuqi nayrar sartañamawa jan ukax qhipäxaru, jist’antañamawa, jan ukax kunapachatix munkta ukhax wasitat anatañamawa. Mä guia ukar wasitat anatañax app ukan datos ukanakap imañataki.
+language_help|Aka chiqanx arunak ajlliñamawa. Guía qillqatax host app ukan ajllit arut arktatawa.

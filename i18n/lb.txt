@@ -1,0 +1,11 @@
+language_label|Sprooch
+guide_title|Guide
+back_button|Zréck
+next_button|nächst
+close_button|Zoumaachen
+tutorial_step_progress|Schrëtt %d vun %d
+welcome|Wëllkomm zu Lumi
+introduction|Lumi guidéiert Iech duerch Är Apps, ee Schrëtt gläichzäiteg. All App liwwert säin eegene Guide, mat deemselwechte kloeren Highlights a Kontrollen.
+replay_title|Entdeckt an Ärem eegene Tempo
+replay_help|Beweegt no vir oder zréck duerch e Guide, maacht et zou oder spillt et erëm wann Dir wëllt. Replaying engem Guide hält Är App Daten.
+language_help|Wielt Är Sprooch hei. Guide Text follegt d'Sprooch, déi a senger Host App gewielt gëtt.

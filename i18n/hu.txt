@@ -1,0 +1,11 @@
+language_label|Nyelv
+guide_title|Útmutató
+back_button|Vissza
+next_button|Következő
+close_button|Bezárás
+tutorial_step_progress|%d/%d. lépés
+welcome|Üdvözöljük a Lumiban
+introduction|A Lumi lépésről lépésre végigvezeti az alkalmazásain. Minden alkalmazásnak saját útmutatója van, ugyanazokkal a világos kiemelésekkel és vezérlőkkel.
+replay_title|Fedezze fel a saját tempójában
+replay_help|Mozogjon előre vagy hátra a segédvonalon, zárja be, vagy játssza le újra, amikor csak akarja. Az útmutató újrajátszása megőrzi az alkalmazás adatait.
+language_help|Válassza ki a nyelvet itt. Az útmutató szövege követi a gazdagép alkalmazásában kiválasztott nyelvet.

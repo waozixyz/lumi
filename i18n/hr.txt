@@ -1,0 +1,11 @@
+language_label|Jezik
+guide_title|Vodič
+back_button|Natrag
+next_button|Dalje
+close_button|Zatvori
+tutorial_step_progress|Korak %d od %d
+welcome|Dobro došli u Lumi
+introduction|Lumi vas vodi kroz vaše aplikacije, korak po korak. Svaka aplikacija nudi vlastiti vodič, s istim jasnim isticanjima i kontrolama.
+replay_title|Istražujte vlastitim tempom
+replay_help|Pomičite se naprijed ili natrag kroz vodič, zatvorite ga ili ponovno reproducirajte kad god želite. Ponovno reproduciranje vodiča čuva podatke vaše aplikacije.
+language_help|Ovdje odaberite svoj jezik. Tekst vodiča slijedi jezik odabran u glavnoj aplikaciji.

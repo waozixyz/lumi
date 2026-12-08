@@ -1,0 +1,11 @@
+language_label|Bahasa .
+guide_title|Panduan .
+back_button|Mulak .
+next_button|Na mangihut .
+close_button|Tutup .
+tutorial_step_progress|Langkah %d sian %d
+welcome|Selamat datang di Lumi .
+introduction|Lumi manogunogu hamu marhite aplikasimuna, sada langkah tu sada tingki. Ganup aplikasi mangalehon panduan na, jala sarupa do sorotan dohot kontrol na tangkas.
+replay_title|Jelajahi ma hombar tu lomo ni roham .
+replay_help|Maju manang tu pudi marhite sada panduan, tutup, manang putar ma muse manang sadihari pe lomo roham. Molo diputar hamu muse sada panduan, boi ma disimpan data ni aplikasimuna.
+language_help|Pillit ma bahasamuna dison. Teks panduan mangihuthon bahasa na dipillit di aplikasi hostna.

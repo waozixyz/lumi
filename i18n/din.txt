@@ -1,0 +1,11 @@
+language_label|Thoŋ
+guide_title|Kë ye kɔc nyuɔ̈ɔ̈th
+back_button|Dhuk ciëën
+next_button|Kë bɔ̈
+close_button|Thiök
+tutorial_step_progress|Këk %d ë %d
+welcome|Yïn acï bɛ̈n Lumi
+introduction|Lumi ee yïn ya nyuɔ̈ɔ̈th në apps yiic, dhöl tök në thaa tökic. App ëbɛ̈n ee lööŋken ë thäätken bɛ̈i, ke nɔŋ kä thöŋ ë thäät ë thäät ku kä ye keek mac.
+replay_title|Tïŋ ë dhöldu yic .
+replay_help|Lɔ tueŋ ka dhuk ciëën në dhöl ë gël yic, thiök ë yeen, ka dhuk ë yeen ë thää wïc yïn ye. Replay de guide ee wël ke app du tɔ̈ɔ̈u.
+language_help|Kuany thoŋdu ë tɛ̈n. Wël ë gɛ̈tgɛ̈t aye thoŋ cï kuany cök në app de host de yic.

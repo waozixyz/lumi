@@ -1,0 +1,11 @@
+language_label|Xprooch
+guide_title|Richtlinie
+back_button|Rück
+next_button|Neekst
+close_button|Xlos
+tutorial_step_progress|Xrit %d fon %d
+welcome|Wilkommen in Lumi
+introduction|Lumi lënkt tich torich tayn apteelunge, een xrit noo tëm anere. Yeete applicatsioon tuut sayn aychne hilef këpe, mit te selwiche klaare phunkte un kontrole.
+replay_title|Entfërnt in tayn aychne tempo .
+replay_help|Tuu foran orer hiner keen torich een hilef, tuu tee tsuu mache orer tuu tee noch mool xpiile wëns tuu wilst. Replayer een guide halt tayn app data.
+language_help|Tuu tayn xprooch hier raus suuche. Te tëkst fon te hilef folt ti xprooch woo in sayn host app raus kesuucht kep is.

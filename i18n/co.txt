@@ -1,0 +1,11 @@
+language_label|Lingua
+guide_title|Guida
+back_button|Torna
+next_button|Next
+close_button|Close
+tutorial_step_progress|Passu %d di %d
+welcome|Benvenuti à Lumi
+introduction|Lumi vi guida à traversu e vostre app, un passu à tempu. Ogni app furnisce a so propria guida, cù i stessi punti culligati è cuntrolli.
+replay_title|Esplora à u vostru ritmu
+replay_help|Avanzate o retrocede attraversu una guida, chjudela o riproduce quandu vulete. Riproduce una guida mantene i dati di l'app.
+language_help|Sceglite a vostra lingua quì. Testu di guida seguita a lingua scelta in u so app òspite.

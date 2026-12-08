@@ -1,0 +1,11 @@
+language_label|Jazyk
+guide_title|Průvodce
+back_button|Zpět
+next_button|Další
+close_button|Zavřít
+tutorial_step_progress|Krok %d ze %d
+welcome|Vítejte v Lumi
+introduction|Lumi vás provede vašimi aplikacemi krok po kroku. Každá aplikace poskytuje svého vlastního průvodce se stejně jasnými zvýrazněními a ovládacími prvky.
+replay_title|Prozkoumávejte svým vlastním tempem
+replay_help|Posouvejte se vpřed nebo vzad v průvodci, zavřete jej nebo jej přehrajte, kdykoli budete chtít. Přehrání průvodce uchová data vaší aplikace.
+language_help|Zde si vyberte svůj jazyk. Text průvodce se řídí jazykem vybraným v hostitelské aplikaci.

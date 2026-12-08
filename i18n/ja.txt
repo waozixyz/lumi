@@ -1,0 +1,11 @@
+language_label|言語
+guide_title|ガイド
+back_button|戻る
+next_button|次へ
+close_button|閉じる
+tutorial_step_progress|ステップ %d / %d
+welcome|ルミへようこそ
+introduction|Lumi はアプリを一度に 1 ステップずつガイドします。各アプリは、同じ明確なハイライトとコントロールを備えた独自のガイドを提供します。
+replay_title|自分のペースで探索しましょう
+replay_help|いつでもガイド内を前後に移動したり、ガイドを閉じたり、再生したりできます。ガイドを再生すると、アプリのデータが保持されます。
+language_help|ここで言語を選択してください。ガイド テキストは、ホスト アプリで選択された言語に従います。

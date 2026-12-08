@@ -1,0 +1,11 @@
+language_label|Yezh
+guide_title|Titouroù
+back_button|En-dro
+next_button|Da heul
+close_button|Serriñ
+tutorial_step_progress|Pazenn %d eus %d
+welcome|Degemer mat war Lumi
+introduction|Lumi a gas ac'hanoc'h dre ho arloadoù, ur pazenn bep tro. Pep arload a ginnig e hentenn dezhañ e-unan, gant ar memes poentoù sklaer ha kontrolloù.
+replay_title|Ergerzhit diouzh ho lusk
+replay_help|Mont war-raok pe en-dro dre ur c'hemennadenn, serriñ anezhañ pe adc'hoari anezhañ pa fell deoc'h. Adc'hoari ur c'hemennadenn a vir roadennoù ho arload.
+language_help|Dibabit ho yezh amañ. Testenn an hentenn a heuilh ar yezh dibabet en e arload degemer.

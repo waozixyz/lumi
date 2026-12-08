@@ -1,0 +1,11 @@
+language_label|Teanga
+guide_title|Treoir
+back_button|Ar ais
+next_button|Ar Aghaidh
+close_button|Dún
+tutorial_step_progress|Céim %d de %d
+welcome|Fáilte go Lumi
+introduction|Treoraíonn Lumi tú trí d’aipeanna, céim amháin i ndiaidh a chéile. Soláthraíonn gach aip a threoir féin, leis na buaicphointí agus na rialuithe soiléire céanna.
+replay_title|Déan iniúchadh ar do luas féin
+replay_help|Bog ar aghaidh nó ar ais trí threoir, dún é, nó athsheinn é aon uair is mian leat. Coinníonn athsheinnte treoir do shonraí aipe.
+language_help|Roghnaigh do theanga anseo. Leanann téacs treorach an teanga roghnaithe ina aip óstach.

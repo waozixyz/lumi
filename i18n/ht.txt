@@ -1,0 +1,11 @@
+language_label|Lang
+guide_title|Gid
+back_button|Retounen
+next_button|Apre sa
+close_button|Fèmen
+tutorial_step_progress|Etap %d nan %d
+welcome|Byenveni nan Lumi
+introduction|Lumi gide w atravè aplikasyon w yo, yon etap alafwa. Chak aplikasyon bay pwòp gid li yo, ak menm pwen klè ak kontwòl yo.
+replay_title|Eksplore nan pwòp vitès ou
+replay_help|Avanse oswa tounen nan yon gid, fèmen li, oswa rejoue li nenpòt lè ou vle. Rejouer yon gid kenbe done aplikasyon w lan.
+language_help|Chwazi lang ou isit la. Tèks Gid swiv lang yo chwazi nan aplikasyon lame li a.

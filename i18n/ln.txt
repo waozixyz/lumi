@@ -1,0 +1,11 @@
+language_label|Monoko ya koloba
+guide_title|Mokambi ya motambwisi
+back_button|Kozonga sima
+next_button|Na sima
+close_button|Kokanga
+tutorial_step_progress|Etape %d ya %d .
+welcome|Boyei malamu na Lumi
+introduction|Lumi etambwisaka yo na ba apps na yo, litambe moko na mbala moko. Application moko na moko epesaka guide na yango moko, na ba points forts ya polele mpe ba contrôles ndenge moko.
+replay_title|Bolukaluka na mbangu na yo moko
+replay_help|Kokende liboso to kozonga sima na nzela ya motambwisi, kanga yango, to kozongela yango ntango nyonso oyo olingi. Kozongela kobeta guide moko ebatelaka ba données ya app na yo.
+language_help|Pona monoko na yo awa. Mokanda ya motambwisi elandi monɔkɔ oyo oponi na programɛ na yango ya hôte.

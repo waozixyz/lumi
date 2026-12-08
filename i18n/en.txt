@@ -1,0 +1,11 @@
+language_label|Language
+guide_title|Guide
+back_button|Back
+next_button|Next
+close_button|Close
+tutorial_step_progress|Step %d of %d
+welcome|Welcome to Lumi
+introduction|Lumi guides you through your apps, one step at a time. Each app supplies its own guide, with the same clear highlights and controls.
+replay_title|Explore at your own pace
+replay_help|Move forward or back through a guide, close it, or replay it whenever you like. Replaying a guide keeps your app data.
+language_help|Choose your language here. Guide text follows the language selected in its host app.

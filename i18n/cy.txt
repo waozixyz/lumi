@@ -1,0 +1,11 @@
+language_label|Iaith
+guide_title|Cyfarwydd
+back_button|Yn ol
+next_button|Nesaf
+close_button|Cau
+tutorial_step_progress|Cam %d o %d
+welcome|Croeso i Lumi
+introduction|Mae Lumi yn eich tywys trwy'ch apiau, un cam ar y tro. Mae pob ap yn cyflenwi ei ganllaw ei hun, gyda'r un uchafbwyntiau a rheolaethau clir.
+replay_title|Archwiliwch ar eich cyflymder eich hun
+replay_help|Symudwch ymlaen neu yn ôl trwy ganllaw, caewch ef, neu ailchwaraewch ef pryd bynnag y dymunwch. Mae ailchwarae canllaw yn cadw data eich app.
+language_help|Dewiswch eich iaith yma. Mae testun canllaw yn dilyn yr iaith a ddewiswyd yn ei app gwesteiwr.

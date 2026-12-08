@@ -1,0 +1,11 @@
+language_label|Harshe
+guide_title|Jagora
+back_button|Baya
+next_button|Na gaba
+close_button|Kusa
+tutorial_step_progress|Mataki %d na %d
+welcome|Barka da zuwa Lumi
+introduction|Lumi yana jagorantar ku ta hanyar aikace-aikacenku, mataki ɗaya a lokaci ɗaya. Kowane app yana ba da jagorarsa, tare da bayyanannun bayanai da sarrafawa iri ɗaya.
+replay_title|Bincika a kan takin ku
+replay_help|Matsar gaba ko baya ta hanyar jagora, rufe shi, ko sake kunna shi duk lokacin da kuke so. Sake kunna jagora yana adana bayanan app ɗin ku.
+language_help|Zaɓi yaren ku anan. Rubutun jagora yana biye da yaren da aka zaɓa a cikin ƙa'idar mai masaukinsa.

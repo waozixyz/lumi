@@ -1,0 +1,11 @@
+language_label|Ṭawng hman dan
+guide_title|Kaihhruaina
+back_button|Hnunglam
+next_button|A dawt leh
+close_button|Khar rawh
+tutorial_step_progress|%d atanga step %d.
+welcome|Lumi ah hian kan lo lawm a che
+introduction|Lumi hian i apps hmangin a kaihruai che a, step khat khatin a kaihruai che a ni. App tin hian anmahni guide an supply a, highlight leh control chiang tak tak inang chiah chiah an nei bawk.
+replay_title|I duh angin chhui chhuak rawh
+replay_help|Guide hmangin hmalam emaw hnunglam emaw kal la, khar la, i duh hun hunah play leh rawh. Guide replay hian i app data a vawng reng thin.
+language_help|Hetah hian i tawng thlang rawh. Guide text hian a host app-a language thlan chu a zui a.

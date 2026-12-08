@@ -1,0 +1,11 @@
+language_label|Mwaambo
+guide_title|Bweendelezi
+back_button|Kujokela
+next_button|Chitobela
+close_button|Jala
+tutorial_step_progress|Ntaamu %d ya %d
+welcome|Watambulwa ku Lumi
+introduction|Lumi ulakusololela muma aapu aako, ntaamu yomwe achiindi. App imwi aimwi ilaa malailile aayo, antoomwe azintu ziboneka antangalala antoomwe anzila zyakweendelezya.
+replay_title|Langa mbuli mboyanda
+replay_help|Koya kunembo naa musule kwiinda muchitondezyo, chijale, naakuti chisobane lubo kufumbwa chiindi nchoyanda. Kusobana alimwi bbuku lyakusololela kupa kuti data ya app yako izumanane.
+language_help|Sala mwaambo wako aawa. Malembe aasololela atobela mwaambo wasalwa mu host app.

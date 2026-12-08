@@ -1,0 +1,11 @@
+language_label|언어
+guide_title|가이드
+back_button|뒤로
+next_button|다음
+close_button|닫기
+tutorial_step_progress|%d / %d단계
+welcome|루미에 오신 것을 환영합니다
+introduction|Lumi는 한 번에 한 단계씩 앱을 안내합니다. 각 앱은 동일한 명확한 강조 표시 및 컨트롤이 포함된 자체 가이드를 제공합니다.
+replay_title|자신만의 속도로 탐색하세요
+replay_help|언제든지 가이드를 앞뒤로 이동하거나 닫거나 재생할 수 있습니다. 가이드를 재생하면 앱 데이터가 유지됩니다.
+language_help|여기서 언어를 선택하세요. 가이드 텍스트는 호스트 앱에서 선택한 언어를 따릅니다.

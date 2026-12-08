@@ -1,0 +1,11 @@
+language_label|Sahap
+guide_title|Panduan
+back_button|Mulak
+next_button|Selanjutni
+close_button|Tutup
+tutorial_step_progress|Langkah %d humbani %d
+welcome|Selamat roh hu Lumi
+introduction|Lumi manogu nassiam marhiteihon aplikasi nassiam, sada langkah bani sada panorang. Ganup aplikasi mambere panduanni bei, pakon sorotan pakon kontrol na jelas na sarupa.
+replay_title|Jelajahi ma bani kecepatanmu sandiri
+replay_help|Maju atap mulak marhitei sada panduan, tutup ma ai, atap putar ma use sadihari pe harosuhmu. Mamutar use sada panduan manramotkon data aplikasi nassiam.
+language_help|Pilih ma sahapmu ijon. Teks panduan mangihutkon bahasa na ipilih bani aplikasi inangni.

@@ -1,0 +1,11 @@
+language_label|Language
+guide_title|Guide
+back_button|Back
+next_button|Deinde
+close_button|Close
+tutorial_step_progress|Gradus %d ex %d
+welcome|Welcome to Lumi
+introduction|Lumi te per apps tuas ducit, gradum ad tempus. Quisque app suum ducem suppeditat, iisdem claris elucidat ac moderatur.
+replay_title|Explorare tua pace
+replay_help|Procede vel retrahe per ducem, vel claude illum, vel redde quoties lubet. Replaying ductor tuus custodit app data.
+language_help|Linguam tuam hic elige. Rector textus linguae selectae sequitur in suo exercitu app.

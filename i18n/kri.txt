@@ -1,0 +1,11 @@
+language_label|Langwej we yu de tɔk
+guide_title|Gayd fɔ di pɔsin
+back_button|Bak bak
+next_button|Di nɛks wan
+close_button|Klos
+tutorial_step_progress|Step %d fɔ %d
+welcome|Wi de wɛlkɔm yu na Lumi
+introduction|Lumi de gayd yu tru yu ap dɛn, wan step wan tɛm. Ɛni ap de gi in yon gayd, wit di sem klia aylayt ɛn kɔntrol dɛn.
+replay_title|Ɛksplɔrɔ pan yu yon pawa
+replay_help|Muv fɔ go bifo ɔ bak tru wan gayd, lɔk am, ɔ ple am bak ɛnitɛm we yu want. Riplay wan gayd de kip yu ap data.
+language_help|Pik yu langwej ya. Gayd tɛks de fala di langwej we yu dɔn pik na in ɔs ap.

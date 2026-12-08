@@ -1,0 +1,11 @@
+language_label|Holh
+guide_title|Lamhruainak
+back_button|Hnulei
+next_button|A hnu
+close_button|Khar
+tutorial_step_progress|%d chungin %d step
+welcome|Lumi ah kan in don hna
+introduction|Lumi nih na apps chungin pakhat hnu pakhat in lam an hruai. App pakhat cio nih anmah tein lamhruainak an pek, a fiangmi langhternak le uknak aa khatmi he.
+replay_title|Nangmah duhning tein hlathlai
+replay_help|Lamhruaitu chungin hmailei asiloah hnulei ah kal, khar, asiloah na duh caan paoh ah zoh ṭhan. Lamhruainak pakhat kha zoh ṭhannak nih na app data kha a chiah.
+language_help|Hika ah na holh kha thim. Lamhruainak cafang nih a host app ah thimmi holh kha a zulh.

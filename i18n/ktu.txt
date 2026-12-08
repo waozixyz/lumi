@@ -1,0 +1,11 @@
+language_label|Ndinga
+guide_title|Lutwadisu
+back_button|Na nima
+next_button|ya ke landa
+close_button|Kukanga
+tutorial_step_progress|Kitambi ya %d ya %d
+welcome|Beno me kwisa mbote na Lumi .
+introduction|Lumi ke twadisaka nge na ba aplikasio na nge, kitambi mosi na nima ya nkaka. Konso appli ke pesaka lutwadisu na yo, ti mambu ya mfunu mpi mambu ya pwelele ya mutindu mosi.
+replay_title|Sosa kuzaba mambu na vitesi na nge mosi .
+replay_help|Kwenda na ntwala to na nima na nsadisa ya lutwadisu mosi, kanga yo, to bula yo diaka konso ntangu ya nge me zola. Kuvutukila mukanda mosi ke bumbaka bansangu ya appli na nge.
+language_help|Pona ndinga na nge awa. Masonama ya lutwadisu ke landa ndinga yina bo me pona na appli na yo ya ke yambaka bantu.

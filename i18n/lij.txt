@@ -1,0 +1,11 @@
+language_label|Lengua
+guide_title|Guida
+back_button|Derê
+next_button|Avanti
+close_button|Serrâ
+tutorial_step_progress|Passo %d de %d
+welcome|Benvenuo a Lumi .
+introduction|Lumi o t'aggiutta pe-e vòstre app, un passo pe vòtta. Ògni app a fornisce a seu pròpia guidda, co-i mæximi ciæi highlights e contròlli.
+replay_title|Esplora a-o seu ritmo .
+replay_help|Avanti ò inderê pe mezo de unna guidda, serrâla ò reprodula quande ti veu. A reproduçion de unna guidda a conserva i dæti da vòstra app.
+language_help|Scegli a tò lengua chì. O testo da guidda o va apreuvo a-a lengua seleçionâ inta seu app òspite.

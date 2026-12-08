@@ -1,0 +1,11 @@
+language_label|Lingvo
+guide_title|Gvidilo
+back_button|Reen
+next_button|Poste
+close_button|Fermi
+tutorial_step_progress|Paŝo %d de %d
+welcome|Bonvenon al Lumi
+introduction|Lumi gvidas vin tra viaj programoj, unu paŝon samtempe. Ĉiu programo liveras sian propran gvidilon, kun la samaj klaraj elstaraĵoj kaj kontroloj.
+replay_title|Esploru laŭ via ritmo
+replay_help|Movu antaŭen aŭ reen tra gvidilo, fermu ĝin aŭ reludu ĝin kiam ajn vi volas. Ripeti gvidilon konservas viajn aplikajn datumojn.
+language_help|Elektu vian lingvon ĉi tie. Gvidteksto sekvas la lingvon elektitan en ĝia gastiga programo.

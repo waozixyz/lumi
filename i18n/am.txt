@@ -1,0 +1,11 @@
+language_label|ቋንቋ
+guide_title|መመሪያ
+back_button|ተመለስ
+next_button|ቀጣይ
+close_button|ዝጋ
+tutorial_step_progress|ደረጃ %d ከ %d
+welcome|ወደ Lumi እንኳን በደህና መጡ
+introduction|Lumi በመተግበሪያዎችዎ ውስጥ ይመራዎታል፣ አንድ እርምጃ በአንድ ጊዜ። እያንዳንዱ መተግበሪያ በተመሳሳይ ግልጽ ድምቀቶች እና መቆጣጠሪያዎች የራሱን መመሪያ ያቀርባል።
+replay_title|በራስህ ፍጥነት አስስ
+replay_help|በመመሪያ በኩል ወደ ፊት ወይም ወደ ኋላ ይውሰዱት፣ ይዝጉት፣ ወይም በፈለጉት ጊዜ እንደገና ያጫውቱት። መመሪያን እንደገና ማጫወት የመተግበሪያዎን ውሂብ ያቆያል።
+language_help|ቋንቋዎን እዚህ ይምረጡ። መመሪያ ጽሑፍ በአስተናጋጁ መተግበሪያ ውስጥ የተመረጠውን ቋንቋ ይከተላል።

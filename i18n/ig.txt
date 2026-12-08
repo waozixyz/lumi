@@ -1,0 +1,11 @@
+language_label|Asụsụ
+guide_title|Nduzi
+back_button|Azụ
+next_button|Ọzọ
+close_button|Mechie
+tutorial_step_progress|Nzọụkwụ %d nke %d
+welcome|Nnọọ na Lumi
+introduction|Lumi na-eduzi gị na ngwa gị, otu nzọụkwụ n'otu oge. Ngwa ọ bụla na-enye ntuziaka nke ya, yana otu njiri mara na njikwa doro anya.
+replay_title|Nyochaa n'ọsọ nke gị
+replay_help|Gaa n'ihu ma ọ bụ azụ site na ntuziaka, mechie ya, ma ọ bụ megharịa ya mgbe ọ bụla masịrị gị. Ịkpọgharị ntuziaka na-edobe data ngwa gị.
+language_help|Họrọ asụsụ gị ebe a. Ederede ntuziaka na-esote asụsụ ahọpụtara na ngwa nnabata ya.

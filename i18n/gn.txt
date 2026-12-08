@@ -1,0 +1,11 @@
+language_label|Ñe’ẽ
+guide_title|Ñemboguatarã
+back_button|Ojevy
+next_button|Upe rire
+close_button|Oñemboty
+tutorial_step_progress|Paso %d %d rehegua.
+welcome|Peju porãite Lumi-pe
+introduction|Lumi ndegueraha nde apps rupive, peteĩ paso a la vez. Káda app omeꞌe iguía imbaꞌeteéva, peteĩchagua resaltado ha control hesakãva reheve.
+replay_title|Ejeporeka nde ritmo-pe
+replay_help|Eho tenonde gotyo térã tapykue gotyo peteĩ guía rupive, emboty térã embopu jey reipotáramo. Embopu jeývo peteĩ guía oñongatu nde app datokuéra.
+language_help|Eiporavo ne ñe’ẽ ko’ápe. Pe jehaipyre guía rehegua osegi ñe’ẽ ojeporavóva i’applicación host-pe.

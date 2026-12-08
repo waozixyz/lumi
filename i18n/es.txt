@@ -1,0 +1,11 @@
+language_label|Idioma
+guide_title|Guía
+back_button|Atrás
+next_button|Siguiente
+close_button|Cerrar
+tutorial_step_progress|Paso %d de %d
+welcome|Bienvenido a Lumi
+introduction|Lumi te guía a través de tus aplicaciones, paso a paso. Cada aplicación proporciona su propia guía, con los mismos controles y aspectos destacados claros.
+replay_title|Explora a tu propio ritmo
+replay_help|Avanza o retrocede en una guía, ciérrala o reprodúcela cuando quieras. Reproducir una guía conserva los datos de tu aplicación.
+language_help|Elige tu idioma aquí. El texto de la guía sigue el idioma seleccionado en su aplicación anfitriona.

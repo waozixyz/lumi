@@ -1,0 +1,11 @@
+language_label|Dho
+guide_title|Jatel wi lembe
+back_button|Dok cen
+next_button|Ma lubo
+close_button|Cego
+tutorial_step_progress|Thenge %d pa %d
+welcome|Jolowu i Lumi
+introduction|Lumi telo wi i apps peri, acel acel. App acel acel mio telowic pare gire, ku lembe marom ma nen maleng man ma jutiyo kudu.
+replay_title|Nen i rwom peri giri
+replay_help|Woth anyim nyo ngeye nikadhu kud i guide, cego, nyo dwoko wange saa moko ci ma imito. Ka idwoko wang lembe moko, gwoko lembe peri mi app.
+language_help|Yer dhok peri kany. Lembe ma jukyewo lubo dhok ma juyeru i app pare.

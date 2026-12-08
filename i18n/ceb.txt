@@ -1,0 +1,11 @@
+language_label|Pinulongan
+guide_title|Giya
+back_button|Balik
+next_button|Sunod
+close_button|Pagsira
+tutorial_step_progress|Lakang %d sa %d
+welcome|Welcome sa Lumi
+introduction|Gigiyahan ka ni Lumi pinaagi sa imong mga app, usa ka lakang matag higayon. Ang matag app naghatag sa kaugalingon nga giya, nga adunay parehas nga klaro nga mga highlight ug kontrol.
+replay_title|Pag-usisa sa imong kaugalingon nga tulin
+replay_help|Pag-abante o pagbalik pinaagi sa usa ka giya, isira kini, o i-replay kini bisan kanus-a nimo gusto. Ang pag-replay og giya nagtipig sa datos sa imong app.
+language_help|Pilia ang imong pinulongan dinhi. Ang giya nga teksto nagsunod sa pinulongan nga gipili sa host app niini.

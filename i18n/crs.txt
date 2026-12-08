@@ -1,0 +1,11 @@
+language_label|Langaz
+guide_title|Gid
+back_button|Retourn
+next_button|Prosen
+close_button|fermen
+tutorial_step_progress|Letap %d of %d
+welcome|Byenveni lo Lumi
+introduction|Lumi i gid ou atraver ou bann app, en pa alafwa. sak app i fourni son prop gid, avek bann menm pwen kler ek kontrol.
+replay_title|eksplor a ou prop ritm
+replay_help|Bouz devan ou deryer atraver en gid, ferm li, ou rezwe li nenport ler ki ou anvi. zwe en gid ankor i gard lenformasyon ou laplikasyon.
+language_help|Swazir ou langaz isi. teks gid i swiv langaz selekte dan son app host.

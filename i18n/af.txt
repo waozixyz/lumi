@@ -1,0 +1,11 @@
+language_label|Taal
+guide_title|Gids
+back_button|Terug
+next_button|Volgende
+close_button|Sluit
+tutorial_step_progress|Stap %d van %d
+welcome|Welkom by Lumi
+introduction|Lumi lei jou deur jou toepassings, een stap op 'n slag. Elke toepassing verskaf sy eie gids, met dieselfde duidelike hoogtepunte en kontroles.
+replay_title|Verken teen jou eie pas
+replay_help|Beweeg vorentoe of terug deur 'n gids, maak dit toe, of speel dit weer wanneer jy wil. Die herspeel van 'n gids hou jou programdata.
+language_help|Kies jou taal hier. Gidsteks volg die taal wat in sy gasheertoepassing gekies is.

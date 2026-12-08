@@ -1,0 +1,11 @@
+language_label|Basa
+guide_title|Panuntun
+back_button|Mbalik
+next_button|Salajengipun
+close_button|Nutup
+tutorial_step_progress|Langkah %d saka %d
+welcome|Sugeng rawuh ing Lumi
+introduction|Lumi nuntun sampeyan liwat app, siji langkah ing wektu. Saben app nyedhiyakake pandhuane dhewe, kanthi sorotan lan kontrol sing padha.
+replay_title|Njelajah kanthi cepet
+replay_help|Pindhah maju utawa mundur liwat pandhuan, tutup, utawa muter maneh kapan wae. Muter maneh pandhuan nyimpen data aplikasi sampeyan.
+language_help|Pilih basa sampeyan ing kene. Teks pandhuan nderek basa sing dipilih ing aplikasi host.

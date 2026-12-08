@@ -1,0 +1,11 @@
+language_label|Kieli
+guide_title|Guide
+back_button|Takaisin
+next_button|Next
+close_button|Close
+tutorial_step_progress|Vaihe %d/%d
+welcome|Tervetuloa Lumiin
+introduction|Lumi opastaa sinua sovelluksiesi läpi vaihe kerrallaan. Jokainen sovellus toimittaa oman oppaansa, jossa on samat selkeät korostukset ja säätimet.
+replay_title|Tutki omaan tahtiisi
+replay_help|Siirry oppaassa eteen- tai taaksepäin, sulje se tai toista se milloin haluat. Oppaan toistaminen säilyttää sovelluksesi tiedot.
+language_help|Valitse kieli tästä. Opasteksti seuraa isäntäsovelluksessa valittua kieltä.

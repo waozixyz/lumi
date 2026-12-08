@@ -1,0 +1,11 @@
+language_label|Ɗemngal
+guide_title|Ardotooɗo
+back_button|Ko caggal
+next_button|Ko adii
+close_button|Udditde
+tutorial_step_progress|Ɗatal %d ngal %d
+welcome|On njaaraama e Lumi
+introduction|Lumi ina ardoo on e apps mon, doggol gootol e sahaa gooto. Kala app ina rokka njillu mum, tawa ina waɗi heen geɗe laaɓtuɗe e jokkondire.
+replay_title|Yiylo e njaaweeki maa
+replay_help|Yah yeeso walla caggal rewrude e njillu, uddu ɗum, walla njuɓɓin ɗum kala nde njiɗɗaa. Fiyde doggol ina jogoo dokke app maa.
+language_help|Suɓo ɗemngal maa ɗoo. Binndol njiylawu ina rewi e ɗemngal cuɓaangal e nder app host mum.

@@ -1,0 +1,11 @@
+language_label|Ziman
+guide_title|Rêber
+back_button|Vegere
+next_button|Piştre
+close_button|Girtin
+tutorial_step_progress|Gav %d ji %d
+welcome|Bi xêr hatî Lumi
+introduction|Lumi we di nav sepanên we de, gav bi gav rêberiya we dike. Her serîlêdan, bi heman ronîkirin û kontrolên zelal, rêberê xwe peyda dike.
+replay_title|Bi leza xwe vekolin
+replay_help|Bi rêberiyek pêş an paşde bizivirin, wê bigrin, an jî gava ku hûn bixwazin wê ji nû ve bilîzin. Dubarekirina rêbernameyek daneya serîlêdana we digire.
+language_help|Li vir zimanê xwe hilbijêrin. Nivîsara rêbernameyê li pey zimanê ku di sepana xweya mêvandar de hatî hilbijartin dişopîne.

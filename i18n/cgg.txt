@@ -1,0 +1,11 @@
+language_label|Orurimi
+guide_title|Omuhabuzi
+back_button|Omugongo
+next_button|Ekindi
+close_button|Kwinga
+tutorial_step_progress|Eidaara %d rya %d
+welcome|Nitubaakira omu Lumi .
+introduction|Lumi neekuhabura kurabira omu puroguraamu zaawe, eitembezo rimwe aha rimwe. Buri app neeha obuhabuzi bwayo, erimu ebikuru n’ebirikutegyekwa ebirikwetegyerezibwa gye nk’ebyo.
+replay_title|Reeba aha sipiidi yaawe .
+replay_help|Gyenda omu maisho nari enyima orikurabira omu kihandiiko ekirikuhabura, okikingire, nari ogarukye okizaanire obwire bwona obu orikwenda. Okugaruka kuzaana omuhabuzi nikikuuma data yaawe ya app.
+language_help|Toorana orurimi rwawe aha. Ebihandiiko by’okuhabura nibikuratira orurimi orutoorainwe omu puroguraamu yaayo ey’okutaayaayira.

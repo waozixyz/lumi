@@ -1,0 +1,11 @@
+language_label|Gbegbɔgblɔ
+guide_title|Mɔfiame
+back_button|Trɔ yi megbe
+next_button|Eyome
+close_button|Kloe
+tutorial_step_progress|Afɔɖeɖe %d si le %d me.
+welcome|Míexɔ mi nyuie ɖe Lumi
+introduction|Lumi fiaa mɔ wò to wò dɔwɔɖoɖowo me, afɔɖeɖe ɖeka ɖesiaɖe. Dɔdamɔnu ɖesiaɖe naa eya ŋutɔ ƒe mɔfiame, kple nya vevi siwo me kɔ kple esiwo dzi wokpɔna la ke.
+replay_title|Dzro nu me le wò ŋutɔ wò ablaɖeɖe nu
+replay_help|Yi ŋgɔ alo yi megbe to mɔfianu aɖe dzi, doe, alo gbugbɔe ƒo ɣesiaɣi si nèdi. Mɔfiame aɖe gbugbɔgaƒo nana wò dɔwɔnua ƒe nyatakakawo nɔa anyi.
+language_help|Tia wò gbe le afisia. Mɔfiame nuŋɔŋlɔ kplɔa gbe si nètia le eƒe host app me ɖo.

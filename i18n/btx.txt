@@ -1,0 +1,11 @@
+language_label|Bahasa .
+guide_title|Panduan .
+back_button|Mulihken
+next_button|Selanjutna
+close_button|Tutup .
+tutorial_step_progress|Langkah %d ibas %d nari.
+welcome|Selamat datang ibas Lumi .
+introduction|Lumi negu-negu kam arah aplikasindu, sada langkah sada waktu. Tiap aplikasi mereken panduanna sendiri, alu soroten ras kontrol si jelas si seri.
+replay_title|Jelajahi alu kecepatanndu sendiri .
+replay_help|Maju ntah pe mundur arah sada panduan, tutup, ntah pe putar mulihi ndigan pe atendu. Putarken mulihi sada panduan si njaga data aplikasindu.
+language_help|Pilihlah bahasandu i jenda. Teks panduan ngikutken bahasa si ipilih i bas aplikasi host-na.

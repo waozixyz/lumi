@@ -1,0 +1,11 @@
+language_label|Lenguahe
+guide_title|Giya
+back_button|Balik
+next_button|Sunod
+close_button|Magsira
+tutorial_step_progress|Tikang %d sang %d
+welcome|Welcome sa Lumi
+introduction|Ginatuytuyan ka sang Lumi sa imo mga app, isa ka tikang sa isa ka tion. Ang tagsa ka app nagahatag sang iya kaugalingon nga giya, nga may pareho nga maathag nga mga highlight kag mga kontrol.
+replay_title|Mag-usisa sa imo kaugalingon nga kadasigon
+replay_help|Mag-abante ukon mag-atras paagi sa isa ka giya, siraduhi ini, ukon i-replay ini kon san-o mo luyag. Ang pag-play liwat sang isa ka giya nagatipig sang data sang imo app.
+language_help|Pilia ang imo lenguahe diri. Ang giya nga teksto nagasunod sa lenguahe nga ginpili sa iya host app.

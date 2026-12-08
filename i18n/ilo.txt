@@ -1,0 +1,11 @@
+language_label|Pagsasao
+guide_title|Giya
+back_button|Agsubli
+next_button|Sumaruno
+close_button|Serraan ti
+tutorial_step_progress|Addang %d ti %d .
+welcome|Maikablaawkayo iti Lumi
+introduction|Ti Lumi ket mangiwanwan kenka kadagiti apps-mo, maysa nga addang iti tunggal gundaway. Tunggal app ket mangsuplay iti bukodna a giya, nga addaan kadagiti isu met laeng a nalawag a highlight ken kontrol.
+replay_title|Agsukisok iti bukodmo a kapartak
+replay_help|Umabante wenno agsubli babaen ti giya, iserram, wenno ipatokar manen kaanoman a kayatmo. Ti panangipabuya manen iti giya ti mangtaginayon iti datos ti app-mo.
+language_help|Pilien ti pagsasaoyo ditoy. Ti teksto ti giya ket sumurot iti pagsasao a napili iti host app-na.

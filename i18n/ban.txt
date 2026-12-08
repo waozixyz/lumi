@@ -1,0 +1,11 @@
+language_label|Basa
+guide_title|Panuntun
+back_button|Mawali
+next_button|Selanturnyané
+close_button|Tutup
+tutorial_step_progress|Langkah %d saking %d
+welcome|Rahajeng rauh ring Lumi
+introduction|Lumi nuntun semeton ring aplikasi semetone, siki langkah ring galah sane sampun katentuang. Soang-soang aplikasi ngicénin panduannyané soang-soang, antuk sorotan lan kontrol sané pateh.
+replay_title|Jelajah manut ring kecepatan semetone soang-soang
+replay_help|Maju utawi mundur malarapan antuk panuntun, tutup, utawi puter malih rikalaning seneng. Puterin malih panuntun nyimpen data apl Sametoné.
+language_help|Pilih basa semetone iriki. Teks panuntun nganutin basa sané kapilih ring aplikasi hostnyané.

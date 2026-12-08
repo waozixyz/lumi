@@ -1,0 +1,11 @@
+language_label|Basa .
+guide_title|Peudoman
+back_button|Kembali
+next_button|Selanjutnya
+close_button|Peutôp
+tutorial_step_progress|Langkah %d nibak %d .
+welcome|Selamat teuka bak Lumi .
+introduction|Lumi geubimbing droeneuh lam apps droeneuh, saboh langkah bak saboh watee. Tiëp-tiëp aplikasi geupeusapat panduan droe, ngon sorotan ngon kontrol nyang jeulaih nyang saban.
+replay_title|Jeulajah bak laju droe .
+replay_help|Neujak u keue atawa u likot rot saboh panduan, neutop, atawa neuputa lom pajan mantong nyang galak droeneuh. Meu'en ulang saboh panduan teutap data app droeneuh.
+language_help|Piléh bahsa droëneuh disinoë. Teks panduan meuikot basa nyang geupiléh lam aplikasi host jih.

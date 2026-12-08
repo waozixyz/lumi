@@ -1,0 +1,11 @@
+language_label|Wika
+guide_title|Gabay
+back_button|Bumalik
+next_button|Susunod
+close_button|Isara
+tutorial_step_progress|Hakbang %d ng %d
+welcome|Maligayang pagdating sa Lumi
+introduction|Ginagabayan ka ng Lumi sa pamamagitan ng iyong mga app, isang hakbang sa isang pagkakataon. Ang bawat app ay nagbibigay ng sarili nitong gabay, na may parehong malinaw na mga highlight at kontrol.
+replay_title|Mag-explore sa sarili mong bilis
+replay_help|Sumulong o pabalik sa pamamagitan ng isang gabay, isara ito, o i-replay ito kahit kailan mo gusto. Ang pag-replay ng gabay ay nagpapanatili ng data ng iyong app.
+language_help|Piliin ang iyong wika dito. Ang text ng gabay ay sumusunod sa wikang pinili sa host app nito.

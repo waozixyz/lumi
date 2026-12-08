@@ -1,0 +1,11 @@
+language_label|Lengua
+guide_title|Guida
+back_button|Indrée
+next_button|Avanti
+close_button|Serra
+tutorial_step_progress|Pass %d de %d
+welcome|Benvenuti a Lumi
+introduction|Lumi te guida travers i tò aplicaziun, un pass a la volta. Ogni aplicaziun furniss la sò guida, cunt i stess punt culminant e cuntrol ciar.
+replay_title|Esplora al tò ritmo
+replay_help|Spustass innanz o indrée travers de una guida, serrala o riproducila quand te vœut. Riprodur una guida mantegn i dati de la tò aplicaziun.
+language_help|Scegli la tò lengua chi. El test de la guida segue la lengua seleziunada in de la sò aplicaziun ospit.

@@ -1,0 +1,11 @@
+language_label|Tataramon
+guide_title|Giya
+back_button|Balik
+next_button|Sunod
+close_button|Isara
+tutorial_step_progress|Lakdang %d kan %d
+welcome|Maogmang Pag-abot sa Lumi
+introduction|Ginigiyahan ka kan Lumi sa saimong mga app, sarong lakdang sa kada pagkakataon. An lambang app nagtatao kan sadiring giya, na may parehong malinaw na mga highlight asin kontrol.
+replay_title|Mag-eksplorar sa saimong sadiring rikas
+replay_help|Mag-abante o mag-atras sa paagi nin sarong giya, isara ini, o i-replay ini kun nuarin mo gusto. An pag-play giraray nin sarong giya nagpapadanay kan datos kan saimong app.
+language_help|Pilion digdi an saimong tataramon. An teksto kan giya minasunod sa tataramon na pinili sa host app kaini.

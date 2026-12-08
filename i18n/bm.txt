@@ -1,0 +1,11 @@
+language_label|Kanko
+guide_title|Gafe min bɛ wele ko Guide
+back_button|Kɔfɛ
+next_button|O kɔfɛ
+close_button|Da tugu
+tutorial_step_progress|Taabolo %d ka %d .
+welcome|Aw ni ce Lumi la
+introduction|Lumi b’i bilasira i ka porogaramuw kɔnɔ, sen kelen-kelen bɛɛ. Application kelen-kelen bɛɛ b’a yɛrɛ ka gafe di, ni ɲɛfɔli jɛlenw ni kunnafoni jɛlenw kelenw ye.
+replay_title|Sɛgɛsɛgɛli kɛ i yɛrɛ ka teliya la
+replay_help|Aw bɛ taa ɲɛfɛ walima kɔfɛ ka tɛmɛ ɲɛjiralan dɔ fɛ, k’a datugu, walima k’a fɔ kokura waati o waati n’aw b’a fɛ. Ni i ye gafe dɔ jira kokura, o b’i ka appli data mara.
+language_help|I ka kan sugandi yan. Guide texte bɛ tugu kan sugandilen kɔ a ka host app kɔnɔ.

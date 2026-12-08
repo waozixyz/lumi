@@ -1,0 +1,11 @@
+language_label|Taol
+guide_title|Gids
+back_button|Terug
+next_button|Volgende
+close_button|Sluite
+tutorial_step_progress|Stap %d vaan %d
+welcome|Welkom bij Lumi
+introduction|Lumi leidt uch door eur apps, ein stap tegeliekertied. Iedere app heet zien eige gids, mit dezelfde dudelike highlights en controles.
+replay_title|Verken in eur eige tempo
+replay_help|Beweeg veurwaarts of trök door un gids, sluit ‘m aaf of sjpeel ‘m opnuuj wienie geer ‘t wilt. Door un gids opnuuj af te spele, behawwe eur appgegevens.
+language_help|Kies hei eur taol. De teks vaan de gids volg de taol die in de host-app is geselecteerd.

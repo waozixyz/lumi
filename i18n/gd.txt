@@ -1,0 +1,11 @@
+language_label|Cànain
+guide_title|Treòir
+back_button|Ais
+next_button|Air adhart
+close_button|Dùin
+tutorial_step_progress|Ceum %d de %d
+welcome|Fàilte gu Lumi
+introduction|Bidh Lumi gad stiùireadh tro na h-aplacaidean agad, aon cheum aig aon àm. Bidh gach app a’ toirt seachad a iùl fhèin, leis na h-aon àrd-amasan agus smachdan soilleir.
+replay_title|Rannsaich aig do astar fhèin
+replay_help|Gluais air adhart no air ais tro stiùireadh, dùin e, no ath-chluich e uair sam bith a thogras tu. Bidh ath-chluich iùil a’ cumail dàta an aplacaid agad.
+language_help|Tagh do chànan an seo. Tha teacsa treòrachaidh a’ leantainn a’ chànain a chaidh a thaghadh san app aoigheachd aige.
