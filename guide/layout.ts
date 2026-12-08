@@ -20,9 +20,10 @@ export function spotlightRadius(focus:Rectangle,shape:"pill"|"rounded"):number {
   return Math.max(0,Math.min(shape==="pill"?Math.min(focus.width,focus.height)/2:16,focus.width/2,focus.height/2));
 }
 // Opposite winding cuts a truly rounded hole out of one continuous scrim.
-// This uses standard nonzero SVG filling, shared by browser, X11 and Android.
+// Explicit M/L/A segments keep the same nonzero fill on browser, X11 and Android.
+// Close both contours with L: the native path grammar does not include H/V/Z.
 export function spotlightScrim(focus:Rectangle,width:number,height:number,radius:number):string {
   const x=focus.x,y=focus.y,right=x+focus.width,bottom=y+focus.height;
   const r=Math.max(0,Math.min(radius,focus.width/2,focus.height/2));
-  return `M0 0H${width}V${height}H0Z M${x+r} ${y}A${r} ${r} 0 0 0 ${x} ${y+r}V${bottom-r}A${r} ${r} 0 0 0 ${x+r} ${bottom}H${right-r}A${r} ${r} 0 0 0 ${right} ${bottom-r}V${y+r}A${r} ${r} 0 0 0 ${right-r} ${y}Z`;
+  return `M0 0L${width} 0L${width} ${height}L0 ${height}L0 0 M${x+r} ${y}A${r} ${r} 0 0 0 ${x} ${y+r}L${x} ${bottom-r}A${r} ${r} 0 0 0 ${x+r} ${bottom}L${right-r} ${bottom}A${r} ${r} 0 0 0 ${right} ${bottom-r}L${right} ${y+r}A${r} ${r} 0 0 0 ${right-r} ${y}L${x+r} ${y}`;
 }

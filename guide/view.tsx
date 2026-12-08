@@ -13,7 +13,7 @@ export interface GuideProps {
 }
 function Arrow(props:{back?:boolean}):Element {
   return <svg width={20} height={20} viewBox="0 0 24 24" aria-hidden={true}>
-    <path d={props.back?"M19 12H5M12 5L5 12L12 19":"M5 12H19M12 5L19 12L12 19"} fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round"/>
+    <path d={props.back?"M19 12L5 12M12 5L5 12L12 19":"M5 12L19 12M12 5L19 12L12 19"} fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round"/>
   </svg>;
 }
 export function Guide(props:GuideProps):Element {
