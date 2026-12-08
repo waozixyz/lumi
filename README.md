@@ -16,7 +16,8 @@ contract. `guide/spotlight.tsx` owns anchor reveal, responsive placement, fitted
 text, a rounded scrim hole and matching outline. Target shapes can be rounded
 rectangles or pills. Next receives initial focus. Enter and Space activate the
 focused button; Left/Right move between steps, and Escape closes the guide.
-The panel also advances on a press outside its buttons.
+The panel also advances on a press outside its controls. In short windows, long
+paragraphs scroll independently while the heading and actions stay visible.
 
 The host imports `modules/mui` before its own styles. Material tokens supply
 button contrast, control shape, surfaces, focus and elevation. Hosts provide all
@@ -45,6 +46,6 @@ npm run check:lumi
 ```
 
 Temporary local checks exercise the controller's completion failure and owner
-race, the compiled Habits seven-step flow, scrim transparency, keyboard controls
-and responsive placement. Full original Habits parity remains work in progress.
-Very short viewports can require bounded paragraph overflow.
+race, the compiled Habits seven-step flow, scrim transparency, keyboard controls,
+responsive placement and scrolling in a short viewport. Full original Habits
+parity remains work in progress.

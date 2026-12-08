@@ -77,5 +77,15 @@
   flex-grow: 1;
 }
 .lumi-spotlight-text {
-  overflow: clip;
+  overflow: auto;
+}
+.lumi-spotlight-compact {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.lumi-spotlight-compact .lumi-spotlight-header {
+  margin-bottom: 4px;
+}
+.lumi-spotlight-compact .lumi-spotlight-actions {
+  margin-top: 4px;
 }

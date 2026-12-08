@@ -35,14 +35,25 @@ export function Spotlight(props: SpotlightProps): Element {
   let attemptedReveal = "";
   const view = () => viewport();
   const panelWidth = () => Math.min(320, view().width - 24);
+  const compact = () => view().height < 220;
+  const headerId = `${props.id}-heading`;
+  function panelChrome(): number {
+    const header = bounds(headerId);
+    // Include vertical padding, the margins around the paragraph and the footer.
+    return (compact() ? 16 : 40) + (header ? header.height : 44) + 44;
+  }
   const paragraph = fitText(
     props.id + "-text",
     props.text,
     () => panelWidth() - 32,
-    () => view().height - 152,
+    () => view().height - 24 - panelChrome(),
     13,
     12
   );
+  const paragraphOverflows = () => {
+    const layout = paragraph.layout();
+    return layout.naturalHeight > layout.height;
+  };
   const target = () => bounds(props.anchor());
   const focus = () =>
     spotlightFocus(
@@ -92,7 +103,7 @@ export function Spotlight(props: SpotlightProps): Element {
       focus(),
       view().width,
       view().height,
-      paragraph.layout().height + 128
+      paragraph.layout().height + panelChrome()
     );
   }
   function keys(event: KeyEvent): boolean {
@@ -145,7 +156,7 @@ export function Spotlight(props: SpotlightProps): Element {
         </svg>
         <section
           id={`${props.id}-panel`}
-          className="lumi-spotlight-panel"
+          className={`lumi-spotlight-panel${compact() ? " lumi-spotlight-compact" : ""}`}
           width={panel().width}
           style={`margin-left:${panel().x}px;margin-top:${panel().y - view().height}px`}
           onClick={() => {
@@ -153,7 +164,7 @@ export function Spotlight(props: SpotlightProps): Element {
             return true;
           }}
         >
-          <header className="lumi-spotlight-header">
+          <header id={headerId} className="lumi-spotlight-header">
             <div className="lumi-spotlight-heading">
               <strong>{props.label()}</strong>
               <p aria-live="polite">{props.progress()}</p>
@@ -173,13 +184,21 @@ export function Spotlight(props: SpotlightProps): Element {
             </button>
           </header>
           {paragraph.measurements}
-          <p
-            id={`${props.id}-text`}
-            className="ziran-fitted-text lumi-spotlight-text"
-            style={`font-size:${paragraph.layout().size}px;height:${paragraph.layout().height}px;max-height:${paragraph.layout().height}px`}
+          <div
+            key={props.text()}
+            className="lumi-spotlight-text"
+            height={paragraph.layout().height}
+            tabIndex={paragraphOverflows() ? 0 : -1}
+            onClick={paragraphOverflows}
           >
-            {props.text()}
-          </p>
+            <p
+              id={`${props.id}-text`}
+              className="ziran-fitted-text"
+              style={`font-size:${paragraph.layout().size}px`}
+            >
+              {props.text()}
+            </p>
+          </div>
           <footer className="lumi-spotlight-actions">
             <button
               id={`${props.id}-previous`}
