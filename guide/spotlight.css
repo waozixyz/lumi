@@ -27,12 +27,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 48px;
   margin-bottom: 8px;
 }
 .lumi-spotlight-heading {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  line-height: 1.2;
 }
 .lumi-spotlight-heading strong {
   display: block;

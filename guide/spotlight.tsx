@@ -36,12 +36,8 @@ export function Spotlight(props: SpotlightProps): Element {
   const view = () => viewport();
   const panelWidth = () => Math.min(320, view().width - 24);
   const compact = () => view().height < 220;
-  const headerId = `${props.id}-heading`;
-  function panelChrome(): number {
-    const header = bounds(headerId);
-    // Include vertical padding, the margins around the paragraph and the footer.
-    return (compact() ? 16 : 40) + (header ? header.height : 44) + 44;
-  }
+  // Include the 48px heading, 44px footer, and the vertical panel spacing.
+  const panelChrome = () => (compact() ? 108 : 132);
   const paragraph = fitText(
     props.id + "-text",
     props.text,
@@ -164,7 +160,7 @@ export function Spotlight(props: SpotlightProps): Element {
             return true;
           }}
         >
-          <header id={headerId} className="lumi-spotlight-header">
+          <header className="lumi-spotlight-header">
             <div className="lumi-spotlight-heading">
               <strong>{props.label()}</strong>
               <p aria-live="polite">{props.progress()}</p>
