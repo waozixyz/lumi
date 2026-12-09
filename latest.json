@@ -1,0 +1,171 @@
+{
+  "commit": "8ce39678d7579d884f6ff9c878a5988313276b72",
+  "dependencies": {
+    "ziran/i18n": {
+      "commit": "7d8816d636f35eaf903d95f0052de232c8756167",
+      "source": "registry"
+    },
+    "ziran/scroll": {
+      "commit": "b37f9cd57473f181d701d7461d19ac453cc88aed",
+      "source": "registry"
+    },
+    "ziran/ui": {
+      "commit": "4beba1e7da74e5dd42c3df561578ee2a38cc0869",
+      "source": "registry"
+    }
+  },
+  "dirty": false,
+  "entries": {
+    "guide-tour": {
+      "api": {
+        "entry": -1,
+        "functions": 12,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "createTour",
+                "type": "(arg0: { \"onStep\"?: (arg0: number) => void; \"prepare\"?: () => void; \"complete\": (arg0: () => void) => boolean; \"seen\": () => boolean; \"automatic\": () => boolean; \"available\": () => boolean; \"scope\": () => string | number; \"count\": number; }) => { \"previous\": () => void; \"next\": () => void; \"dismiss\": () => boolean; \"restart\": () => void; \"reset\": () => void; \"visible\": () => boolean; \"dismissed\": { \"value\": boolean; }; \"manual\": { \"value\": boolean; }; \"index\": { \"value\": number; }; }"
+              }
+            ],
+            "id": "tour.ts"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "guide-tour.zx",
+      "interface": "guide-tour.zx.d.ts",
+      "interface_sha256": "9e9bddc393157774d5cfd8ad39f0adef976a30ecc2c9afd2ba633215c0cb50b9",
+      "kind": "library",
+      "sha256": "86886213e07f3a17b777f76dfbaa45d6c14435f2fa249609706f4776da9351db",
+      "source": "guide/tour.ts"
+    },
+    "guide-view": {
+      "api": {
+        "entry": -1,
+        "functions": 124,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "spotlightScrim",
+                "type": "(arg0: { \"height\": number; \"width\": number; \"y\": number; \"x\": number; }, arg1: number, arg2: number, arg3: number) => string"
+              },
+              {
+                "name": "spotlightRadius",
+                "type": "(arg0: { \"height\": number; \"width\": number; \"y\": number; \"x\": number; }, arg1: \"pill\" | \"rounded\") => number"
+              },
+              {
+                "name": "spotlightPanel",
+                "type": "(arg0: { \"height\": number; \"width\": number; \"y\": number; \"x\": number; }, arg1: number, arg2: number, arg3: number) => { \"height\": number; \"width\": number; \"y\": number; \"x\": number; }"
+              },
+              {
+                "name": "spotlightFocus",
+                "type": "(arg0: { \"height\": number; \"width\": number; \"y\": number; \"x\": number; }, arg1: number, arg2: number) => { \"height\": number; \"width\": number; \"y\": number; \"x\": number; }"
+              }
+            ],
+            "id": "layout.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "chooseTextFit",
+                "type": "(arg0: Array<number>, arg1: Array<number>, arg2: number) => { \"naturalHeight\": number; \"height\": number; \"size\": number; }"
+              }
+            ],
+            "id": "../text/fit.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "fitText",
+                "type": "(arg0: string, arg1: () => string, arg2: () => number, arg3: () => number, arg4: number, arg5: number, arg6?: ((arg0: number) => string) | undefined) => { \"style\": () => string; \"layout\": () => { \"naturalHeight\": number; \"height\": number; \"size\": number; }; \"measurements\": import(\"ziran\").Element; }"
+              }
+            ],
+            "id": "text-fit.tsx"
+          },
+          {
+            "exports": [
+              {
+                "name": "scrollBy",
+                "type": "(arg0: number) => boolean"
+              }
+            ],
+            "id": "index.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "Spotlight",
+                "type": "(arg0: { \"shape\"?: () => \"pill\" | \"rounded\"; \"closeIcon\"?: import(\"ziran\").Element; \"nextIcon\"?: import(\"ziran\").Element; \"previousIcon\"?: import(\"ziran\").Element; \"onClose\": () => void; \"onNext\": () => void; \"onPrevious\": () => void; \"hasPrevious\": () => boolean; \"closeLabel\": () => string; \"nextLabel\": () => string; \"previousLabel\": () => string; \"progress\": () => string; \"text\": () => string; \"label\": () => string; \"anchor\": () => string; \"open\": () => boolean; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "spotlight.tsx"
+          },
+          {
+            "exports": [
+              {
+                "name": "Guide",
+                "type": "(arg0: { \"onClose\": () => void; \"onNext\": () => void; \"onPrevious\": () => void; \"shape\"?: () => \"pill\" | \"rounded\"; \"labels\": { \"progress\": (arg0: number, arg1: number) => string; \"close\": () => string; \"finish\": () => string; \"next\": () => string; \"previous\": () => string; }; \"count\": number; \"index\": () => number; \"text\": () => string; \"anchor\": () => string; \"open\": () => boolean; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "view.tsx"
+          }
+        ],
+        "services": [
+          "scroll"
+        ],
+        "view": -1
+      },
+      "file": "guide-view.zx",
+      "interface": "guide-view.zx.d.ts",
+      "interface_sha256": "6742203fc9211a67f698caa3f2a29ac74b60cf114f03c8f80dba6d47eeed0b00",
+      "kind": "library",
+      "sha256": "055443c0cffa5d4aba6ddabb5035c31d3abddc2210798d77a063f29d7169c294",
+      "source": "guide/view.tsx"
+    },
+    "locale": {
+      "api": {
+        "entry": -1,
+        "functions": 4,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "createI18n",
+                "type": "(arg0: Array<string>) => (arg0: number, arg1: string) => string"
+              }
+            ],
+            "id": "i18n.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "t",
+                "type": "(arg0: number, arg1: string) => string"
+              }
+            ],
+            "id": "locale.ts"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "locale.zx",
+      "interface": "locale.zx.d.ts",
+      "interface_sha256": "91efc0ca4f8837acd1527361934be8f4e721a9d5455f76db82dd0acd1c86a67f",
+      "kind": "library",
+      "sha256": "f50d9b68f14f802d583afa8025ab2aa82cecc01e783fa3a238775ad712175c79",
+      "source": "locale.ts"
+    }
+  },
+  "format": 1,
+  "name": "waozi-apps/lumi",
+  "toolchain": {
+    "commit": "62c1729ab6dea8c62a016c5e832598587e6605b0",
+    "compiler_sha256": "c76d86d2ce6106757d34e4fcce530e9e6c609cd65d0e76f847e9b61453833516",
+    "repository": "ziran/tao",
+    "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
+  }
+}
