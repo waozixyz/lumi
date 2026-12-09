@@ -6,7 +6,7 @@ export interface TourHost {
   available: () => boolean;
   automatic: () => boolean;
   seen: () => boolean;
-  complete: () => boolean;
+  complete: (onDurable: () => void) => boolean;
   prepare?: () => void;
   onStep?: (index: number) => void;
 }
@@ -16,11 +16,13 @@ export function createTour(host: TourHost) {
   const index = signal(0),
     manual = signal(false),
     dismissed = signal(false);
-  let scope = host.scope();
+  let scope = host.scope(),
+    generation = 0;
   const valid = () =>
     host.count > 0 && host.count <= 2147483647 && Math.floor(host.count) === host.count;
   function reset() {
     scope = host.scope();
+    generation++;
     index.value = 0;
     manual.value = false;
     dismissed.value = false;
@@ -59,18 +61,20 @@ export function createTour(host: TourHost) {
     if (!current() || !valid()) {
       return false;
     }
-    const captured = scope;
-    if (!host.complete()) {
-      return false;
+    const captured = scope,
+      attempt = generation;
+    const close = () => {
+      if (captured === host.scope() && attempt === generation) {
+        dismissed.value = true;
+        index.value = 0;
+        manual.value = false;
+      }
+    };
+    const durable = host.complete(close);
+    if (durable) {
+      close();
     }
-    if (captured !== host.scope()) {
-      reset();
-      return false;
-    }
-    dismissed.value = true;
-    index.value = 0;
-    manual.value = false;
-    return true;
+    return durable && captured === host.scope() && attempt === generation;
   }
   function next() {
     if (!visible()) {
