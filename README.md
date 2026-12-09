@@ -47,7 +47,7 @@ Lumi has no Entity or Habits dependency. It uses the `ziran/ui` and
 
 Run `ziran install` from the Lumi project directory after cloning. Run
 `ziran update` from the same directory to refresh the local packages and the
-lockfile. Commit changes to `ziran-packages.lock` with the app.
+lockfile. Declare dependencies in `ziran.toml` and commit changes to `ziran.lock` with the app.
 
 Run the existing check from the enclosing SDK.
 

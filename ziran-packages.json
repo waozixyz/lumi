@@ -1,9 +1,0 @@
-{
-  "dependencies": {
-    "ziran/i18n": "latest",
-    "ziran/mui": "latest",
-    "ziran/text": "latest",
-    "ziran/ui": "latest",
-    "ziran/scroll": "latest"
-  }
-}
