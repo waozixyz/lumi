@@ -20,9 +20,17 @@ The panel also advances on a press outside its controls. In short windows, long
 paragraphs scroll independently while the heading and actions stay visible.
 
 The host imports `modules/mui` before its own styles. Material tokens supply
-button contrast, control shape, surfaces, focus and elevation. Hosts provide all
-guide text and labels, own persistence and route changes, and choose stable anchor
-IDs. Importing Lumi does not read app data, select accounts or start networking.
+button contrast, control shape, surfaces, focus and elevation. Guide typography
+uses the same system-scaled Material font tokens as the text fitter.
+The panel reserves the measured heading and action heights
+before fitting its paragraph, so enlarged text retains its available scroll area.
+Navigation buttons stack when their measured labels and icons exceed a half row.
+If the controls fill a short viewport, the whole panel scrolls to keep its text
+and actions accessible.
+
+Hosts provide all guide text and labels, own persistence and route changes, and
+choose stable anchor IDs. Importing Lumi does not read app data, select accounts
+or start networking.
 The standalone app stores only its language and completion flag under `lumi`.
 Its 109 exposed language catalogs have complete key coverage; new prose uses
 machine translations and still needs native-speaker review.

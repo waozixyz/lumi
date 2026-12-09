@@ -22,6 +22,7 @@
   background: var(--mui-surface-raised);
   color: var(--mui-text);
   font-size: var(--mui-font-13);
+  overflow: auto;
 }
 .lumi-spotlight-header {
   display: flex;
@@ -54,7 +55,7 @@
   gap: 8px;
   min-width: 0;
   min-height: 44px;
-  height: 44px;
+  height: auto;
   border: 0;
   padding: 8px 12px;
   font-size: var(--mui-font-13);
@@ -63,6 +64,10 @@
 .lumi-spotlight button span {
   display: block;
   margin: 0;
+  flex-shrink: 0;
+}
+.lumi-spotlight .lumi-spotlight-action-icon {
+  display: flex;
 }
 .lumi-spotlight .lumi-spotlight-close {
   width: 44px;
@@ -74,6 +79,16 @@
   align-items: center;
   gap: 12px;
   margin-top: 8px;
+}
+.lumi-spotlight-actions-stacked {
+  flex-direction: column;
+}
+.lumi-spotlight-actions-stacked button span {
+  min-width: 0;
+  flex-shrink: 1;
+}
+.lumi-spotlight-actions-stacked button .lumi-spotlight-action-icon {
+  flex-shrink: 0;
 }
 .lumi-spotlight-space {
   flex-grow: 1;

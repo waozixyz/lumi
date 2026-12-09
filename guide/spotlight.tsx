@@ -36,15 +36,40 @@ export function Spotlight(props: SpotlightProps): Element {
   const view = () => viewport();
   const panelWidth = () => Math.min(320, view().width - 24);
   const compact = () => view().height < 220;
-  // Include the 48px heading, 44px footer, and the vertical panel spacing.
-  const panelChrome = () => (compact() ? 108 : 132);
+  // Measure scaled headings and actions before reserving space for the text.
+  const panelChrome = () => {
+    const header = bounds(props.id + "-header");
+    const actions = bounds(props.id + "-actions");
+    return (
+      Math.max(48, header ? header.height : 0) +
+      Math.max(44, actions ? actions.height : 0) +
+      (compact() ? 16 : 40)
+    );
+  };
+  function actionNeedsWidth(name: string): boolean {
+    const label = bounds(`${props.id}-${name}-label`);
+    const icon = bounds(`${props.id}-${name}-icon`);
+    return (
+      !!label &&
+      label.width + (icon ? icon.width + 8 : 0) + 24 > (panelWidth() - 44) / 2
+    );
+  }
+  const stackedActions = () =>
+    actionNeedsWidth("next") || (props.hasPrevious() && actionNeedsWidth("previous"));
+  const actionWidth = () =>
+    stackedActions() ? panelWidth() - 32 : (panelWidth() - 44) / 2;
   const paragraph = fitText(
     props.id + "-text",
     props.text,
     () => panelWidth() - 32,
-    () => view().height - 24 - panelChrome(),
+    () => {
+      const available = view().height - 24 - panelChrome();
+      // If controls fill the viewport, scroll the whole panel, including its text.
+      return available > 0 ? available : view().height - 24;
+    },
     13,
-    12
+    12,
+    (size) => `var(--mui-font-${size})`
   );
   const paragraphOverflows = () => {
     const layout = paragraph.layout();
@@ -154,13 +179,13 @@ export function Spotlight(props: SpotlightProps): Element {
           id={`${props.id}-panel`}
           className={`lumi-spotlight-panel${compact() ? " lumi-spotlight-compact" : ""}`}
           width={panel().width}
-          style={`margin-left:${panel().x}px;margin-top:${panel().y - view().height}px`}
+          style={`margin-left:${panel().x}px;margin-top:${panel().y - view().height}px;max-height:${view().height - 24}px`}
           onClick={() => {
             props.onNext();
             return true;
           }}
         >
-          <header className="lumi-spotlight-header">
+          <header id={`${props.id}-header`} className="lumi-spotlight-header">
             <div className="lumi-spotlight-heading">
               <strong>{props.label()}</strong>
               <p aria-live="polite">{props.progress()}</p>
@@ -190,15 +215,18 @@ export function Spotlight(props: SpotlightProps): Element {
             <p
               id={`${props.id}-text`}
               className="ziran-fitted-text"
-              style={`font-size:${paragraph.layout().size}px`}
+              style={paragraph.style()}
             >
               {props.text()}
             </p>
           </div>
-          <footer className="lumi-spotlight-actions">
+          <footer
+            id={`${props.id}-actions`}
+            className={`lumi-spotlight-actions${stackedActions() ? " lumi-spotlight-actions-stacked" : ""}`}
+          >
             <button
               id={`${props.id}-previous`}
-              width={(panelWidth() - 44) / 2}
+              width={actionWidth()}
               when={props.hasPrevious()}
               className="mui-tonal"
               aria-label={props.previousLabel()}
@@ -208,13 +236,22 @@ export function Spotlight(props: SpotlightProps): Element {
               }}
               onKeyDown={keys}
             >
-              {props.previousIcon}
-              <span>{props.previousLabel()}</span>
+              <span
+                id={`${props.id}-previous-icon`}
+                className="lumi-spotlight-action-icon"
+                when={!!props.previousIcon}
+              >
+                {props.previousIcon}
+              </span>
+              <span id={`${props.id}-previous-label`}>{props.previousLabel()}</span>
             </button>
-            <div when={!props.hasPrevious()} width={(panelWidth() - 44) / 2} />
+            <div
+              when={!props.hasPrevious() && !stackedActions()}
+              width={(panelWidth() - 44) / 2}
+            />
             <button
               id={`${props.id}-next`}
-              width={(panelWidth() - 44) / 2}
+              width={actionWidth()}
               className="lumi-spotlight-next mui-filled"
               aria-label={props.nextLabel()}
               autoFocus={true}
@@ -224,8 +261,14 @@ export function Spotlight(props: SpotlightProps): Element {
               }}
               onKeyDown={keys}
             >
-              <span>{props.nextLabel()}</span>
-              {props.nextIcon}
+              <span id={`${props.id}-next-label`}>{props.nextLabel()}</span>
+              <span
+                id={`${props.id}-next-icon`}
+                className="lumi-spotlight-action-icon"
+                when={!!props.nextIcon}
+              >
+                {props.nextIcon}
+              </span>
             </button>
           </footer>
         </section>
