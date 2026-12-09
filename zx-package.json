@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "waozi-apps/lumi",
-  "description": "Lumi guide progression and spotlight view for Waozi applications.",
+  "description": "Lumi guide progression, spotlight view, and messages for Waozi applications.",
   "entries": {
     "guide-tour": {
       "source": "guide/tour.ts",
@@ -10,9 +10,14 @@
     "guide-view": {
       "source": "guide/view.tsx",
       "kind": "library"
+    },
+    "locale": {
+      "source": "locale.ts",
+      "kind": "library"
     }
   },
   "dependencies": {
+    "ziran/i18n": "latest",
     "ziran/scroll": "latest",
     "ziran/ui": "latest"
   }
