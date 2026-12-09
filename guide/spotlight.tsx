@@ -1,14 +1,14 @@
-import { bounds, viewport } from "ziran/ui";
+import { bounds, viewport } from "ziran";
 import type { Element } from "ziran";
-import type { KeyEvent } from "ziran/ui";
+import type { KeyEvent } from "ziran";
 import {
   spotlightFocus,
   spotlightPanel,
   spotlightRadius,
   spotlightScrim
 } from "./layout";
-import { fitText } from "../../../../modules/ui/text-fit";
-import { scrollBy } from "../../../../modules/scroll";
+import { fitText } from "ziran/ui/text-fit";
+import { scrollBy } from "ziran/scroll/index";
 import "./spotlight.css";
 
 export interface SpotlightProps {

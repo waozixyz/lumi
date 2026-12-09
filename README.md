@@ -19,7 +19,8 @@ focused button; Left/Right move between steps, and Escape closes the guide.
 The panel also advances on a press outside its controls. In short windows, long
 paragraphs scroll independently while the heading and actions stay visible.
 
-The host imports `modules/mui` before its own styles. Material tokens supply
+The host imports the `ziran/mui` stylesheets listed in `app.tsx` before its own
+styles. Material tokens supply
 button contrast, control shape, surfaces, focus and elevation. Guide typography
 uses the same system-scaled Material font tokens as the text fitter.
 The panel reserves the measured heading and action heights
@@ -36,16 +37,19 @@ Its 109 exposed language catalogs have complete key coverage; new prose uses
 machine translations and still needs native-speaker review.
 
 ```tsx
-import "../../../modules/mui";
 import {createTour} from "../lumi/guide/tour";
 import {Guide} from "../lumi/guide/view";
 ```
 
 Keep app-specific anchors, eligibility and saved-progress writes in the host.
-Lumi has no Entity or Habits dependency. SDK text-fitting and scroll helpers stay
-in `modules/ui` and `modules/scroll` because they are useful outside guides.
+Lumi has no Entity or Habits dependency. It uses the `ziran/ui` and
+`ziran/scroll` packages for text fitting and scrolling.
 
-From the enclosing SDK:
+Run `ziran install` from the Lumi project directory after cloning. Run
+`ziran update` from the same directory to refresh the local packages and the
+lockfile. Commit changes to `ziran-packages.lock` with the app.
+
+Run the existing check from the enclosing SDK.
 
 ```sh
 npm run check:lumi

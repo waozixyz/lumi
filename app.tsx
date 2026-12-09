@@ -1,15 +1,25 @@
-import { systemTheme } from "../../../modules/mui/system";
+import { systemTheme } from "ziran/mui/system";
 
 const appearance = systemTheme();
-import "../../../modules/mui";
+import "ziran/mui/palette.css";
+import "ziran/mui/foundation.css";
+import "ziran/mui/typography.css";
+import "ziran/mui/controls.css";
+import "ziran/mui/selection.css";
+import "ziran/mui/surfaces.css";
+import "ziran/mui/navigation.css";
+import "ziran/mui/layout.css";
+import "ziran/mui/progress.css";
+import "ziran/mui/accordion.css";
+import "ziran/mui/platform.css";
 import "./app.css";
 import { signal, readData, writeData } from "ziran";
 import {
   languageCodes,
   languageNames,
   languageDirections
-} from "../../../modules/i18n/languages";
-import { filled } from "../../../modules/text/format";
+} from "ziran/i18n/languages";
+import { filled } from "ziran/text/format";
 import { createTour } from "./guide/tour";
 import { Guide } from "./guide/view";
 import { t } from "./locale";
