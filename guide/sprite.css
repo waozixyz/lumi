@@ -1,0 +1,25 @@
+.lumi-sprite {
+  width: 72px;
+  height: 59px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.lumi-sprite-strip {
+  display: flex;
+  width: 576px;
+  height: 59px;
+  margin-left: 0;
+  animation: lumi-hover 800ms steps(8, end) infinite;
+}
+.lumi-sprite-strip img {
+  display: block;
+  flex-shrink: 0;
+}
+@keyframes lumi-hover {
+  from {
+    margin-left: 0;
+  }
+  to {
+    margin-left: -576px;
+  }
+}

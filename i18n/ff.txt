@@ -2,6 +2,7 @@ language_label|Ɗemngal
 guide_title|Ardotooɗo
 back_button|Ko caggal
 next_button|Ko adii
+finish_button|Gasnu
 close_button|Udditde
 tutorial_step_progress|Ɗatal %d ngal %d
 welcome|On njaaraama e Lumi

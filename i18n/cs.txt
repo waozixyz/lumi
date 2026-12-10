@@ -2,6 +2,7 @@ language_label|Jazyk
 guide_title|Průvodce
 back_button|Zpět
 next_button|Další
+finish_button|Dokončit
 close_button|Zavřít
 tutorial_step_progress|Krok %d ze %d
 welcome|Vítejte v Lumi

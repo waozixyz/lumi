@@ -1,7 +1,9 @@
 import { Spotlight } from "./spotlight";
+import { LumiSprite } from "./sprite";
 import type { Element } from "ziran";
 
 export interface GuideLabels {
+  title: () => string;
   previous: () => string;
   next: () => string;
   finish: () => string;
@@ -46,7 +48,7 @@ export function Guide(props: GuideProps): Element {
       anchor={props.anchor}
       text={props.text}
       shape={props.shape}
-      label={() => "Lumi"}
+      label={props.labels.title}
       progress={() => props.labels.progress(props.index() + 1, props.count)}
       previousLabel={props.labels.previous}
       nextLabel={() =>
@@ -54,6 +56,7 @@ export function Guide(props: GuideProps): Element {
       }
       closeLabel={props.labels.close}
       hasPrevious={() => props.index() > 0}
+      mascot={<LumiSprite />}
       previousIcon={<Arrow back />}
       nextIcon={
         <div when={props.index() < props.count - 1}>

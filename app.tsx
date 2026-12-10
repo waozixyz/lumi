@@ -14,11 +14,7 @@ import "ziran/mui/accordion.css";
 import "ziran/mui/platform.css";
 import "./app.css";
 import { signal, readData, writeData } from "ziran";
-import {
-  languageCodes,
-  languageNames,
-  languageDirections
-} from "ziran/i18n/languages";
+import { languageCodes, languageNames, languageDirections } from "ziran/i18n/languages";
 import { filled } from "ziran/text/format";
 import { createTour } from "./guide/tour";
 import { Guide } from "./guide/view";
@@ -105,9 +101,10 @@ export function App() {
         text={() => t(locale.value, steps[tour.index.value])}
         shape={() => (tour.index.value === 0 ? "rounded" : "pill")}
         labels={{
+          title: () => t(locale.value, "guide_title"),
           previous: () => t(locale.value, "back_button"),
           next: () => t(locale.value, "next_button"),
-          finish: () => t(locale.value, "close_button"),
+          finish: () => t(locale.value, "finish_button"),
           close: () => t(locale.value, "close_button"),
           progress: (current, total) =>
             filled(t(locale.value, "tutorial_step_progress"), current, total)

@@ -2,6 +2,7 @@ language_label|Orurimi
 guide_title|Omuhabuzi
 back_button|Omugongo
 next_button|Ekindi
+finish_button|Maririza
 close_button|Kwinga
 tutorial_step_progress|Eidaara %d rya %d
 welcome|Nitubaakira omu Lumi .

@@ -2,6 +2,7 @@ language_label|Monoko ya koloba
 guide_title|Mokambi ya motambwisi
 back_button|Kozonga sima
 next_button|Na sima
+finish_button|Silisa
 close_button|Kokanga
 tutorial_step_progress|Etape %d ya %d .
 welcome|Boyei malamu na Lumi

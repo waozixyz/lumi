@@ -2,6 +2,7 @@ language_label|Абызшәа
 guide_title|Амҩақәҵага
 back_button|Шьҭахьҟа
 next_button|Анаҩстәи
+finish_button|Ихыркәшатәуп
 close_button|Иарктәуп
 tutorial_step_progress|Ашьаҿа %d аҟынтә %d
 welcome|Бзиала шәаабеит Луми

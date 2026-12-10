@@ -2,6 +2,7 @@ language_label|Хэлэ
 guide_title|Заабари
 back_button|Хойто
 next_button|Удаадахи
+finish_button|Дүүргэхэ
 close_button|Хааха
 tutorial_step_progress|%d-эй %d алхам
 welcome|Lumi-да амаршалаад байнабди

@@ -2,6 +2,7 @@ language_label|Thoŋ
 guide_title|Kë ye kɔc nyuɔ̈ɔ̈th
 back_button|Dhuk ciëën
 next_button|Kë bɔ̈
+finish_button|Thök
 close_button|Thiök
 tutorial_step_progress|Këk %d ë %d
 welcome|Yïn acï bɛ̈n Lumi

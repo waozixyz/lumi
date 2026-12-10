@@ -2,6 +2,7 @@ language_label|Langwej we yu de tɔk
 guide_title|Gayd fɔ di pɔsin
 back_button|Bak bak
 next_button|Di nɛks wan
+finish_button|Dɔn
 close_button|Klos
 tutorial_step_progress|Step %d fɔ %d
 welcome|Wi de wɛlkɔm yu na Lumi

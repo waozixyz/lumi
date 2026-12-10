@@ -2,6 +2,7 @@ language_label|Jezik
 guide_title|Vodič
 back_button|Nazad
 next_button|Dalje
+finish_button|Završi
 close_button|Zatvori
 tutorial_step_progress|Step %d of %d
 welcome|Dobrodošli u Lumi

@@ -2,6 +2,7 @@ language_label|Asụsụ
 guide_title|Nduzi
 back_button|Azụ
 next_button|Ọzọ
+finish_button|Mechaa
 close_button|Mechie
 tutorial_step_progress|Nzọụkwụ %d nke %d
 welcome|Nnọọ na Lumi

@@ -2,6 +2,7 @@ language_label|Language
 guide_title|Guide
 back_button|Back
 next_button|Deinde
+finish_button|Finire
 close_button|Close
 tutorial_step_progress|Gradus %d ex %d
 welcome|Welcome to Lumi

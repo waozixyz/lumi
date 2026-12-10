@@ -2,6 +2,7 @@ language_label|ભાષા
 guide_title|માર્ગદર્શિકા
 back_button|પાછા
 next_button|આગળ
+finish_button|સમાપ્ત કરો
 close_button|બંધ
 tutorial_step_progress|પગલું %d માંથી %d
 welcome|Lumi માં આપનું સ્વાગત છે

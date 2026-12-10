@@ -2,6 +2,7 @@ language_label|Kanko
 guide_title|Gafe min bɛ wele ko Guide
 back_button|Kɔfɛ
 next_button|O kɔfɛ
+finish_button|A ban
 close_button|Da tugu
 tutorial_step_progress|Taabolo %d ka %d .
 welcome|Aw ni ce Lumi la

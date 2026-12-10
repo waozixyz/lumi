@@ -2,6 +2,7 @@ language_label|Dho
 guide_title|Jatel wi lembe
 back_button|Dok cen
 next_button|Ma lubo
+finish_button|Tyek
 close_button|Cego
 tutorial_step_progress|Thenge %d pa %d
 welcome|Jolowu i Lumi

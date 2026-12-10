@@ -2,6 +2,7 @@ language_label|Hizkuntza
 guide_title|Gida
 back_button|Atzera
 next_button|Hurrengoa
+finish_button|Amaitu
 close_button|Itxi
 tutorial_step_progress|%d/%d urratsa
 welcome|Ongi etorri Lumi-ra

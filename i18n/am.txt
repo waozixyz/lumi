@@ -2,6 +2,7 @@ language_label|ቋንቋ
 guide_title|መመሪያ
 back_button|ተመለስ
 next_button|ቀጣይ
+finish_button|ጨርስ
 close_button|ዝጋ
 tutorial_step_progress|ደረጃ %d ከ %d
 welcome|ወደ Lumi እንኳን በደህና መጡ

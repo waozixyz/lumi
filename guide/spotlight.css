@@ -9,15 +9,31 @@
 .lumi-spotlight::backdrop {
   background: transparent;
 }
-.lumi-spotlight svg {
+.lumi-spotlight-stage {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.lumi-spotlight-gap {
+  flex-shrink: 0;
+}
+.lumi-spotlight-region {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+.lumi-spotlight-above {
+  justify-content: flex-end;
+}
+.lumi-spotlight-focus {
   display: block;
+  pointer-events: none;
 }
 .lumi-spotlight-panel {
-  position: relative;
   box-sizing: border-box;
-  padding: 8px 16px 16px;
-  border: none;
-  box-shadow: var(--mui-elevation-3);
+  padding: 4px 16px 16px;
+  border: 1px solid var(--mui-outline);
   border-radius: var(--mui-radius-dialog);
   background: var(--mui-surface-raised);
   color: var(--mui-text);
@@ -29,23 +45,17 @@
   align-items: center;
   gap: 8px;
   min-height: 48px;
-  margin-bottom: 8px;
-}
-.lumi-spotlight-heading {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  line-height: 1.2;
-}
-.lumi-spotlight-heading strong {
-  display: block;
-  font-size: var(--mui-font-14);
-  font-weight: 600;
+  margin-bottom: 4px;
 }
 .lumi-spotlight-header p {
   margin: 0;
   font-size: var(--mui-font-12);
   color: var(--mui-text-secondary);
+}
+.lumi-spotlight-text {
+  margin: 0;
+  font-size: var(--mui-font-14);
+  line-height: 1.45;
 }
 .lumi-spotlight button {
   box-sizing: border-box;
@@ -64,44 +74,33 @@
 .lumi-spotlight button span {
   display: block;
   margin: 0;
-  flex-shrink: 0;
+}
+.lumi-spotlight .lumi-spotlight-action-label {
+  min-width: 0;
+  flex-shrink: 1;
 }
 .lumi-spotlight .lumi-spotlight-action-icon {
   display: flex;
+  flex-shrink: 0;
 }
 .lumi-spotlight .lumi-spotlight-close {
   width: 44px;
   height: 44px;
   padding: 10px;
+  flex-shrink: 0;
 }
 .lumi-spotlight-actions {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 8px;
-}
-.lumi-spotlight-actions-stacked {
-  flex-direction: column;
-}
-.lumi-spotlight-actions-stacked button span {
-  min-width: 0;
-  flex-shrink: 1;
-}
-.lumi-spotlight-actions-stacked button .lumi-spotlight-action-icon {
-  flex-shrink: 0;
+  margin-top: 12px;
 }
 .lumi-spotlight-space {
   flex-grow: 1;
 }
-.lumi-spotlight-text {
-  overflow: auto;
-}
 .lumi-spotlight-compact {
-  padding-top: 4px;
+  padding-top: 0;
   padding-bottom: 4px;
-}
-.lumi-spotlight-compact .lumi-spotlight-header {
-  margin-bottom: 4px;
 }
 .lumi-spotlight-compact .lumi-spotlight-actions {
   margin-top: 4px;

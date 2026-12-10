@@ -2,6 +2,7 @@ language_label|Lenguahe
 guide_title|Giya
 back_button|Balik
 next_button|Sunod
+finish_button|Tapuson
 close_button|Magsira
 tutorial_step_progress|Tikang %d sang %d
 welcome|Welcome sa Lumi

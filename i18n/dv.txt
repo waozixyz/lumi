@@ -2,6 +2,7 @@ language_label|ބަސް
 guide_title|ގައިޑް
 back_button|ފަހަތަށް
 next_button|ދެން
+finish_button|ނިންމާ
 close_button|ބަންދުކުރުން
 tutorial_step_progress|%d ގެ %d ފިޔަވަޅު
 welcome|ލޫމީއަށް މަރުހަބާ

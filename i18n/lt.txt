@@ -2,6 +2,7 @@ language_label|Kalba
 guide_title|Vadovas
 back_button|Atgal
 next_button|Kitas
+finish_button|Baigti
 close_button|Uždaryti
 tutorial_step_progress|%d veiksmas iš %d
 welcome|Sveiki atvykę į Lumi

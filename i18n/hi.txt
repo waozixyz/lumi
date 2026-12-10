@@ -2,6 +2,7 @@ language_label|भाषा
 guide_title|गाइड
 back_button|वापस
 next_button|अगला
+finish_button|समाप्त करें
 close_button|बंद करें
 tutorial_step_progress|चरण %d का %d
 welcome|लूमी में आपका स्वागत है

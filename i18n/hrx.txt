@@ -2,6 +2,7 @@ language_label|Xprooch
 guide_title|Richtlinie
 back_button|Rück
 next_button|Neekst
+finish_button|Fertich
 close_button|Xlos
 tutorial_step_progress|Xrit %d fon %d
 welcome|Wilkommen in Lumi

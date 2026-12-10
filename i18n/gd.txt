@@ -2,6 +2,7 @@ language_label|Cànain
 guide_title|Treòir
 back_button|Ais
 next_button|Air adhart
+finish_button|Crìochnaich
 close_button|Dùin
 tutorial_step_progress|Ceum %d de %d
 welcome|Fàilte gu Lumi

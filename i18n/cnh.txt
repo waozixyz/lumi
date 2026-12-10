@@ -2,6 +2,7 @@ language_label|Holh
 guide_title|Lamhruainak
 back_button|Hnulei
 next_button|A hnu
+finish_button|Dih
 close_button|Khar
 tutorial_step_progress|%d chungin %d step
 welcome|Lumi ah kan in don hna

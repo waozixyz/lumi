@@ -2,6 +2,7 @@ language_label|Ziman
 guide_title|Rêber
 back_button|Vegere
 next_button|Piştre
+finish_button|Biqedîne
 close_button|Girtin
 tutorial_step_progress|Gav %d ji %d
 welcome|Bi xêr hatî Lumi

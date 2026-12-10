@@ -2,6 +2,7 @@ language_label|Ndinga
 guide_title|Lutwadisu
 back_button|Na nima
 next_button|ya ke landa
+finish_button|Manisa
 close_button|Kukanga
 tutorial_step_progress|Kitambi ya %d ya %d
 welcome|Beno me kwisa mbote na Lumi .

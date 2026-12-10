@@ -2,6 +2,7 @@ language_label|Lang
 guide_title|Gid
 back_button|Retounen
 next_button|Apre sa
+finish_button|Fini
 close_button|Fèmen
 tutorial_step_progress|Etap %d nan %d
 welcome|Byenveni nan Lumi

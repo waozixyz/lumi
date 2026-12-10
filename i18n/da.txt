@@ -2,6 +2,7 @@ language_label|Sprog
 guide_title|Vejledning
 back_button|Tilbage
 next_button|Næste
+finish_button|Afslut
 close_button|Luk
 tutorial_step_progress|Trin %d af %d
 welcome|Velkommen til Lumi

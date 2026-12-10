@@ -2,6 +2,7 @@ language_label|ភាសា
 guide_title|ការណែនាំ
 back_button|ថយក្រោយ
 next_button|បន្ទាប់
+finish_button|បញ្ចប់
 close_button|បិទ
 tutorial_step_progress|ជំហាន %d នៃ %d
 welcome|សូមស្វាគមន៍មកកាន់ Lumi

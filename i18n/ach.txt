@@ -2,6 +2,7 @@ language_label|Leb
 guide_title|Lanyut
 back_button|Dok cen
 next_button|Ma lubo
+finish_button|Tyek
 close_button|Ceng
 tutorial_step_progress|Tyelo %d me %d
 welcome|Wajolo i Lumi

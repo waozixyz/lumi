@@ -2,6 +2,7 @@ language_label|Basa
 guide_title|Panuntun
 back_button|Mbalik
 next_button|Salajengipun
+finish_button|Rampung
 close_button|Nutup
 tutorial_step_progress|Langkah %d saka %d
 welcome|Sugeng rawuh ing Lumi

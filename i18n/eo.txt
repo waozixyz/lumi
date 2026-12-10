@@ -2,6 +2,7 @@ language_label|Lingvo
 guide_title|Gvidilo
 back_button|Reen
 next_button|Poste
+finish_button|Fini
 close_button|Fermi
 tutorial_step_progress|Paŝo %d de %d
 welcome|Bonvenon al Lumi

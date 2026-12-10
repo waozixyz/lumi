@@ -2,6 +2,7 @@ language_label|Llengua
 guide_title|Guia
 back_button|Enrere
 next_button|A continuació
+finish_button|Finalitza
 close_button|Tancar
 tutorial_step_progress|Pas %d de %d
 welcome|Benvingut a Lumi

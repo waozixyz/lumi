@@ -2,6 +2,7 @@ language_label|语言
 guide_title|指南
 back_button|返回
 next_button|下一步
+finish_button|完成
 close_button|关闭
 tutorial_step_progress|步骤 %d / %d
 welcome|欢迎来到绿米

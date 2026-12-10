@@ -2,6 +2,7 @@ language_label|Lus
 guide_title|§ 10 ZPO
 back_button|IB
 next_button|1 ZPO
+finish_button|Ua tiav
 close_button|ZPO
 tutorial_step_progress|Kauj Ruam %d ntawm %d
 welcome|Zoo siab txais tos rau Lumi

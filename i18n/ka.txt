@@ -2,6 +2,7 @@ language_label|ენა
 guide_title|გზამკვლევი
 back_button|უკან
 next_button|შემდეგი
+finish_button|დასრულება
 close_button|დახურვა
 tutorial_step_progress|ნაბიჯი %d %d-დან
 welcome|კეთილი იყოს თქვენი მობრძანება Lumi-ში

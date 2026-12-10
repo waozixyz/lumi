@@ -2,6 +2,7 @@ language_label|Kasa a wɔde di dwuma
 guide_title|Akwankyerɛ
 back_button|Akyi
 next_button|Nea edi hɔ
+finish_button|Wie
 close_button|To mu
 tutorial_step_progress|Anamɔn %d a ɛwɔ %d mu
 welcome|Yɛma wo akwaaba ba Lumi

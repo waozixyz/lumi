@@ -2,6 +2,7 @@ language_label|ಭಾಷೆ
 guide_title|ಮಾರ್ಗದರ್ಶಿ
 back_button|ಹಿಂದೆ
 next_button|ಮುಂದೆ
+finish_button|ಮುಗಿಸಿ
 close_button|ಮುಚ್ಚಿ
 tutorial_step_progress|ಹಂತ %d ರಲ್ಲಿ %d
 welcome|ಲುಮಿಗೆ ಸುಸ್ವಾಗತ

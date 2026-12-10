@@ -2,6 +2,7 @@ language_label|Nyelv
 guide_title|Útmutató
 back_button|Vissza
 next_button|Következő
+finish_button|Befejezés
 close_button|Bezárás
 tutorial_step_progress|%d/%d. lépés
 welcome|Üdvözöljük a Lumiban

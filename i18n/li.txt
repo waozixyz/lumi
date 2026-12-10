@@ -2,6 +2,7 @@ language_label|Taol
 guide_title|Gids
 back_button|Terug
 next_button|Volgende
+finish_button|Aafsluute
 close_button|Sluite
 tutorial_step_progress|Stap %d vaan %d
 welcome|Welkom bij Lumi

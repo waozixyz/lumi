@@ -2,6 +2,7 @@ language_label|Тел
 guide_title|Ҡулланма
 back_button|Артҡа
 next_button|Артабан
+finish_button|Тамамлау
 close_button|Ябыу
 tutorial_step_progress|%d-дың %d аҙымы
 welcome|Рәхим итегеҙ Lumi

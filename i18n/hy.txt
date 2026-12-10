@@ -2,6 +2,7 @@ language_label|Լեզու
 guide_title|ուղեցույց
 back_button|Ետ
 next_button|Հաջորդ
+finish_button|Ավարտել
 close_button|Փակել
 tutorial_step_progress|Քայլ %d %d-ից
 welcome|Բարի գալուստ Lumi

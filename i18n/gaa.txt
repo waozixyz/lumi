@@ -2,6 +2,7 @@ language_label|Wiemɔ
 guide_title|Gbɛtsɔɔmɔ
 back_button|Sɛɛ
 next_button|Nɔ ni nyiɛ sɛɛ
+finish_button|Gbe naa
 close_button|Gbalamɔ
 tutorial_step_progress|Gbɛ %d kɛjɛ %d
 welcome|Wɔhereɔ bo kɛbaa Lumi

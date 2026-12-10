@@ -2,6 +2,7 @@ language_label|Γλώσσα
 guide_title|Οδηγός
 back_button|Πίσω
 next_button|Επόμενο
+finish_button|Ολοκλήρωση
 close_button|Κλείσιμο
 tutorial_step_progress|Βήμα %d από %d
 welcome|Καλώς ήρθατε στο Lumi

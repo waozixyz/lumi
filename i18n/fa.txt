@@ -2,6 +2,7 @@ language_label|زبان
 guide_title|راهنما
 back_button|برگشت
 next_button|بعدی
+finish_button|پایان
 close_button|بستن
 tutorial_step_progress|مرحله %d از %d
 welcome|به Lumi خوش آمدید

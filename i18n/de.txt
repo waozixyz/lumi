@@ -2,6 +2,7 @@ language_label|Sprache
 guide_title|Anleitung
 back_button|Zurück
 next_button|Weiter
+finish_button|Fertig
 close_button|Schließen
 tutorial_step_progress|Schritt %d von %d
 welcome|Willkommen bei Lumi

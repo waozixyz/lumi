@@ -11,23 +11,27 @@ write. Failed completion writes preserve the current step for retry. Scope chang
 clear manual progress; a completion crossing an owner change cannot dismiss the
 new owner's guide. The controller imports only the Ziran signal API.
 
-`guide/view.tsx` supplies the Lumi identity, navigation icons and translated-label
-contract. `guide/spotlight.tsx` owns anchor reveal, responsive placement, fitted
-text, a rounded scrim hole and matching outline. Target shapes can be rounded
-rectangles or pills. Next receives initial focus. Enter and Space activate the
-focused button; Left/Right move between steps, and Escape closes the guide.
-The panel also advances on a press outside its controls. In short windows, long
-paragraphs scroll independently while the heading and actions stay visible.
+`guide/view.tsx` supplies the navigation icons, the translated-label contract and
+Lumi herself: `guide/sprite.tsx` shows her original flight sheet
+(`assets/guide-flight.webp`, sixteen 192 by 157 frames on a 200 by 165 grid) as
+eight right-facing frames that a CSS keyframe animation steps through at ten
+frames a second. The guide does not name itself; the host's title label names
+the dialog for assistive technology.
+
+`guide/spotlight.tsx` owns anchor reveal, placement and the target outline.
+Target shapes can be rounded rectangles or pills. Nothing shades the app behind
+the guide: only the outline marks the target, and the panel has its own surface
+and border. The panel takes the larger free band above or below the target and
+sizes to its content inside that band, so placement reads only the target's
+bounds. When neither band is usable, the panel rests at the bottom of the window.
+Long text scrolls inside the panel. Next receives initial focus. Enter and Space
+activate the focused button; Left/Right move between steps, and Escape closes the
+guide. The panel also advances on a press outside its controls. The last step's
+button uses the `finish_button` label.
 
 The host imports the `ziran/mui` stylesheets listed in `app.tsx` before its own
-styles. Material tokens supply
-button contrast, control shape, surfaces, focus and elevation. Guide typography
-uses the same system-scaled Material font tokens as the text fitter.
-The panel reserves the measured heading and action heights
-before fitting its paragraph, so enlarged text retains its available scroll area.
-Navigation buttons stack when their measured labels and icons exceed a half row.
-If the controls fill a short viewport, the whole panel scrolls to keep its text
-and actions accessible.
+styles. Material tokens supply button contrast, control shape, surfaces, focus
+and system-scaled typography.
 
 Hosts provide all guide text and labels, own persistence and route changes, and
 choose stable anchor IDs. Importing Lumi does not read app data, select accounts
@@ -42,8 +46,8 @@ import {Guide} from "../lumi/guide/view";
 ```
 
 Keep app-specific anchors, eligibility and saved-progress writes in the host.
-Lumi has no Entity or Habits dependency. It uses the `ziran/ui` and
-`ziran/scroll` packages for text fitting and scrolling.
+Lumi has no Entity or Habits dependency. It uses the `ziran/scroll` package to
+reveal the target.
 
 Run `ziran install` from the Lumi project directory after cloning. Run
 `ziran update` from the same directory to refresh the local packages and the

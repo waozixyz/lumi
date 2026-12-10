@@ -2,6 +2,7 @@ language_label|Lengua
 guide_title|Guida
 back_button|Derê
 next_button|Avanti
+finish_button|Finî
 close_button|Serrâ
 tutorial_step_progress|Passo %d de %d
 welcome|Benvenuo a Lumi .

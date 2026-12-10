@@ -2,6 +2,7 @@ language_label|Wika
 guide_title|Gabay
 back_button|Bumalik
 next_button|Susunod
+finish_button|Tapusin
 close_button|Isara
 tutorial_step_progress|Hakbang %d ng %d
 welcome|Maligayang pagdating sa Lumi

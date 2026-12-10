@@ -2,6 +2,7 @@ language_label|भाषा के बारे में बतावल गइ
 guide_title|गाइड के बा
 back_button|वापस आ गइल बा
 next_button|आगे के बा
+finish_button|खतम करीं
 close_button|बंद कर दिहल जाला
 tutorial_step_progress|%d के चरण %d बा।
 welcome|लुमी में राउर स्वागत बा

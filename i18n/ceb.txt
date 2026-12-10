@@ -2,6 +2,7 @@ language_label|Pinulongan
 guide_title|Giya
 back_button|Balik
 next_button|Sunod
+finish_button|Humana
 close_button|Pagsira
 tutorial_step_progress|Lakang %d sa %d
 welcome|Welcome sa Lumi

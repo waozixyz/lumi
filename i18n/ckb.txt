@@ -2,6 +2,7 @@ language_label|زمان
 guide_title|ڕێنمایی
 back_button|گەڕانەوە
 next_button|دواتر
+finish_button|تەواوکردن
 close_button|داخستنی
 tutorial_step_progress|هەنگاوی %d لە %d
 welcome|بەخێربێن بۆ لومی

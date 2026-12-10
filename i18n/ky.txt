@@ -2,6 +2,7 @@ language_label|Тил
 guide_title|Гид
 back_button|Артка
 next_button|Кийинки
+finish_button|Бүтүрүү
 close_button|Жабуу
 tutorial_step_progress|%d кадамдын %d кадамы
 welcome|Lumiге кош келиңиз

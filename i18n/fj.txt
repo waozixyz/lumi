@@ -2,6 +2,7 @@ language_label|Vosa
 guide_title|iDusidusi
 back_button|Lesu tale
 next_button|Tarava
+finish_button|Vakaotia
 close_button|Voleka
 tutorial_step_progress|Kalawa %d ni %d
 welcome|Vinaka vakalevu na Lumi .

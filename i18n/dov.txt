@@ -2,6 +2,7 @@ language_label|Mwaambo
 guide_title|Bweendelezi
 back_button|Kujokela
 next_button|Chitobela
+finish_button|Manizya
 close_button|Jala
 tutorial_step_progress|Ntaamu %d ya %d
 welcome|Watambulwa ku Lumi

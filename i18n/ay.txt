@@ -2,6 +2,7 @@ language_label|Arunaka
 guide_title|Uñakipañataki
 back_button|Qhipa tuqiru
 next_button|Ukatxa
+finish_button|Tukuyaña
 close_button|Jist’antaña
 tutorial_step_progress|Paso %d ukax %d ukankiwa.
 welcome|Lumi ukarux walikpun jutapxtaxa

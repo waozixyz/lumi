@@ -2,6 +2,7 @@ language_label|Dil
 guide_title|Bələdçi
 back_button|Geri
 next_button|Sonrakı
+finish_button|Bitir
 close_button|Bağlayın
 tutorial_step_progress|%d addımdan %d addım
 welcome|Lumi-yə xoş gəlmisiniz

@@ -2,6 +2,7 @@ language_label|Тиль .
 guide_title|Ёл косьтериджи .
 back_button|Аркъа .
 next_button|Невбеттеки .
+finish_button|Bitir
 close_button|Къапатмакъ .
 tutorial_step_progress|%d нинъ %d адымы
 welcome|Лумиге хош кельдинъиз .

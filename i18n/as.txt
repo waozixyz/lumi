@@ -2,6 +2,7 @@ language_label|ভাষা
 guide_title|গাইড
 back_button|পিছলৈ
 next_button|পৰৱৰ্তী
+finish_button|সমাপ্ত
 close_button|বন্ধ কৰক
 tutorial_step_progress|%d ৰ %d পদক্ষেপ
 welcome|লুমিলৈ আপোনাক স্বাগতম

@@ -2,6 +2,7 @@ language_label|भास
 guide_title|मार्गदर्शक
 back_button|फाटीं
 next_button|फुडें
+finish_button|सोंपय
 close_button|बंद करचें
 tutorial_step_progress|%d चें पावल %d.
 welcome|लुमीक येवकार

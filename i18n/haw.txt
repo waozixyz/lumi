@@ -2,6 +2,7 @@ language_label|Olelo
 guide_title|alakai
 back_button|Ka hope
 next_button|A laila
+finish_button|Hoʻopau
 close_button|Pili
 tutorial_step_progress|Kaʻanuʻu %d o %d
 welcome|Welina mai iā Lumi

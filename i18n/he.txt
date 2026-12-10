@@ -2,6 +2,7 @@ language_label|שפה
 guide_title|מדריך
 back_button|חזרה
 next_button|הבא
+finish_button|סיום
 close_button|סגור
 tutorial_step_progress|שלב %d מתוך %d
 welcome|ברוכים הבאים ללומי

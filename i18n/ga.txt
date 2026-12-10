@@ -2,6 +2,7 @@ language_label|Teanga
 guide_title|Treoir
 back_button|Ar ais
 next_button|Ar Aghaidh
+finish_button|Críochnaigh
 close_button|Dún
 tutorial_step_progress|Céim %d de %d
 welcome|Fáilte go Lumi

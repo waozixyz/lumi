@@ -2,6 +2,7 @@ language_label|Yezh
 guide_title|Titouroù
 back_button|En-dro
 next_button|Da heul
+finish_button|Echuiñ
 close_button|Serriñ
 tutorial_step_progress|Pazenn %d eus %d
 welcome|Degemer mat war Lumi

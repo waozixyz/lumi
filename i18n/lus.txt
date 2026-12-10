@@ -2,6 +2,7 @@ language_label|Ṭawng hman dan
 guide_title|Kaihhruaina
 back_button|Hnunglam
 next_button|A dawt leh
+finish_button|Tihfel rawh
 close_button|Khar rawh
 tutorial_step_progress|%d atanga step %d.
 welcome|Lumi ah hian kan lo lawm a che

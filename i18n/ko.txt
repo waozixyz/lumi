@@ -2,6 +2,7 @@ language_label|언어
 guide_title|가이드
 back_button|뒤로
 next_button|다음
+finish_button|완료
 close_button|닫기
 tutorial_step_progress|%d / %d단계
 welcome|루미에 오신 것을 환영합니다

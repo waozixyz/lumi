@@ -2,6 +2,7 @@ language_label|言語
 guide_title|ガイド
 back_button|戻る
 next_button|次へ
+finish_button|完了
 close_button|閉じる
 tutorial_step_progress|ステップ %d / %d
 welcome|ルミへようこそ

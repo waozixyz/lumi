@@ -2,6 +2,7 @@ language_label|Basa .
 guide_title|Peudoman
 back_button|Kembali
 next_button|Selanjutnya
+finish_button|Seulesoe
 close_button|Peutôp
 tutorial_step_progress|Langkah %d nibak %d .
 welcome|Selamat teuka bak Lumi .

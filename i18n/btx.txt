@@ -2,6 +2,7 @@ language_label|Bahasa .
 guide_title|Panduan .
 back_button|Mulihken
 next_button|Selanjutna
+finish_button|Dung
 close_button|Tutup .
 tutorial_step_progress|Langkah %d ibas %d nari.
 welcome|Selamat datang ibas Lumi .

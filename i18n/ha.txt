@@ -2,6 +2,7 @@ language_label|Harshe
 guide_title|Jagora
 back_button|Baya
 next_button|Na gaba
+finish_button|Gama
 close_button|Kusa
 tutorial_step_progress|Mataki %d na %d
 welcome|Barka da zuwa Lumi

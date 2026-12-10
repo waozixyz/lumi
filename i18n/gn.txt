@@ -2,6 +2,7 @@ language_label|Ñe’ẽ
 guide_title|Ñemboguatarã
 back_button|Ojevy
 next_button|Upe rire
+finish_button|Mohu'ã
 close_button|Oñemboty
 tutorial_step_progress|Paso %d %d rehegua.
 welcome|Peju porãite Lumi-pe
