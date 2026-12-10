@@ -13,8 +13,8 @@
     "types": [],
     "paths": {
       "ziran/*": [
-        "./modules/*.zx.d.ts",
-        "./modules/*"
+        "./modules/ziran/*.zx.d.ts",
+        "./modules/ziran/*"
       ]
     }
   },
