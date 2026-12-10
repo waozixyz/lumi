@@ -30,12 +30,15 @@ export function spotlightFocus(
   };
 }
 
+export const spotlightSide = 82;
+
 export function spotlightRegion(
   focus: Rectangle,
   width: number,
-  height: number
+  height: number,
+  side = 0
 ): PanelRegion {
-  const panelWidth = Math.min(320, width - 24);
+  const panelWidth = Math.min(320 + side, width - 24);
   const x = Math.max(12, Math.min(width - panelWidth - 12, focus.x));
   const belowTop = focus.y + focus.height + 12;
   const below = height - 12 - belowTop,

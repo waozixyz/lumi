@@ -1,7 +1,12 @@
 import { bounds, viewport } from "ziran";
 import type { Element } from "ziran";
 import type { KeyEvent } from "ziran";
-import { spotlightFocus, spotlightRadius, spotlightRegion } from "./layout";
+import {
+  spotlightFocus,
+  spotlightRadius,
+  spotlightRegion,
+  spotlightSide
+} from "./layout";
 import { scrollBy } from "ziran/scroll/index";
 import "./spotlight.css";
 
@@ -37,8 +42,10 @@ export function Spotlight(props: SpotlightProps): Element {
       view().width,
       view().height
     );
-  const region = () => spotlightRegion(focus(), view().width, view().height);
-  const actionWidth = () => (region().width - 44) / 2;
+  const side = props.mascot ? spotlightSide : 0;
+  const region = () => spotlightRegion(focus(), view().width, view().height, side);
+  const panelWidth = () => region().width - side;
+  const actionWidth = () => (panelWidth() - 44) / 2;
   const radius = () =>
     spotlightRadius(focus(), props.shape ? props.shape() : "rounded");
   const visible = () =>
@@ -112,82 +119,116 @@ export function Spotlight(props: SpotlightProps): Element {
             height={region().height}
             style={`padding-left:${region().x}px`}
           >
-            <section
-              id={`${props.id}-panel`}
-              key={props.progress()}
-              className={`lumi-spotlight-panel${compact() ? " lumi-spotlight-compact" : ""}`}
-              width={region().width}
-              style={`max-height:${region().height}px`}
-              onClick={() => {
-                props.onNext();
-                return true;
-              }}
-            >
-              <header id={`${props.id}-header`} className="lumi-spotlight-header">
+            <div className="lumi-spotlight-row" width={region().width}>
+              <div className="lumi-spotlight-mascot" when={!!props.mascot}>
                 {props.mascot}
-                <p aria-live="polite">{props.progress()}</p>
-                <div className="lumi-spotlight-space" />
-                <button
-                  id={`${props.id}-close`}
-                  className="lumi-spotlight-close mui-icon-button"
-                  aria-label={props.closeLabel()}
-                  onClick={() => {
-                    props.onClose();
-                    return true;
-                  }}
-                  onKeyDown={keys}
+              </div>
+              <div
+                className="lumi-spotlight-tail"
+                when={!!props.mascot}
+                aria-hidden={true}
+              >
+                <svg
+                  className="lumi-spotlight-tail-edge"
+                  width={11}
+                  height={18}
+                  viewBox="0 0 11 18"
                 >
-                  {props.closeIcon ?? "×"}
-                </button>
-              </header>
-              <p id={`${props.id}-text`} className="lumi-spotlight-text">
-                {props.text()}
-              </p>
-              <footer id={`${props.id}-actions`} className="lumi-spotlight-actions">
-                <button
-                  id={`${props.id}-previous`}
-                  width={actionWidth()}
-                  when={props.hasPrevious()}
-                  className="mui-tonal"
-                  aria-label={props.previousLabel()}
-                  onClick={() => {
-                    props.onPrevious();
-                    return true;
-                  }}
-                  onKeyDown={keys}
+                  <path
+                    d="M11 0L0 9L11 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width={1}
+                  />
+                </svg>
+                <svg
+                  className="lumi-spotlight-tail-fill"
+                  width={11}
+                  height={18}
+                  viewBox="0 0 11 18"
                 >
-                  <span
-                    className="lumi-spotlight-action-icon"
-                    when={!!props.previousIcon}
+                  <path d="M11 1L1.5 9L11 17Z" fill="currentColor" />
+                </svg>
+              </div>
+              <section
+                id={`${props.id}-panel`}
+                key={props.progress()}
+                className={`lumi-spotlight-panel${compact() ? " lumi-spotlight-compact" : ""}`}
+                width={panelWidth()}
+                style={`max-height:${region().height}px`}
+                onClick={() => {
+                  props.onNext();
+                  return true;
+                }}
+              >
+                <header id={`${props.id}-header`} className="lumi-spotlight-header">
+                  <p aria-live="polite">{props.progress()}</p>
+                  <div className="lumi-spotlight-space" />
+                  <button
+                    id={`${props.id}-close`}
+                    className="lumi-spotlight-close mui-icon-button"
+                    aria-label={props.closeLabel()}
+                    onClick={() => {
+                      props.onClose();
+                      return true;
+                    }}
+                    onKeyDown={keys}
                   >
-                    {props.previousIcon}
-                  </span>
-                  <span className="lumi-spotlight-action-label">
-                    {props.previousLabel()}
-                  </span>
-                </button>
-                <div when={!props.hasPrevious()} width={actionWidth()} />
-                <button
-                  id={`${props.id}-next`}
-                  width={actionWidth()}
-                  className="lumi-spotlight-next mui-filled"
-                  aria-label={props.nextLabel()}
-                  autoFocus={true}
-                  onClick={() => {
-                    props.onNext();
-                    return true;
-                  }}
-                  onKeyDown={keys}
-                >
-                  <span className="lumi-spotlight-action-label">
-                    {props.nextLabel()}
-                  </span>
-                  <span className="lumi-spotlight-action-icon" when={!!props.nextIcon}>
-                    {props.nextIcon}
-                  </span>
-                </button>
-              </footer>
-            </section>
+                    {props.closeIcon ?? "×"}
+                  </button>
+                </header>
+                <p id={`${props.id}-text`} className="lumi-spotlight-text">
+                  {props.text()}
+                </p>
+                <footer id={`${props.id}-actions`} className="lumi-spotlight-actions">
+                  <button
+                    id={`${props.id}-previous`}
+                    width={actionWidth()}
+                    when={props.hasPrevious()}
+                    className="mui-tonal"
+                    aria-label={props.previousLabel()}
+                    onClick={() => {
+                      props.onPrevious();
+                      return true;
+                    }}
+                    onKeyDown={keys}
+                  >
+                    <span
+                      className="lumi-spotlight-action-icon"
+                      when={!!props.previousIcon}
+                    >
+                      {props.previousIcon}
+                    </span>
+                    <span className="lumi-spotlight-action-label">
+                      {props.previousLabel()}
+                    </span>
+                  </button>
+                  <div when={!props.hasPrevious()} width={actionWidth()} />
+                  <button
+                    id={`${props.id}-next`}
+                    width={actionWidth()}
+                    className="lumi-spotlight-next mui-filled"
+                    aria-label={props.nextLabel()}
+                    autoFocus={true}
+                    onClick={() => {
+                      props.onNext();
+                      return true;
+                    }}
+                    onKeyDown={keys}
+                  >
+                    <span className="lumi-spotlight-action-label">
+                      {props.nextLabel()}
+                    </span>
+                    <span
+                      className="lumi-spotlight-action-icon"
+                      when={!!props.nextIcon}
+                    >
+                      {props.nextIcon}
+                    </span>
+                  </button>
+                </footer>
+              </section>
+            </div>
           </div>
         </div>
         <svg

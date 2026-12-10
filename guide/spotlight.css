@@ -30,8 +30,40 @@
   display: block;
   pointer-events: none;
 }
+.lumi-spotlight-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+.lumi-spotlight-mascot {
+  display: flex;
+  flex-shrink: 0;
+  width: 72px;
+  margin-top: 2px;
+}
+.lumi-spotlight-tail {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  width: 11px;
+  height: 18px;
+  margin-top: 22px;
+  margin-right: -1px;
+}
+.lumi-spotlight-tail svg {
+  display: block;
+  flex-shrink: 0;
+}
+.lumi-spotlight-tail-edge {
+  color: var(--mui-outline);
+}
+.lumi-spotlight-tail-fill {
+  margin-left: -11px;
+  color: var(--mui-surface-raised);
+}
 .lumi-spotlight-panel {
   box-sizing: border-box;
+  flex-shrink: 0;
   padding: 4px 16px 16px;
   border: 1px solid var(--mui-outline);
   border-radius: var(--mui-radius-dialog);
