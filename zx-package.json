@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "name": "waozi-apps/lumi",
+  "name": "waozi/lumi",
   "description": "Lumi guide progression, spotlight view, and messages for Waozi applications.",
   "entries": {
     "guide-tour": {
