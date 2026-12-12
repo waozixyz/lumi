@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "waozi/lumi",
-  "description": "Lumi guide progression, spotlight view, and messages for Waozi applications.",
+  "description": "Lumi conversation, local commands and independently embeddable guides.",
   "entries": {
     "guide-tour": {
       "source": "guide/tour.ts",
@@ -14,10 +14,16 @@
     "locale": {
       "source": "locale.ts",
       "kind": "library"
+    },
+    "chat": {
+      "source": "chat/view.tsx",
+      "kind": "library"
     }
   },
   "dependencies": {
     "ziran/i18n": "latest",
-    "ziran/scroll": "latest"
+    "ziran/scroll": "latest",
+    "ziran/http": "latest",
+    "ziran/json": "latest"
   }
 }

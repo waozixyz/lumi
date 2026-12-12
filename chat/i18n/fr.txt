@@ -1,0 +1,67 @@
+greeting|Bonjour, je suis Lumi ! Comment puis-je t’aider aujourd’hui ?
+placeholder|Écris à Lumi…
+send|Envoyer
+open_lists|Ouvrir Listes
+open_habits|Ouvrir Habitudes
+open_practices|Ouvrir Pratiques
+open_diary|Ouvrir Journal
+open_settings|Ouvrir les paramètres
+open_appearance|Ouvrir l’apparence
+theme|Thème
+dark|Mode sombre
+light|Mode clair
+system|Mode système
+settings_changed|Paramètres modifiés.
+opened|J’ouvre cette application pour toi.
+offline_unknown|Je n’ai pas compris cela sur cet appareil. Essaie une demande plus courte, ou passe Lumi en ligne dans la barre de titre pour demander à l’IA.
+online_unavailable|Je ne peux pas me connecter pour le moment. Les commandes locales de l’application fonctionnent toujours.
+provider_rejected|Ton fournisseur d’IA a refusé la demande. Vérifie la clé et le modèle avec la clé à molette de la barre de titre de Lumi.
+toggle_offline|Hors ligne
+toggle_online|En ligne
+agreement_agree|Accepter et passer en ligne
+agreement_later|Pas maintenant
+agreement_title|Utiliser Lumi en ligne ?
+settings_connection|Connexion à l’IA
+settings_url|URL de base
+settings_key|Clé d’API
+settings_model|Modèle
+settings_own_note|Fonctionne avec tout fournisseur compatible OpenAI. Lumi envoie les demandes directement de cet appareil à cette adresse avec ta clé. La clé reste sur cet appareil et n’est jamais synchronisée.
+settings_invalid|Saisis une adresse https:// (http seulement sur cet appareil) et un nom de modèle.
+commands|Commandes
+help|Je peux vous aider avec vos applications.
+add|Ajouter une tâche
+complete|Terminer une tâche
+reopen|Rouvrir une tâche
+added|Ta tâche est ajoutée.
+completed|Voilà ! Ta tâche est terminée.
+reopened|Ta tâche est de nouveau ouverte.
+not_found|Je n’ai trouvé aucun élément correspondant dans cet état. Essaie son nom complet.
+ambiguous|Plusieurs éléments correspondent. Donne-moi un nom plus précis.
+cancelled|Annulé.
+start_whm|Démarrer WHM
+start_meditation|Démarrer la méditation
+start_sun|Démarrer la salutation au soleil
+start_patterns|Démarrer les rythmes respiratoires
+start_taichi|Démarrer le tai-chi
+practice_started|Ta pratique commence maintenant.
+complete_habit|Terminer une habitude
+choose_habit|Quelle habitude veux-tu terminer ? Réponds avec son nom :
+no_habits|Tu n’as pas encore d’habitudes. Ajoutes-en une dans Habitudes, puis demande-moi de la terminer.
+habit_completed|C’est fait ! Ton habitude est terminée pour aujourd’hui.
+small_greeting|Bonjour ! Qu’as-tu en tête ?
+small_greeting_phrases|bonjour¦salut¦bonsoir
+small_thanks|Avec plaisir ! Je suis là pour aider.
+small_thanks_phrases|merci¦merci beaucoup
+small_wellbeing|Je suis là, prête à aider. Et toi, comment vas-tu ?
+small_wellbeing_phrases|comment vas-tu¦comment ça va¦comment tu vas
+small_affection|Je ne ressens pas l’amour comme une personne, mais je suis là pour t’écouter et te soutenir.
+small_affection_phrases|tu m’aimes¦tu m'aimes¦est-ce que tu m’aimes¦je t’aime¦je t'aime
+small_goodbye|Prends soin de toi. Je serai là quand tu auras besoin de moi.
+small_goodbye_phrases|au revoir¦bonne nuit¦à bientôt
+close|Fermer
+back|Retour
+cancel|Annuler
+consent|En ligne, Lumi envoie à votre fournisseur les messages sans réponse locale avec trois messages précédents au maximum.
+earlier|Messages précédents
+failed|Impossible d’enregistrer le message.
+unavailable|Cette action est indisponible ici.

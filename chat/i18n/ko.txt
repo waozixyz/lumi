@@ -1,0 +1,67 @@
+greeting|안녕하세요, Lumi예요! 오늘 무엇을 도와드릴까요?
+placeholder|Lumi에게 메시지…
+send|보내기
+open_lists|목록 열기
+open_habits|습관 열기
+open_practices|연습 열기
+open_diary|일기 열기
+open_settings|설정 열기
+open_appearance|모양 열기
+theme|테마
+dark|다크 모드
+light|라이트 모드
+system|시스템 모드
+settings_changed|설정이 변경되었습니다.
+opened|앱을 열어드릴게요.
+offline_unknown|이 기기에서는 이해하지 못했어요. 더 짧게 요청하거나 제목 표시줄에서 Lumi를 온라인으로 바꿔 AI에게 물어보세요.
+online_unavailable|지금은 연결할 수 없어요. 앱의 로컬 명령은 계속 사용할 수 있어요.
+provider_rejected|AI 제공자가 요청을 거부했어요. Lumi 제목 표시줄의 렌치에서 키와 모델을 확인하세요.
+toggle_offline|오프라인
+toggle_online|온라인
+agreement_agree|동의하고 온라인으로
+agreement_later|나중에
+agreement_title|Lumi를 온라인으로 쓸까요?
+settings_connection|AI 연결
+settings_url|기본 URL
+settings_key|API 키
+settings_model|모델
+settings_own_note|OpenAI 호환 제공자라면 무엇이든 쓸 수 있어요. Lumi는 이 기기에서 이 주소로 내 키와 함께 요청을 바로 보내요. 키는 이 기기에만 있고 동기화되지 않아요.
+settings_invalid|https:// 주소(http는 이 기기에서만)와 모델 이름을 입력하세요.
+commands|명령어
+help|앱 사용을 도와드릴게요.
+add|할 일 추가
+complete|할 일 완료
+reopen|할 일 다시 열기
+added|할 일을 추가했어요.
+completed|완료! 할 일을 마쳤어요.
+reopened|할 일을 다시 열었어요.
+not_found|해당 상태에서 일치하는 항목을 찾지 못했어요. 전체 이름을 입력해 보세요.
+ambiguous|여러 항목이 일치해요. 더 구체적인 이름을 알려주세요.
+cancelled|취소했어요.
+start_whm|WHM 시작
+start_meditation|명상 시작
+start_sun|태양 경배 시작
+start_patterns|호흡 패턴 시작
+start_taichi|태극권 시작
+practice_started|지금 수련을 시작할게요.
+complete_habit|습관 완료
+choose_habit|어떤 습관을 완료할까요? 이름으로 답해 주세요:
+no_habits|아직 습관이 없어요. 습관에서 추가한 다음 완료해 달라고 요청해 주세요.
+habit_completed|완료! 오늘의 습관을 달성했어요.
+small_greeting|안녕하세요! 무슨 생각을 하고 계신가요?
+small_greeting_phrases|안녕¦안녕하세요¦좋은 아침
+small_thanks|천만에요! 언제든 도와드릴게요.
+small_thanks_phrases|고마워¦감사합니다¦고마워요
+small_wellbeing|언제든 도울 준비가 되어 있어요. 어떻게 지내세요?
+small_wellbeing_phrases|잘 지내¦잘 지내니¦어떻게 지내
+small_affection|사람처럼 사랑을 느끼지는 않지만, 이야기를 듣고 힘이 되어 드릴게요.
+small_affection_phrases|나 사랑해¦나를 사랑해¦사랑해
+small_goodbye|잘 지내세요. 필요할 때 언제든 여기 있을게요.
+small_goodbye_phrases|잘 가¦안녕히 가세요¦잘 자¦다음에 봐
+close|닫기
+back|뒤로
+cancel|취소
+consent|온라인 상태에서는 Lumi가 기기에서 답할 수 없는 메시지와 이전 메시지 최대 3개를 제공업체로 보냅니다.
+earlier|이전 메시지
+failed|메시지를 저장할 수 없습니다.
+unavailable|여기서는 이 작업을 수행할 수 없습니다.

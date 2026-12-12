@@ -3,6 +3,9 @@ id = "lumi"
 source = "lumi.tsx"
 
 [dependencies]
+"ziran/app" = "latest"
+"ziran/http" = "latest"
+"ziran/json" = "latest"
 "ziran/i18n" = "latest"
 "ziran/mui" = "latest"
 "ziran/scroll" = "latest"

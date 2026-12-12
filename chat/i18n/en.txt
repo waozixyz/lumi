@@ -1,0 +1,67 @@
+greeting|Hi, I’m Lumi! How can I help you today?
+placeholder|Message Lumi…
+send|Send
+open_lists|Open Lists
+open_habits|Open Habits
+open_practices|Open Practices
+open_diary|Open Diary
+open_settings|Open Settings
+open_appearance|Open Appearance
+theme|Theme
+dark|Dark mode
+light|Light mode
+system|System mode
+settings_changed|Settings changed.
+opened|Opening that app for you.
+offline_unknown|I didn’t understand that on this device. Try a shorter request, or turn Lumi online in the title bar to ask the AI.
+online_unavailable|I can’t connect right now. Local app commands still work.
+provider_rejected|Your AI provider refused the request. Check the key and model with the wrench in Lumi's title bar.
+toggle_offline|Offline
+toggle_online|Online
+agreement_agree|Agree and go online
+agreement_later|Not now
+agreement_title|Use Lumi online?
+settings_connection|AI connection
+settings_url|Base URL
+settings_key|API key
+settings_model|Model
+settings_own_note|Works with any OpenAI-compatible provider. Lumi sends requests straight from this device to this address with your key. The key stays on this device and is never synced.
+settings_invalid|Enter an https:// address (http only on this device) and a model name.
+commands|Commands
+help|I can help with your apps.
+add|Add todo
+complete|Complete todo
+reopen|Reopen todo
+added|Your todo is added.
+completed|Done! Your todo is complete.
+reopened|Your todo is open again.
+not_found|I couldn’t find a matching item in that state. Try its full name.
+ambiguous|Several items match. Please give me a more specific name.
+cancelled|Cancelled.
+start_whm|Start WHM
+start_meditation|Start meditation
+start_sun|Start Sun Salutation
+start_patterns|Start breathing patterns
+start_taichi|Start Tai Chi
+practice_started|Starting your practice now.
+complete_habit|Complete habit
+choose_habit|Which habit would you like to complete? Reply with its name:
+no_habits|You have no habits yet. Add one in Habits, then ask me to complete it.
+habit_completed|Done! Your habit is complete for today.
+small_greeting|Hello! What’s on your mind?
+small_greeting_phrases|hi¦hello¦hey¦good morning¦good afternoon¦good evening
+small_thanks|You’re welcome! I’m here to help.
+small_thanks_phrases|thanks¦thank you¦thanks a lot¦thank you very much
+small_wellbeing|I’m here and ready to help. How are you?
+small_wellbeing_phrases|how are you¦how are you doing
+small_affection|I don’t experience love like a person, but I’m here to listen and support you.
+small_affection_phrases|do you love me¦i love you
+small_goodbye|Take care. I’ll be here when you need me.
+small_goodbye_phrases|bye¦goodbye¦good night¦see you later
+close|Close
+back|Back
+cancel|Cancel
+consent|When Lumi is online, messages it cannot answer locally go to your provider with up to three earlier messages.
+earlier|Earlier messages
+failed|Could not save this message.
+unavailable|That action is unavailable here.

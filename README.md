@@ -1,9 +1,33 @@
 # Lumi
 
-Lumi is a standalone guide app and an embeddable guide implementation for Ziran apps.
-It lives in the independent [Lumi repository](https://git.waozi.xyz/waozi/lumi).
-The canonical checkout is `apps/waozi/lumi` beside the host apps in the Ziran SDK.
-Habits imports the same guide implementation used by Lumi itself.
+Lumi opens in chat. The [standalone app](app.tsx) and the Breeze tab share
+`Chat` and `createChat` from `waozi/lumi/chat`. A host supplies a user scope,
+app navigation and the actions it supports. See [the Breeze integration](../breeze/lumi.tsx).
+
+## Conversation
+
+Local commands work offline. Try `hello`, `/help`, `theme forest`, `/dark`,
+`/system`, `open diary` or `start tai chi`. Practice commands match complete
+requests, including spacing and punctuation variants. Android asks the installed
+Practice service to start the exercise and checks its reply. Breeze opens the
+embedded runner. Breeze also supplies task and habit operations.
+
+Each user has a separate local history. Opening a conversation reads its newest
+20 messages. Earlier messages load on request. Changing scope discards the
+current draft, outstanding choice and connection. The standalone app uses one
+local conversation.
+
+From the wrench, enter a compatible chat completions base URL, model and optional
+API key. Review the notice and choose **Agree and go online** to enable remote
+answers for this session. Unrecognized conversation can then send the current
+message and up to three previous messages. Slash commands and recognized local
+requests stay local. The address and model are saved locally. The key stays in
+memory and is cleared when going offline. The app does not ship a provider key.
+
+## Guides
+
+Apps that need onboarding can import `waozi/lumi/guide-tour`,
+`waozi/lumi/guide-view` and `waozi/lumi/locale` independently of chat.
 
 `guide/tour.ts` owns progression, replay, dismissal and owner-scope invalidation.
 A host supplies its step count, eligibility, automatic-start policy and completion
@@ -36,32 +60,33 @@ and system-scaled typography.
 Hosts provide all guide text and labels, own persistence and route changes, and
 choose stable anchor IDs. Importing Lumi does not read app data, select accounts
 or start networking.
-The standalone app stores only its language and completion flag under `lumi`.
-Its 109 exposed language catalogs have complete key coverage; new prose uses
-machine translations and still needs native-speaker review.
+The guide has 109 language catalogs. The chat has ten catalogs.
 
 ```tsx
-import {createTour} from "../lumi/guide/tour";
-import {Guide} from "../lumi/guide/view";
+import {createTour} from "waozi/lumi/guide-tour";
+import {Guide} from "waozi/lumi/guide-view";
 ```
 
 Keep app-specific anchors, eligibility and saved-progress writes in the host.
 Lumi has no Entity or Habits dependency. It uses the `ziran/scroll` package to
 reveal the target.
 
-Run `ziran install` from the Lumi project directory after cloning. Run
-`ziran update` from the same directory to refresh the local packages and the
-lockfile. Declare dependencies in `ziran.toml` and commit changes to `ziran.lock` with the app.
+## Local build
 
-Run the existing check from the enclosing SDK.
+In `apps/waozi/lumi` install the snapshot and link the SDK sources for launcher
+access and scrolling a specific element.
 
 ```sh
-npm run check:lumi
-./ziran build apps/waozi/lumi/lumi.tsx --target web -o build/lumi-web
-./ziran build apps/waozi/lumi/lumi.tsx --target native -o build/lumi
+../../../ziran install
+../../../ziran link ziran/app "$PWD/../../../modules/app"
+../../../ziran link ziran/scroll "$PWD/../../../modules/scroll"
 ```
 
-Temporary local checks exercise the controller's completion failure and owner
-race, the compiled Habits seven-step flow, scrim transparency, keyboard controls,
-responsive placement and scrolling in a short viewport. Full original Habits
-parity remains work in progress.
+Run these commands from the enclosing SDK root.
+
+```sh
+PATH="$PWD/node_modules/.bin:$PATH" python3 tools/check-installed-types.py apps/waozi/lumi/tsconfig.json
+./ziran check apps/waozi/lumi/lumi.tsx
+./ziran run apps/waozi/lumi/lumi.tsx
+ZIRAN_ANDROID_ABIS=arm64-v8a sh apps/waozi/lumi/android/build.sh build
+```

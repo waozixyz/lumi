@@ -1,35 +1,6 @@
 .lumi-app {
-  min-height: 100vh;
-  padding: 24px;
-}
-.lumi-app-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.lumi-app-header h1 {
-  font-size: var(--mui-font-28);
-  flex-grow: 1;
-}
-.lumi-app select {
-  max-width: 180px;
-  min-width: 0;
-}
-.lumi-app-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 600px;
-  margin: 0 auto;
-}
-.lumi-app-content h2 {
-  font-size: var(--mui-font-20);
-  margin-bottom: 8px;
-}
-.lumi-app-content p {
-  margin: 0 0 16px;
-}
-.lumi-app-card {
-  padding: 24px;
+  height: 100%;
+  min-height: 0;
 }

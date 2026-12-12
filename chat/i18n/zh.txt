@@ -1,0 +1,67 @@
+greeting|你好，我是 Lumi！今天有什么可以帮你的吗？
+placeholder|给 Lumi 发消息…
+send|发送
+open_lists|打开列表
+open_habits|打开习惯
+open_practices|打开练习
+open_diary|打开日记
+open_settings|打开设置
+open_appearance|打开外观
+theme|主题
+dark|深色模式
+light|浅色模式
+system|系统模式
+settings_changed|设置已更改。
+opened|正在为你打开该应用。
+offline_unknown|我在这台设备上没能理解。请换个更短的说法，或在标题栏把 Lumi 切换为在线，向 AI 提问。
+online_unavailable|现在无法连接。应用的本地命令仍然可用。
+provider_rejected|你的 AI 服务商拒绝了请求。请通过 Lumi 标题栏的扳手图标检查密钥和模型。
+toggle_offline|离线
+toggle_online|在线
+agreement_agree|同意并在线
+agreement_later|暂不
+agreement_title|在线使用 Lumi？
+settings_connection|AI 连接
+settings_url|基础 URL
+settings_key|API 密钥
+settings_model|模型
+settings_own_note|适用于任何兼容 OpenAI 的服务商。Lumi 会带着你的密钥，从这台设备直接把请求发到这个地址。密钥只留在这台设备上，从不同步。
+settings_invalid|请输入 https:// 地址（http 仅限本机）和模型名称。
+commands|命令
+help|我可以帮助你使用应用。
+add|添加待办
+complete|完成待办
+reopen|重新打开待办
+added|已添加你的待办。
+completed|完成啦！你的待办已完成。
+reopened|你的待办已重新打开。
+not_found|没有找到该状态下的匹配项目。请尝试输入完整名称。
+ambiguous|有多个匹配项目。请提供更具体的名称。
+cancelled|已取消。
+start_whm|开始WHM
+start_meditation|开始冥想
+start_sun|开始拜日式
+start_patterns|开始呼吸模式
+start_taichi|开始太极拳
+practice_started|现在开始你的练习。
+complete_habit|完成习惯
+choose_habit|你想完成哪个习惯？请回复它的名称：
+no_habits|你还没有习惯。先在“习惯”中添加一个，再让我完成它。
+habit_completed|完成啦！今天的习惯已达成。
+small_greeting|你好！你在想些什么？
+small_greeting_phrases|你好¦您好¦嗨¦早上好¦晚上好
+small_thanks|不客气！我随时愿意帮忙。
+small_thanks_phrases|谢谢¦谢谢你¦非常感谢
+small_wellbeing|我随时准备为你提供帮助。你最近怎么样？
+small_wellbeing_phrases|你好吗¦你怎么样¦最近怎么样
+small_affection|我无法像人一样感受爱，但我会在这里倾听并支持你。
+small_affection_phrases|你爱我吗¦你喜欢我吗¦我爱你
+small_goodbye|照顾好自己。需要我的时候，我会在这里。
+small_goodbye_phrases|再见¦拜拜¦晚安¦回头见
+close|关闭
+back|返回
+cancel|取消
+consent|在线时，Lumi 会将无法在设备上回答的消息和最多三条之前的消息发送给你的服务商。
+earlier|更早的消息
+failed|无法保存这条消息。
+unavailable|此处无法执行该操作。

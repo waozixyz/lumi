@@ -1,0 +1,67 @@
+greeting|こんにちは、Lumiです！今日はどんなお手伝いをしましょうか？
+placeholder|Lumiにメッセージ…
+send|送信
+open_lists|リストを開く
+open_habits|習慣を開く
+open_practices|練習を開く
+open_diary|日記を開く
+open_settings|設定を開く
+open_appearance|外観を開く
+theme|テーマ
+dark|ダークモード
+light|ライトモード
+system|システムモード
+settings_changed|設定を変更しました。
+opened|アプリを開きます。
+offline_unknown|この端末では理解できませんでした。短くして試すか、タイトルバーでLumiをオンラインにしてAIに聞いてください。
+online_unavailable|現在接続できません。アプリのローカルコマンドは引き続き使えます。
+provider_rejected|AI プロバイダーがリクエストを拒否しました。Lumi のタイトルバーのレンチからキーとモデルを確認してください。
+toggle_offline|オフライン
+toggle_online|オンライン
+agreement_agree|同意してオンラインにする
+agreement_later|今はしない
+agreement_title|Lumi をオンラインで使いますか？
+settings_connection|AI の接続先
+settings_url|ベース URL
+settings_key|API キー
+settings_model|モデル
+settings_own_note|OpenAI 互換のプロバイダーで使えます。Lumi はこの端末からこのアドレスへ、あなたのキーとともに直接リクエストを送ります。キーはこの端末に残り、同期されることはありません。
+settings_invalid|https:// のアドレス（http はこの端末内のみ）とモデル名を入力してください。
+commands|コマンド
+help|アプリの操作をお手伝いします。
+add|タスクを追加
+complete|タスクを完了
+reopen|タスクを再開
+added|タスクを追加しました。
+completed|できました！タスクが完了しました。
+reopened|タスクを再開しました。
+not_found|その状態に一致する項目が見つかりませんでした。正式な名前を試してください。
+ambiguous|複数の項目が一致します。より詳しい名前を教えてください。
+cancelled|キャンセルしました。
+start_whm|WHMを開始
+start_meditation|瞑想を開始
+start_sun|太陽礼拝を開始
+start_patterns|呼吸パターンを開始
+start_taichi|太極拳を開始
+practice_started|今から練習を始めます。
+complete_habit|習慣を完了
+choose_habit|どの習慣を完了しますか？名前で返信してください：
+no_habits|まだ習慣がありません。「習慣」で追加してから、完了するように頼んでください。
+habit_completed|完了！今日の習慣を達成しました。
+small_greeting|こんにちは！どんなことを考えていますか？
+small_greeting_phrases|こんにちは¦おはよう¦おはようございます¦こんばんは
+small_thanks|どういたしまして！いつでもお手伝いします。
+small_thanks_phrases|ありがとう¦ありがとうございます
+small_wellbeing|いつでもお手伝いできます。あなたの調子はいかがですか？
+small_wellbeing_phrases|元気¦元気ですか¦調子はどう
+small_affection|人のように愛を感じることはありませんが、あなたの話を聞き、支えるためにここにいます。
+small_affection_phrases|私を愛してる¦私のこと好き¦愛してる¦大好き
+small_goodbye|お元気で。必要なときはいつでも声をかけてください。
+small_goodbye_phrases|さようなら¦またね¦おやすみ¦おやすみなさい
+close|閉じる
+back|戻る
+cancel|キャンセル
+consent|オンライン時、Lumi は端末で回答できないメッセージと最大 3 件の直前のメッセージをプロバイダーに送信します。
+earlier|以前のメッセージ
+failed|メッセージを保存できませんでした。
+unavailable|この操作はここでは使用できません。

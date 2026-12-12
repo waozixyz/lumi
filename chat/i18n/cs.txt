@@ -1,0 +1,67 @@
+greeting|Ahoj, jsem Lumi! Jak ti dnes mohu pomoci?
+placeholder|Napiš Lumi…
+send|Odeslat
+open_lists|Otevřít Seznamy
+open_habits|Otevřít Návyky
+open_practices|Otevřít Cvičení
+open_diary|Otevřít Deník
+open_settings|Otevřít nastavení
+open_appearance|Otevřít vzhled
+theme|Motiv
+dark|Tmavý režim
+light|Světlý režim
+system|Systémový režim
+settings_changed|Nastavení změněno.
+opened|Otevírám tuto aplikaci.
+offline_unknown|Tomu jsem v tomto zařízení nerozuměla. Zkuste kratší požadavek, nebo v záhlaví přepněte Lumi online a zeptejte se AI.
+online_unavailable|Teď se nemohu připojit. Místní příkazy aplikace stále fungují.
+provider_rejected|Váš poskytovatel AI požadavek odmítl. Zkontrolujte klíč a model pod ikonou nástroje v záhlaví Lumi.
+toggle_offline|Offline
+toggle_online|Online
+agreement_agree|Souhlasit a přejít online
+agreement_later|Teď ne
+agreement_title|Používat Lumi online?
+settings_connection|Připojení k AI
+settings_url|Základní adresa URL
+settings_key|Klíč API
+settings_model|Model
+settings_own_note|Funguje s každým poskytovatelem kompatibilním s OpenAI. Lumi posílá požadavky přímo z tohoto zařízení na tuto adresu s vaším klíčem. Klíč zůstává v tomto zařízení a nikdy se nesynchronizuje.
+settings_invalid|Zadejte adresu https:// (http jen v tomto zařízení) a název modelu.
+commands|Příkazy
+help|Mohu vám pomoci s vašimi aplikacemi.
+add|Přidat úkol
+complete|Dokončit úkol
+reopen|Znovu otevřít úkol
+added|Úkol je přidán.
+completed|Hotovo! Úkol je dokončen.
+reopened|Úkol je znovu otevřen.
+not_found|Nenašla jsem odpovídající položku v tomto stavu. Zkus celý název.
+ambiguous|Odpovídá více položek. Zadej prosím přesnější název.
+cancelled|Zrušeno.
+start_whm|Spustit WHM
+start_meditation|Spustit meditaci
+start_sun|Spustit pozdrav slunci
+start_patterns|Spustit dechové vzorce
+start_taichi|Spustit tchaj-ťi
+practice_started|Tvé cvičení právě začíná.
+complete_habit|Dokončit návyk
+choose_habit|Který návyk chceš dokončit? Odpověz jeho názvem:
+no_habits|Zatím nemáš žádné návyky. Přidej jeden v Návycích a pak mě požádej o jeho dokončení.
+habit_completed|Hotovo! Tvůj návyk je pro dnešek splněn.
+small_greeting|Ahoj! Co máš na mysli?
+small_greeting_phrases|ahoj¦dobrý den¦dobré ráno¦dobrý večer
+small_thanks|Rádo se stalo! Jsem tu, abych pomohla.
+small_thanks_phrases|díky¦děkuji¦moc děkuji
+small_wellbeing|Jsem tu a ráda pomůžu. Jak se máš ty?
+small_wellbeing_phrases|jak se máš¦jak se ti daří
+small_affection|Lásku neprožívám jako člověk, ale jsem tu, abych tě vyslechla a podpořila.
+small_affection_phrases|miluješ mě¦miluji tě¦miluju tě
+small_goodbye|Měj se hezky. Budu tu, až mě budeš potřebovat.
+small_goodbye_phrases|na shledanou¦dobrou noc¦měj se
+close|Zavřít
+back|Zpět
+cancel|Zrušit
+consent|Když je Lumi online, odešle zprávu, kterou nedokáže zodpovědět místně, spolu s až třemi předchozími zprávami vašemu poskytovateli.
+earlier|Starší zprávy
+failed|Zprávu nelze uložit.
+unavailable|Tato akce zde není dostupná.

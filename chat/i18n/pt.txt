@@ -1,0 +1,67 @@
+greeting|Oi, sou a Lumi! Como posso ajudar você hoje?
+placeholder|Mensagem para Lumi…
+send|Enviar
+open_lists|Abrir Listas
+open_habits|Abrir Hábitos
+open_practices|Abrir Práticas
+open_diary|Abrir Diário
+open_settings|Abrir Configurações
+open_appearance|Abrir Aparência
+theme|Tema
+dark|Modo escuro
+light|Modo claro
+system|Modo do sistema
+settings_changed|Configurações alteradas.
+opened|Abrindo esse aplicativo para você.
+offline_unknown|Não entendi isso neste dispositivo. Tente um pedido mais curto ou deixe a Lumi online na barra de título para perguntar à IA.
+online_unavailable|Não consigo me conectar agora. Os comandos locais do aplicativo continuam funcionando.
+provider_rejected|Seu provedor de IA recusou o pedido. Verifique a chave e o modelo na chave inglesa da barra de título da Lumi.
+toggle_offline|Offline
+toggle_online|Online
+agreement_agree|Concordar e ficar online
+agreement_later|Agora não
+agreement_title|Usar a Lumi online?
+settings_connection|Conexão de IA
+settings_url|URL base
+settings_key|Chave de API
+settings_model|Modelo
+settings_own_note|Funciona com qualquer provedor compatível com a OpenAI. A Lumi envia os pedidos direto deste dispositivo para este endereço com sua chave. A chave fica neste dispositivo e nunca é sincronizada.
+settings_invalid|Digite um endereço https:// (http só neste dispositivo) e um nome de modelo.
+commands|Comandos
+help|Posso ajudar com seus aplicativos.
+add|Adicionar tarefa
+complete|Concluir tarefa
+reopen|Reabrir tarefa
+added|Sua tarefa foi adicionada.
+completed|Pronto! Sua tarefa está concluída.
+reopened|Sua tarefa está aberta novamente.
+not_found|Não encontrei um item correspondente nesse estado. Tente o nome completo.
+ambiguous|Vários itens correspondem. Informe um nome mais específico.
+cancelled|Cancelado.
+start_whm|Iniciar WHM
+start_meditation|Iniciar meditação
+start_sun|Iniciar saudação ao sol
+start_patterns|Iniciar padrões de respiração
+start_taichi|Iniciar Tai Chi
+practice_started|Sua prática começa agora.
+complete_habit|Concluir hábito
+choose_habit|Qual hábito você quer concluir? Responda com o nome:
+no_habits|Você ainda não tem hábitos. Adicione um em Hábitos e depois me peça para concluí-lo.
+habit_completed|Pronto! Seu hábito foi concluído por hoje.
+small_greeting|Olá! O que você tem em mente?
+small_greeting_phrases|olá¦ola¦oi¦bom dia¦boa tarde¦boa noite
+small_thanks|De nada! Estou aqui para ajudar.
+small_thanks_phrases|obrigado¦obrigada¦muito obrigado¦muito obrigada
+small_wellbeing|Estou aqui, pronta para ajudar. Como você está?
+small_wellbeing_phrases|como você está¦como voce esta¦como vai¦tudo bem
+small_affection|Não sinto amor como uma pessoa, mas estou aqui para ouvir e apoiar você.
+small_affection_phrases|você me ama¦voce me ama¦eu te amo¦te amo
+small_goodbye|Cuide-se. Estarei aqui quando precisar de mim.
+small_goodbye_phrases|tchau¦até logo¦ate logo
+close|Fechar
+back|Voltar
+cancel|Cancelar
+consent|Quando está online, a Lumi envia ao seu provedor as mensagens sem resposta local com até três mensagens anteriores.
+earlier|Mensagens anteriores
+failed|Não foi possível salvar a mensagem.
+unavailable|Esta ação não está disponível aqui.

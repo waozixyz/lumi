@@ -1,0 +1,67 @@
+greeting|Hallo, ich bin Lumi! Wie kann ich dir heute helfen?
+placeholder|Nachricht an Lumi…
+send|Senden
+open_lists|Listen öffnen
+open_habits|Gewohnheiten öffnen
+open_practices|Übungen öffnen
+open_diary|Tagebuch öffnen
+open_settings|Einstellungen öffnen
+open_appearance|Darstellung öffnen
+theme|Design
+dark|Dunkler Modus
+light|Heller Modus
+system|Systemmodus
+settings_changed|Einstellungen geändert.
+opened|Ich öffne diese App für dich.
+offline_unknown|Das habe ich auf diesem Gerät nicht verstanden. Versuch es kürzer oder schalte Lumi in der Titelleiste online, um die KI zu fragen.
+online_unavailable|Ich kann mich gerade nicht verbinden. Lokale App-Befehle funktionieren weiterhin.
+provider_rejected|Dein KI-Anbieter hat die Anfrage abgelehnt. Prüfe Schlüssel und Modell über den Schraubenschlüssel in Lumis Titelleiste.
+toggle_offline|Offline
+toggle_online|Online
+agreement_agree|Zustimmen und online gehen
+agreement_later|Nicht jetzt
+agreement_title|Lumi online nutzen?
+settings_connection|KI-Verbindung
+settings_url|Basis-URL
+settings_key|API-Schlüssel
+settings_model|Modell
+settings_own_note|Funktioniert mit jedem OpenAI-kompatiblen Anbieter. Lumi sendet Anfragen direkt von diesem Gerät mit deinem Schlüssel an diese Adresse. Der Schlüssel bleibt auf diesem Gerät und wird nie synchronisiert.
+settings_invalid|Gib eine https://-Adresse (http nur auf diesem Gerät) und einen Modellnamen ein.
+commands|Befehle
+help|Ich kann dir mit deinen Apps helfen.
+add|Aufgabe hinzufügen
+complete|Aufgabe abschließen
+reopen|Aufgabe wieder öffnen
+added|Deine Aufgabe wurde hinzugefügt.
+completed|Geschafft! Deine Aufgabe ist abgeschlossen.
+reopened|Deine Aufgabe ist wieder offen.
+not_found|Ich konnte keinen passenden Eintrag in diesem Zustand finden. Versuche den vollständigen Namen.
+ambiguous|Mehrere Einträge passen. Bitte nenne einen genaueren Namen.
+cancelled|Abgebrochen.
+start_whm|WHM starten
+start_meditation|Meditation starten
+start_sun|Sonnengruß starten
+start_patterns|Atemmuster starten
+start_taichi|Tai-Chi starten
+practice_started|Deine Übung beginnt jetzt.
+complete_habit|Gewohnheit abschließen
+choose_habit|Welche Gewohnheit möchtest du abschließen? Antworte mit ihrem Namen:
+no_habits|Du hast noch keine Gewohnheiten. Füge eine unter Gewohnheiten hinzu und bitte mich dann, sie abzuschließen.
+habit_completed|Erledigt! Deine Gewohnheit ist für heute abgeschlossen.
+small_greeting|Hallo! Was beschäftigt dich?
+small_greeting_phrases|hallo¦hi¦guten morgen¦guten tag¦guten abend
+small_thanks|Gern geschehen! Ich helfe dir gerne.
+small_thanks_phrases|danke¦vielen dank¦danke schön
+small_wellbeing|Ich bin hier und bereit zu helfen. Wie geht es dir?
+small_wellbeing_phrases|wie geht es dir¦wie gehts dir¦wie geht’s dir
+small_affection|Ich empfinde Liebe nicht wie ein Mensch, aber ich bin hier, um dir zuzuhören und dich zu unterstützen.
+small_affection_phrases|liebst du mich¦ich liebe dich
+small_goodbye|Pass gut auf dich auf. Ich bin da, wenn du mich brauchst.
+small_goodbye_phrases|tschüss¦auf wiedersehen¦gute nacht¦bis später
+close|Schließen
+back|Zurück
+cancel|Abbrechen
+consent|Wenn Lumi online ist, werden nicht lokal beantwortbare Nachrichten mit bis zu drei früheren Nachrichten an deinen Anbieter gesendet.
+earlier|Frühere Nachrichten
+failed|Nachricht konnte nicht gespeichert werden.
+unavailable|Diese Aktion ist hier nicht verfügbar.

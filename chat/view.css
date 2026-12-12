@@ -1,0 +1,203 @@
+.lumi-chat {
+  --paper: var(--mui-background);
+  --bubble: var(--mui-surface-container);
+  --sent: var(--mui-primary-container);
+  --ink: var(--mui-text);
+  --quiet: var(--mui-text-secondary);
+  --edge: var(--mui-divider);
+  --accent: var(--mui-primary-main);
+  --on-accent: var(--mui-primary-contrast);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  max-width: 760px;
+  align-self: center;
+  background: var(--paper);
+  color: var(--ink);
+}
+.lumi-mode-forest {
+  --paper: #162f21;
+  --bubble: #21392c;
+  --sent: #304b38;
+  --ink: #dae8d6;
+  --quiet: #b5cdb8;
+  --edge: #476650;
+  --accent: #b6d9b2;
+  --on-accent: #12341d;
+}
+.lumi-mode-dark {
+  --paper: #16181b;
+  --bubble: #24282d;
+  --sent: #253d54;
+  --ink: #eef3f7;
+  --quiet: #bbc7d4;
+  --edge: #46515c;
+  --accent: #a6cffb;
+  --on-accent: #173147;
+}
+.lumi-mode-light {
+  --paper: #fcfcfd;
+  --bubble: #f0f2f4;
+  --sent: #dfedff;
+  --ink: #172533;
+  --quiet: #526476;
+  --edge: #c3cfdb;
+  --accent: #2363ac;
+  --on-accent: #fff;
+}
+.lumi-chat .lumi-toolbar,
+.lumi-chat .lumi-tools,
+.lumi-row,
+.lumi-composer,
+.lumi-commands {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.lumi-chat .lumi-toolbar {
+  min-height: 52px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--edge);
+  padding: 0 6px;
+}
+.lumi-chat .lumi-toolbar h1 {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+  margin: 0;
+  color: var(--ink);
+}
+.lumi-tools {
+  width: 88px;
+}
+.lumi-end {
+  justify-content: flex-end;
+}
+section.lumi-chat button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  border: 0;
+  padding: 0 10px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 22px;
+}
+.lumi-chat button:active {
+  background: var(--sent);
+}
+.lumi-dialogue,
+.lumi-history,
+.lumi-settings {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.lumi-history,
+.lumi-settings {
+  overflow: auto;
+  padding: 12px 14px 14px;
+  gap: 10px;
+}
+.lumi-history .lumi-row {
+  gap: 8px;
+  flex-shrink: 0;
+  margin-right: 22px;
+}
+.lumi-row img {
+  flex-shrink: 0;
+}
+.lumi-row .lumi-bubble {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: var(--bubble);
+  border-radius: 15px;
+  padding: 10px 14px 14px;
+  gap: 8px;
+}
+.lumi-bubble .lumi-author {
+  font-size: 11px;
+  color: var(--quiet);
+}
+.lumi-chat p {
+  color: var(--ink);
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.lumi-history .lumi-user {
+  margin-left: 45px;
+  margin-right: 6px;
+}
+.lumi-user .lumi-bubble {
+  background: var(--sent);
+  padding: 12px 14px;
+}
+.lumi-composer {
+  padding: 8px 12px 12px 14px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.lumi-chat .lumi-composer textarea,
+.lumi-chat .lumi-settings input {
+  appearance: none;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--bubble);
+  color: var(--ink);
+  font-size: 15px;
+  padding: 12px;
+  min-width: 0;
+}
+.lumi-composer textarea {
+  flex: 1;
+  height: 62px;
+}
+.lumi-chat button.lumi-send,
+.lumi-chat button.lumi-allow {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.lumi-commands {
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0 14px;
+  flex-shrink: 0;
+  max-height: 112px;
+  overflow: auto;
+}
+.lumi-chat .lumi-commands button,
+.lumi-chat button.lumi-earlier {
+  background: var(--bubble);
+  border: 1px solid var(--edge);
+  min-height: 34px;
+  font-size: 13px;
+}
+.lumi-settings h2 {
+  color: var(--ink);
+  font-size: 18px;
+  margin: 4px 0;
+}
+.lumi-settings label {
+  font-size: 13px;
+  color: var(--quiet);
+}
+.lumi-settings input {
+  width: 100%;
+  min-height: 44px;
+}
+.lumi-chat p[role="alert"] {
+  padding: 8px 16px;
+}
