@@ -39,7 +39,7 @@ function bubble(content: string, user: boolean, id: string) {
         />
       )}
       <div className="lumi-bubble">
-        {user ? undefined : <span className="lumi-author">Lumi</span>}
+        {user ? undefined : <span className="mui-caption lumi-author">Lumi</span>}
         <p>{content}</p>
       </div>
     </div>
@@ -50,7 +50,7 @@ function connection(chat: Conversation) {
   const text = chat.word;
   return (
     <section className="lumi-settings">
-      <h2>{text("settings_connection")}</h2>
+      <h2 className="mui-h6">{text("settings_connection")}</h2>
       <p>{text("settings_own_note")}</p>
       <label>{text("settings_url")}</label>
       <input
@@ -79,12 +79,13 @@ function connection(chat: Conversation) {
           chat.token.value = value;
         }}
       />
-      <h2>{text("agreement_title")}</h2>
+      <h2 className="mui-h6">{text("agreement_title")}</h2>
       <p>{text("consent")}</p>
-      <button className="lumi-allow" onClick={chat.connect}>
+      <button className="mui-filled" onClick={chat.connect}>
         {text("agreement_agree")}
       </button>
       <button
+        className="mui-text"
         onClick={() => {
           chat.offline();
           chat.settings.value = false;
@@ -127,15 +128,20 @@ export function Chat(props: {
       <header className="lumi-toolbar">
         <div className="lumi-tools">
           {props.back ? (
-            <button aria-label={text("back")} onClick={props.back}>
+            <button
+              className="mui-icon-button"
+              aria-label={text("back")}
+              onClick={props.back}
+            >
               {icon("M20 12H4M11 5L4 12L11 19")}
             </button>
           ) : undefined}
         </div>
-        <h1>Lumi</h1>
+        <h1 className="mui-subtitle1">Lumi</h1>
         <div className="lumi-tools lumi-end">
           {editing ? undefined : (
             <button
+              className="mui-icon-button"
               aria-label={text(connected ? "toggle_online" : "toggle_offline")}
               title={text(connected ? "toggle_online" : "toggle_offline")}
               onClick={() => {
@@ -154,6 +160,7 @@ export function Chat(props: {
             </button>
           )}
           <button
+            className="mui-icon-button"
             aria-label={text(editing ? "close" : "settings_connection")}
             onClick={toggle}
           >
@@ -171,7 +178,7 @@ export function Chat(props: {
         <div className="lumi-dialogue">
           <div id="lumi-history" className="lumi-history" role="log">
             {chat.first.value > 0 ? (
-              <button className="lumi-earlier" onClick={chat.earlier}>
+              <button className="mui-outlined mui-small" onClick={chat.earlier}>
                 {text("earlier")}
               </button>
             ) : (
@@ -208,7 +215,11 @@ export function Chat(props: {
                   )
                 )
                 .map((value) => (
-                  <button key={value} onClick={() => chat.send(value)}>
+                  <button
+                    className="mui-outlined mui-small"
+                    key={value}
+                    onClick={() => chat.send(value)}
+                  >
                     {value}
                   </button>
                 ))}
@@ -234,7 +245,7 @@ export function Chat(props: {
             />
             {chat.draft.value.trim() ? (
               <button
-                className="lumi-send"
+                className="mui-filled lumi-send"
                 disabled={busy}
                 aria-label={text("send")}
                 onClick={() => chat.send(chat.draft.value)}
@@ -243,6 +254,7 @@ export function Chat(props: {
               </button>
             ) : (
               <button
+                className="mui-icon-button"
                 aria-label={text("commands")}
                 onClick={() => {
                   chat.suggestions.value = !chat.suggestions.value;

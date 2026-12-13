@@ -1,12 +1,4 @@
 .lumi-chat {
-  --paper: var(--mui-background);
-  --bubble: var(--mui-surface-container);
-  --sent: var(--mui-primary-container);
-  --ink: var(--mui-text);
-  --quiet: var(--mui-text-secondary);
-  --edge: var(--mui-divider);
-  --accent: var(--mui-primary-main);
-  --on-accent: var(--mui-primary-contrast);
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -14,38 +6,47 @@
   width: 100%;
   max-width: 760px;
   align-self: center;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--mui-background);
+  color: var(--mui-text);
+}
+.lumi-mode-forest,
+.lumi-mode-dark,
+.lumi-mode-light {
+  --mui-field: var(--mui-surface-container);
+  --mui-field-text: var(--mui-text);
+  --mui-primary-ink: var(--mui-primary-main);
+  --mui-tone: var(--mui-primary-main);
+  --mui-on-tone: var(--mui-primary-contrast);
 }
 .lumi-mode-forest {
-  --paper: #162f21;
-  --bubble: #21392c;
-  --sent: #304b38;
-  --ink: #dae8d6;
-  --quiet: #b5cdb8;
-  --edge: #476650;
-  --accent: #b6d9b2;
-  --on-accent: #12341d;
+  --mui-background: #162f21;
+  --mui-surface-container: #21392c;
+  --mui-primary-container: #304b38;
+  --mui-text: #dae8d6;
+  --mui-text-secondary: #b5cdb8;
+  --mui-divider: #476650;
+  --mui-primary-main: #b6d9b2;
+  --mui-primary-contrast: #12341d;
 }
 .lumi-mode-dark {
-  --paper: #16181b;
-  --bubble: #24282d;
-  --sent: #253d54;
-  --ink: #eef3f7;
-  --quiet: #bbc7d4;
-  --edge: #46515c;
-  --accent: #a6cffb;
-  --on-accent: #173147;
+  --mui-background: #16181b;
+  --mui-surface-container: #24282d;
+  --mui-primary-container: #253d54;
+  --mui-text: #eef3f7;
+  --mui-text-secondary: #bbc7d4;
+  --mui-divider: #46515c;
+  --mui-primary-main: #a6cffb;
+  --mui-primary-contrast: #173147;
 }
 .lumi-mode-light {
-  --paper: #fcfcfd;
-  --bubble: #f0f2f4;
-  --sent: #dfedff;
-  --ink: #172533;
-  --quiet: #526476;
-  --edge: #c3cfdb;
-  --accent: #2363ac;
-  --on-accent: #fff;
+  --mui-background: #fcfcfd;
+  --mui-surface-container: #f0f2f4;
+  --mui-primary-container: #dfedff;
+  --mui-text: #172533;
+  --mui-text-secondary: #526476;
+  --mui-divider: #c3cfdb;
+  --mui-primary-main: #2363ac;
+  --mui-primary-contrast: #fff;
 }
 .lumi-chat .lumi-toolbar,
 .lumi-chat .lumi-tools,
@@ -59,39 +60,20 @@
 .lumi-chat .lumi-toolbar {
   min-height: 52px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--edge);
+  border-bottom: 1px solid var(--mui-divider);
   padding: 0 6px;
 }
 .lumi-chat .lumi-toolbar h1 {
   flex: 1;
-  font-size: 17px;
-  font-weight: 500;
   text-align: center;
   margin: 0;
-  color: var(--ink);
+  color: var(--mui-text);
 }
 .lumi-tools {
   width: 88px;
 }
 .lumi-end {
   justify-content: flex-end;
-}
-section.lumi-chat button {
-  appearance: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  box-shadow: none;
-  color: var(--ink);
-  border: 0;
-  padding: 0 10px;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 22px;
-}
-.lumi-chat button:active {
-  background: var(--sent);
 }
 .lumi-dialogue,
 .lumi-history,
@@ -120,20 +102,19 @@ section.lumi-chat button {
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  background: var(--bubble);
-  border-radius: 15px;
+  background: var(--mui-surface-container);
+  border-radius: var(--mui-radius-card);
   padding: 10px 14px 14px;
   gap: 8px;
 }
 .lumi-bubble .lumi-author {
-  font-size: 11px;
-  color: var(--quiet);
+  color: var(--mui-text-secondary);
 }
 .lumi-chat p {
-  color: var(--ink);
+  color: var(--mui-text);
   margin: 0;
   white-space: pre-wrap;
-  font-size: 15px;
+  font-size: var(--mui-font-15);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -142,7 +123,7 @@ section.lumi-chat button {
   margin-right: 6px;
 }
 .lumi-user .lumi-bubble {
-  background: var(--sent);
+  background: var(--mui-primary-container);
   padding: 12px 14px;
 }
 .lumi-composer {
@@ -150,25 +131,13 @@ section.lumi-chat button {
   gap: 6px;
   flex-shrink: 0;
 }
-.lumi-chat .lumi-composer textarea,
-.lumi-chat .lumi-settings input {
-  appearance: none;
-  border: 1px solid var(--edge);
-  border-radius: 10px;
-  background: var(--bubble);
-  color: var(--ink);
-  font-size: 15px;
-  padding: 12px;
-  min-width: 0;
-}
 .lumi-composer textarea {
   flex: 1;
   height: 62px;
 }
-.lumi-chat button.lumi-send,
-.lumi-chat button.lumi-allow {
-  background: var(--accent);
-  color: var(--on-accent);
+.lumi-chat button.lumi-send {
+  min-width: 44px;
+  padding: 8px;
 }
 .lumi-commands {
   flex-wrap: wrap;
@@ -178,21 +147,13 @@ section.lumi-chat button {
   max-height: 112px;
   overflow: auto;
 }
-.lumi-chat .lumi-commands button,
-.lumi-chat button.lumi-earlier {
-  background: var(--bubble);
-  border: 1px solid var(--edge);
-  min-height: 34px;
-  font-size: 13px;
-}
 .lumi-settings h2 {
-  color: var(--ink);
-  font-size: 18px;
+  color: var(--mui-text);
   margin: 4px 0;
 }
 .lumi-settings label {
-  font-size: 13px;
-  color: var(--quiet);
+  font-size: var(--mui-font-13);
+  color: var(--mui-text-secondary);
 }
 .lumi-settings input {
   width: 100%;
