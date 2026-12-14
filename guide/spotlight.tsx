@@ -169,10 +169,6 @@ export function Spotlight(props: SpotlightProps): Element {
                 className={`lumi-spotlight-panel${compact() ? " lumi-spotlight-compact" : ""}`}
                 width={panelWidth()}
                 style={`max-height:${region().height}px`}
-                onClick={() => {
-                  props.onNext();
-                  return true;
-                }}
               >
                 <header id={`${props.id}-header`} className="lumi-spotlight-header">
                   <p aria-live="polite">{props.progress()}</p>
