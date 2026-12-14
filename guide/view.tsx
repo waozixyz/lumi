@@ -19,6 +19,8 @@ export interface GuideProps {
   index: () => number;
   count: number;
   labels: GuideLabels;
+  iconActions?: boolean;
+  centerPanel?: () => boolean;
   shape?: () => "pill" | "rounded";
   onPrevious: () => void;
   onNext: () => void;
@@ -48,6 +50,8 @@ export function Guide(props: GuideProps): Element {
       anchor={props.anchor}
       text={props.text}
       shape={props.shape}
+      iconActions={props.iconActions}
+      centerPanel={props.centerPanel}
       label={props.labels.title}
       progress={() => props.labels.progress(props.index() + 1, props.count)}
       previousLabel={props.labels.previous}
@@ -59,8 +63,22 @@ export function Guide(props: GuideProps): Element {
       mascot={<LumiSprite />}
       previousIcon={<Arrow back />}
       nextIcon={
-        <div when={props.index() < props.count - 1}>
-          <Arrow />
+        <div>
+          <div when={props.index() < props.count - 1}>
+            <Arrow />
+          </div>
+          <div when={!!props.iconActions && props.index() === props.count - 1}>
+            <svg width={20} height={20} viewBox="0 0 24 24" aria-hidden={true}>
+              <path
+                d="M4 12L10 18L20 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width={2}
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
         </div>
       }
       closeIcon={

@@ -23,6 +23,9 @@
   justify-content: flex-start;
   flex-shrink: 0;
 }
+.lumi-spotlight-center {
+  justify-content: center;
+}
 .lumi-spotlight-above {
   justify-content: flex-end;
 }
@@ -126,6 +129,13 @@
   align-items: center;
   gap: 12px;
   margin-top: 12px;
+}
+.lumi-spotlight-icons {
+  justify-content: space-between;
+}
+.lumi-spotlight-icons button {
+  border-radius: 22px;
+  padding: 0;
 }
 .lumi-spotlight-space {
   flex-grow: 1;

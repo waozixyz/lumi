@@ -28,6 +28,8 @@ export interface SpotlightProps {
   previousIcon?: Element;
   nextIcon?: Element;
   closeIcon?: Element;
+  iconActions?: boolean;
+  centerPanel?: () => boolean;
   shape?: () => "pill" | "rounded";
 }
 
@@ -45,7 +47,7 @@ export function Spotlight(props: SpotlightProps): Element {
   const side = props.mascot ? spotlightSide : 0;
   const region = () => spotlightRegion(focus(), view().width, view().height, side);
   const panelWidth = () => region().width - side;
-  const actionWidth = () => (panelWidth() - 44) / 2;
+  const actionWidth = () => (props.iconActions ? 44 : (panelWidth() - 44) / 2);
   const radius = () =>
     spotlightRadius(focus(), props.shape ? props.shape() : "rounded");
   const visible = () =>
@@ -115,7 +117,7 @@ export function Spotlight(props: SpotlightProps): Element {
         <div className="lumi-spotlight-stage" height={view().height}>
           <div className="lumi-spotlight-gap" height={region().top} />
           <div
-            className={`lumi-spotlight-region${region().below ? "" : " lumi-spotlight-above"}`}
+            className={`lumi-spotlight-region${props.centerPanel?.() ? " lumi-spotlight-center" : region().below ? "" : " lumi-spotlight-above"}`}
             height={region().height}
             style={`padding-left:${region().x}px`}
           >
@@ -180,7 +182,10 @@ export function Spotlight(props: SpotlightProps): Element {
                 <p id={`${props.id}-text`} className="lumi-spotlight-text">
                   {props.text()}
                 </p>
-                <footer id={`${props.id}-actions`} className="lumi-spotlight-actions">
+                <footer
+                  id={`${props.id}-actions`}
+                  className={`lumi-spotlight-actions${props.iconActions ? " lumi-spotlight-icons" : ""}`}
+                >
                   <button
                     id={`${props.id}-previous`}
                     width={actionWidth()}
@@ -199,7 +204,10 @@ export function Spotlight(props: SpotlightProps): Element {
                     >
                       {props.previousIcon}
                     </span>
-                    <span className="lumi-spotlight-action-label">
+                    <span
+                      when={!props.iconActions}
+                      className="lumi-spotlight-action-label"
+                    >
                       {props.previousLabel()}
                     </span>
                   </button>
@@ -216,7 +224,10 @@ export function Spotlight(props: SpotlightProps): Element {
                     }}
                     onKeyDown={keys}
                   >
-                    <span className="lumi-spotlight-action-label">
+                    <span
+                      when={!props.iconActions}
+                      className="lumi-spotlight-action-label"
+                    >
                       {props.nextLabel()}
                     </span>
                     <span
