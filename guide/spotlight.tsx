@@ -30,6 +30,7 @@ export interface SpotlightProps {
   closeIcon?: Element;
   iconActions?: boolean;
   centerPanel?: () => boolean;
+  topLeftPanel?: () => boolean;
   shape?: () => "pill" | "rounded";
 }
 
@@ -45,7 +46,14 @@ export function Spotlight(props: SpotlightProps): Element {
       view().height
     );
   const side = props.mascot ? spotlightSide : 0;
-  const region = () => spotlightRegion(focus(), view().width, view().height, side);
+  const region = () =>
+    spotlightRegion(
+      focus(),
+      view().width,
+      view().height,
+      side,
+      props.topLeftPanel?.() === true
+    );
   const panelWidth = () => region().width - side;
   const actionWidth = () => (props.iconActions ? 44 : (panelWidth() - 44) / 2);
   const radius = () =>
@@ -61,6 +69,9 @@ export function Spotlight(props: SpotlightProps): Element {
     const box = target();
     if (!box) {
       return 0;
+    }
+    if (props.topLeftPanel?.() && box.y < 240 && view().height >= box.height + 256) {
+      return Math.floor(box.y - 240);
     }
     if (box.y < 16 || box.height > view().height - 32) {
       return Math.floor(box.y - 16);
@@ -117,7 +128,7 @@ export function Spotlight(props: SpotlightProps): Element {
         <div className="lumi-spotlight-stage" height={view().height}>
           <div className="lumi-spotlight-gap" height={region().top} />
           <div
-            className={`lumi-spotlight-region${props.centerPanel?.() ? " lumi-spotlight-center" : region().below ? "" : " lumi-spotlight-above"}`}
+            className={`lumi-spotlight-region${props.topLeftPanel?.() ? "" : props.centerPanel?.() ? " lumi-spotlight-center" : region().below ? "" : " lumi-spotlight-above"}`}
             height={region().height}
             style={`padding-left:${region().x}px`}
           >

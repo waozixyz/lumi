@@ -9,6 +9,12 @@
 .lumi-spotlight::backdrop {
   background: transparent;
 }
+.lumi-spotlight-stage,
+.lumi-spotlight-region,
+.lumi-spotlight-row {
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
 .lumi-spotlight-stage {
   display: flex;
   flex-direction: column;

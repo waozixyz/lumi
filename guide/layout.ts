@@ -36,13 +36,24 @@ export function spotlightRegion(
   focus: Rectangle,
   width: number,
   height: number,
-  side = 0
+  side = 0,
+  topLeft = false
 ): PanelRegion {
   const panelWidth = Math.min(320 + side, width - 24);
   const x = Math.max(12, Math.min(width - panelWidth - 12, focus.x));
   const belowTop = focus.y + focus.height + 12;
   const below = height - 12 - belowTop,
     above = focus.y - 24;
+  if (topLeft) {
+    const useBelow = above < 120 && below > above;
+    return {
+      x: 12,
+      width: panelWidth,
+      top: useBelow ? belowTop : 12,
+      height: Math.max(1, useBelow ? below : above),
+      below: useBelow
+    };
+  }
   if (Math.max(below, above) < 160) {
     return { x, width: panelWidth, top: 12, height: height - 24, below: false };
   }
