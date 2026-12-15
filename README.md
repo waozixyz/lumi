@@ -29,8 +29,17 @@ WebP files up to 5 MiB work offline. Select a saved image to attach it again.
 Only a new send in online mode sends image bytes. Online images go directly in
 the current request. Lumi keeps the name and byte count, without creating a
 remote file. The selected provider controls its own retention. Local attachment
-usage counts the original bytes of saved images. Ordinary messages are excluded.
-Clear history in the wrench menu removes this user's messages and saved images.
+usage counts the original bytes of saved images and voice clips. Ordinary messages are excluded.
+The microphone records a voice clip up to 60 seconds. Finish to preview, send or
+discard it. Sent clips remain on this device, can be played after reopening, and
+count toward saved attachment usage. Draft clips are temporary and do not count.
+Hosts can provide `transcribe(audio)` and `canTranscribe()` to convert a draft to
+text with their connected service. The callback receives standard base64 mono
+16 kHz PCM WAV and returns cancellable `poll()` results (`pending`, `done` with
+`text`, or `failed`). Transcription inputs are temporary and are not saved in
+history; a failed conversion keeps the draft for retry. Scope changes cancel
+recording, playback and transcription. No audio goes to the external AI provider.
+Clear history in the wrench menu removes this user's messages and saved attachments.
 
 Enter an OpenAI-compatible or Anthropic Messages base URL and an optional key.
 Lumi recognizes the provider URL, with a protocol selector for gateways. Choose

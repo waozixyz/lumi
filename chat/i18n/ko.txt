@@ -1,5 +1,5 @@
 greeting|안녕하세요, Lumi예요! 오늘 무엇을 도와드릴까요?
-placeholder|Lumi에게 메시지…
+placeholder|메시지 입력…
 send|보내기
 open_lists|목록 열기
 open_habits|습관 열기
@@ -80,3 +80,12 @@ reuse_message|입력창에서 사용
 delete_message|메시지 삭제
 confirm_delete|이 메시지를 삭제할까요?
 emoji|이모지
+record_voice|음성 메시지 녹음
+finish_recording|녹음 완료
+recording|녹음 중
+voice_message|음성 메시지
+play_voice|음성 메시지 재생
+voice_failed|녹음하거나 재생하지 못했습니다. 마이크 권한을 확인하세요.
+transcribe|텍스트로 변환
+transcribing|텍스트로 변환 중…
+transcribe_failed|변환하지 못했습니다. 녹음은 유지됩니다.

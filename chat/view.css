@@ -237,3 +237,5 @@
   color: var(--mui-text);
 }
 .lumi-bubble .lumi-reaction { align-self: flex-start; min-width: 40px; padding: 3px 8px; }
+.lumi-voice { display: flex; align-items: center; gap: 8px; text-transform: none; }
+.lumi-voice-draft { flex-wrap: wrap; }

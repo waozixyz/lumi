@@ -1,5 +1,5 @@
 greeting|Oi, sou a Lumi! Como posso ajudar você hoje?
-placeholder|Mensagem para Lumi…
+placeholder|Escreva uma mensagem…
 send|Enviar
 open_lists|Abrir Listas
 open_habits|Abrir Hábitos
@@ -80,3 +80,12 @@ reuse_message|Usar no editor
 delete_message|Excluir mensagem
 confirm_delete|Excluir esta mensagem?
 emoji|Emojis
+record_voice|Gravar mensagem de voz
+finish_recording|Concluir gravação
+recording|Gravando
+voice_message|Mensagem de voz
+play_voice|Reproduzir mensagem de voz
+voice_failed|Não foi possível gravar ou reproduzir áudio. Verifique a permissão do microfone.
+transcribe|Converter em texto
+transcribing|Convertendo em texto…
+transcribe_failed|Não foi possível transcrever. A gravação continua aqui.

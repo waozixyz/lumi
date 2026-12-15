@@ -1,5 +1,5 @@
 greeting|Привет, я Lumi! Чем я могу помочь тебе сегодня?
-placeholder|Сообщение для Lumi…
+placeholder|Напишите сообщение…
 send|Отправить
 open_lists|Открыть Списки
 open_habits|Открыть Привычки
@@ -80,3 +80,12 @@ reuse_message|Использовать в поле ввода
 delete_message|Удалить сообщение
 confirm_delete|Удалить это сообщение?
 emoji|Эмодзи
+record_voice|Записать голосовое сообщение
+finish_recording|Завершить запись
+recording|Идёт запись
+voice_message|Голосовое сообщение
+play_voice|Воспроизвести голосовое сообщение
+voice_failed|Не удалось записать или воспроизвести звук. Проверьте разрешение микрофона.
+transcribe|Преобразовать в текст
+transcribing|Преобразование в текст…
+transcribe_failed|Не удалось распознать речь. Запись сохранена.

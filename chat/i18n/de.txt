@@ -1,5 +1,5 @@
 greeting|Hallo, ich bin Lumi! Wie kann ich dir heute helfen?
-placeholder|Nachricht an Lumi…
+placeholder|Nachricht schreiben…
 send|Senden
 open_lists|Listen öffnen
 open_habits|Gewohnheiten öffnen
@@ -80,3 +80,12 @@ reuse_message|Im Eingabefeld verwenden
 delete_message|Nachricht löschen
 confirm_delete|Diese Nachricht löschen?
 emoji|Emojis
+record_voice|Sprachnachricht aufnehmen
+finish_recording|Aufnahme beenden
+recording|Aufnahme läuft
+voice_message|Sprachnachricht
+play_voice|Sprachnachricht abspielen
+voice_failed|Audio konnte nicht aufgenommen oder abgespielt werden. Mikrofonberechtigung prüfen.
+transcribe|In Text umwandeln
+transcribing|Wird in Text umgewandelt…
+transcribe_failed|Transkription fehlgeschlagen. Die Aufnahme bleibt erhalten.

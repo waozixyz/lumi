@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="xyz.waozi.lumi">
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="35" />
     <queries>
         <package android:name="xyz.waozi.habits" />

@@ -1,5 +1,5 @@
 greeting|Ahoj, jsem Lumi! Jak ti dnes mohu pomoci?
-placeholder|Napiš Lumi…
+placeholder|Napište zprávu…
 send|Odeslat
 open_lists|Otevřít Seznamy
 open_habits|Otevřít Návyky
@@ -80,3 +80,12 @@ reuse_message|Použít v editoru
 delete_message|Smazat zprávu
 confirm_delete|Smazat tuto zprávu?
 emoji|Emodži
+record_voice|Nahrát hlasovou zprávu
+finish_recording|Dokončit nahrávání
+recording|Nahrávání
+voice_message|Hlasová zpráva
+play_voice|Přehrát hlasovou zprávu
+voice_failed|Zvuk nelze nahrát nebo přehrát. Zkontrolujte oprávnění mikrofonu.
+transcribe|Převést na text
+transcribing|Převádění na text…
+transcribe_failed|Přepis se nezdařil. Nahrávka je stále zde.

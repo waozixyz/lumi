@@ -1,5 +1,5 @@
 greeting|こんにちは、Lumiです！今日はどんなお手伝いをしましょうか？
-placeholder|Lumiにメッセージ…
+placeholder|メッセージを入力…
 send|送信
 open_lists|リストを開く
 open_habits|習慣を開く
@@ -80,3 +80,12 @@ reuse_message|入力欄で使用
 delete_message|メッセージを削除
 confirm_delete|このメッセージを削除しますか？
 emoji|絵文字
+record_voice|音声メッセージを録音
+finish_recording|録音を終了
+recording|録音中
+voice_message|音声メッセージ
+play_voice|音声メッセージを再生
+voice_failed|録音または再生できませんでした。マイクの権限を確認してください。
+transcribe|文字に変換
+transcribing|文字に変換中…
+transcribe_failed|文字起こしできませんでした。録音は保持されています。

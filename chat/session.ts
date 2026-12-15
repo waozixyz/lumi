@@ -8,6 +8,12 @@ import { imagePicker, type Attachment } from "./attachment";
 import { interpret } from "./commands";
 import { t } from "./locale";
 import { timedClipboard } from "ziran/clipboard/timed";
+import { voiceCapture, voicePlayer, type VoiceClip } from "./voice";
+
+export interface Transcription {
+  poll: () => { state: "pending" } | { state: "done"; text: string } | { state: "failed" };
+  cancel: () => void;
+}
 
 export interface ChatHost {
   scope: () => string;
@@ -16,6 +22,8 @@ export interface ChatHost {
   task?: (action: string, title: string) => () => string;
   habits?: () => string[] | undefined;
   checkIn?: (name: string) => () => string;
+  transcribe?: (audio: string) => Transcription;
+  canTranscribe?: () => boolean;
 }
 
 interface Message {
@@ -23,6 +31,7 @@ interface Message {
   content: string;
   reaction?: string;
   deleted?: boolean;
+  voice?: { size: number; duration: number };
   image?: { name: string; size: number; mime: string; stored: boolean };
 }
 
@@ -54,6 +63,13 @@ export function createChat(host: ChatHost): Conversation {
   const menuPoint = signal({ x: 0, y: 0 });
   const confirmDelete = signal(false);
   const emojis = signal(false);
+  const recording = signal(false);
+  const recordingSeconds = signal(0);
+  const voiceDraft = signal<VoiceClip | undefined>(undefined);
+  const transcribing = signal(false);
+  const capture = voiceCapture();
+  const player = voicePlayer();
+  let transcription: Transcription | undefined;
   let scope = "";
   let count = 0;
   let request = -1;
@@ -66,6 +82,39 @@ export function createChat(host: ChatHost): Conversation {
   let copying = false;
   const word = (id: string) => t(locale, id);
   const current = () => !!scope && scope === host.scope();
+  const canTranscribe = () => !!host.transcribe && (!host.canTranscribe || host.canTranscribe());
+  function cancelVoice() {
+    capture.cancel(); player.close();
+    transcription?.cancel(); transcription = undefined;
+    recording.value = false; transcribing.value = false;
+    recordingSeconds.value = 0; voiceDraft.value = undefined;
+  }
+  function startVoice() {
+    if (!current() || pending.value || picking.value || transcribing.value || file.value) return;
+    error.value = "";
+    voiceDraft.value = undefined;
+    recordingSeconds.value = 0;
+    capture.start(); recording.value = true;
+  }
+  function finishVoice() { capture.finish(); }
+  function playVoice(index = -1) {
+    if (!current()) return;
+    const data = index < 0 ? voiceDraft.value?.data : readData<string>(store, key("voice." + (first.value + index)), "");
+    if (data && !player.open(data)) error.value = "voice_failed";
+  }
+  function transcribeVoice() {
+    if (!current() || !canTranscribe() || transcribing.value || !voiceDraft.value) return;
+    let audio = voiceDraft.value.data.replaceAll("-", "+").replaceAll("_", "/");
+    while (audio.length % 4) audio += "=";
+    transcription = host.transcribe!(audio);
+    transcribing.value = true;
+  }
+  function sendVoice() {
+    if (!current() || pending.value || picking.value || transcribing.value || !voiceDraft.value) return;
+    if (append("user", draft.value.trim(), undefined, voiceDraft.value)) {
+      draft.value = ""; cancelVoice();
+    }
+  }
   const key = (name: string) => "chat." + scope + "." + name;
   const picker = imagePicker(word, (image, failed) => {
     picking.value = false;
@@ -95,12 +144,14 @@ export function createChat(host: ChatHost): Conversation {
     if (!current()) {
       return false;
     }
-    writeData(store, key(name), value);
-    if (readData<string>(store, key(name), "") !== value) {
-      error.value = "failed";
-      return false;
+    try {
+      writeData(store, key(name), value);
+      if (readData<string>(store, key(name), "") === value) return true;
+    } catch {
+      // Keep the draft available when device storage is full or unavailable.
     }
-    return true;
+    error.value = "failed";
+    return false;
   }
   function earlier() {
     if (!current()) {
@@ -124,6 +175,7 @@ export function createChat(host: ChatHost): Conversation {
         content: row.content as string
       };
       entry.deleted = row.deleted === true;
+      if (isObject(row.voice) && typeof row.voice.size === "number" && typeof row.voice.duration === "number") entry.voice = {size: row.voice.size, duration: row.voice.duration};
       if (typeof row.reaction === "string" && reactions.includes(row.reaction)) entry.reaction = row.reaction;
       if (
         isObject(image) &&
@@ -180,6 +232,10 @@ export function createChat(host: ChatHost): Conversation {
     if (!item || item.deleted || pending.value || picking.value) return;
     draft.value = item.content;
     if (item.image?.stored) reuse(index);
+    if (item.voice) {
+      const data = readData<string>(store, key("voice." + menu.value), "");
+      if (data) voiceDraft.value = { ...item.voice, data };
+    }
     closeMenu();
   }
   function deleteMessage() {
@@ -190,8 +246,13 @@ export function createChat(host: ChatHost): Conversation {
     if (!confirmDelete.value) { confirmDelete.value = true; return; }
     // Tombstones preserve paging and attachment storage indices.
     const entry: Message = { role: item.role, content: "", deleted: true };
+    if (item.voice && !save("voice." + menu.value, "")) return;
     if (!save("message." + menu.value, JSON.stringify(entry))) return;
     messages.value = messages.value.map((old, i) => i === index ? entry : old);
+    if (item.voice) {
+      storedBytes.value = Math.max(0, storedBytes.value - item.voice.size);
+      save("imageBytes", String(storedBytes.value));
+    }
     if (item.image?.stored && save("image." + menu.value, "")) {
       storedBytes.value = Math.max(0, storedBytes.value - item.image.size);
       save("imageBytes", String(storedBytes.value));
@@ -223,6 +284,7 @@ export function createChat(host: ChatHost): Conversation {
     }
     closeMenu();
     emojis.value = false;
+    cancelVoice();
     receipt = undefined;
     offline();
     picker.close();
@@ -258,6 +320,7 @@ export function createChat(host: ChatHost): Conversation {
   function clearHistory() {
     if (!current()) return;
     closeMenu();
+    cancelVoice();
     if (!confirmClear.value) {
       confirmClear.value = true;
       return;
@@ -282,6 +345,7 @@ export function createChat(host: ChatHost): Conversation {
       )
         return;
       if (!save("message." + i, "")) return;
+      if (!save("voice." + i, "")) return;
     }
     if (!save("count", "0") || !save("imageBytes", "0")) return;
     count = 0;
@@ -290,8 +354,14 @@ export function createChat(host: ChatHost): Conversation {
     storedBytes.value = 0;
     confirmClear.value = false;
   }
-  function append(role: string, content: string, attachment?: Attachment): boolean {
+  function append(role: string, content: string, attachment?: Attachment, voice?: VoiceClip): boolean {
     const entry: Message = { role, content };
+    if (voice) {
+      // Saved clips stay on this device. Drafts and transcription inputs do not
+      // enter this path or contribute to the saved-attachment byte count.
+      if (!save("voice." + count, voice.data)) return false;
+      entry.voice = {size: voice.size, duration: voice.duration};
+    }
     if (attachment) {
       // Direct online requests have no cloud file allocation. The request owns
       // the bytes until completion. Persist only the receipt in this case.
@@ -319,6 +389,10 @@ export function createChat(host: ChatHost): Conversation {
     }
     if (entry.image?.stored) {
       storedBytes.value += entry.image.size;
+      save("imageBytes", String(storedBytes.value));
+    }
+    if (voice) {
+      storedBytes.value += voice.size;
       save("imageBytes", String(storedBytes.value));
     }
     count++;
@@ -388,6 +462,29 @@ export function createChat(host: ChatHost): Conversation {
     pending.value = true;
   }
   function frame(time: number): boolean {
+    if (scope !== host.scope()) { select(locale); return true; }
+    if (capture.active()) {
+      const result = capture.poll();
+      if (result.seconds !== undefined) recordingSeconds.value = result.seconds;
+      if (result.state === "done") { voiceDraft.value = result.clip; recording.value = false; }
+      if (result.state === "failed") { recording.value = false; error.value = "voice_failed"; }
+      return true;
+    }
+    if (transcription) {
+      const result = transcription.poll();
+      if (result.state === "pending") return false;
+      transcription.cancel(); transcription = undefined; transcribing.value = false;
+      if (result.state === "done" && result.text.trim()) {
+        draft.value = draft.value ? draft.value + " " + result.text : result.text;
+        voiceDraft.value = undefined;
+      } else error.value = "transcribe_failed";
+      return true;
+    }
+    if (player.active()) {
+      const state = player.poll();
+      if (state === "failed") error.value = "voice_failed";
+      return state !== "pending";
+    }
     if (copying) {
       const result = parseJson(timedClipboard('{"command":"status"}') ?? "").value;
       if (isObject(result) && result.state === "pending") return false;
@@ -449,6 +546,8 @@ export function createChat(host: ChatHost): Conversation {
     return true;
   }
   function send(input: string) {
+    if (voiceDraft.value) { sendVoice(); return; }
+    if (recording.value || transcribing.value) return;
     const message = input.trim();
     const attachment = file.value;
     if ((!message && !attachment) || picking.value || pending.value || !current()) {
@@ -550,6 +649,7 @@ export function createChat(host: ChatHost): Conversation {
     }
   }
   return {
+    recording, recordingSeconds, voiceDraft, transcribing, startVoice, finishVoice, cancelVoice, playVoice, transcribeVoice, canTranscribe,
     menu, menuPoint, confirmDelete, emojis, openMenu, closeMenu, react, reuseMessage, deleteMessage, copyMessage,
     select,
     send,
@@ -580,7 +680,7 @@ export function createChat(host: ChatHost): Conversation {
     file,
     reuse,
     storedBytes,
-    needsFrame: () => copying || scroll || pending.value || picking.value || discovering.value,
+    needsFrame: () => capture.active() || transcribing.value || player.active() || copying || scroll || pending.value || picking.value || discovering.value,
     frame,
     current,
     word
@@ -588,6 +688,16 @@ export function createChat(host: ChatHost): Conversation {
 }
 
 export interface Conversation {
+  recording: Signal<boolean>;
+  recordingSeconds: Signal<number>;
+  voiceDraft: Signal<VoiceClip | undefined>;
+  transcribing: Signal<boolean>;
+  startVoice: () => void;
+  finishVoice: () => void;
+  cancelVoice: () => void;
+  playVoice: (index?: number) => void;
+  transcribeVoice: () => void;
+  canTranscribe: () => boolean;
   copyMessage: () => void;
   menu: Signal<number>;
   menuPoint: Signal<{ x: number; y: number }>;

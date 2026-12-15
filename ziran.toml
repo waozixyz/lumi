@@ -14,3 +14,7 @@ source = "lumi.tsx"
 "ziran/text" = "5f8889f5c890c00466f8cbfe956e102eaa78a84e"
 "ziran/ui" = "4d5b3cd11971b0e00d1c96f2c6bdc9bddc7bcdad"
 "ziran/clipboard" = "ae99e79426294ca3c979dfda623f8dfe7eff52b6"
+"ziran/audio" = "f608ed6d94313b594af4192c63a55db4a3f1665f"
+
+[sources]
+"ziran/audio" = "../../../modules/audio"

@@ -28,6 +28,7 @@
     "ziran/bytes": "latest",
     "ziran/json": "latest",
     "ziran/ui": "latest",
-    "ziran/clipboard": "latest"
+    "ziran/clipboard": "latest",
+    "ziran/audio": "latest"
   }
 }

@@ -1,5 +1,5 @@
 greeting|你好，我是 Lumi！今天有什么可以帮你的吗？
-placeholder|给 Lumi 发消息…
+placeholder|输入消息…
 send|发送
 open_lists|打开列表
 open_habits|打开习惯
@@ -80,3 +80,12 @@ reuse_message|在输入框中使用
 delete_message|删除消息
 confirm_delete|删除此消息？
 emoji|表情
+record_voice|录制语音消息
+finish_recording|结束录音
+recording|正在录音
+voice_message|语音消息
+play_voice|播放语音消息
+voice_failed|无法录音或播放音频。请检查麦克风权限。
+transcribe|转为文字
+transcribing|正在转为文字…
+transcribe_failed|无法转写。录音仍然保留。
