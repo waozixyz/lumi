@@ -72,3 +72,11 @@ manual|Escribir manualmente
 models_failed|No se cargaron los modelos. Escribe uno.
 clear_history|Borrar historial
 confirm_clear|¿Eliminar los mensajes y las imágenes?
+message_actions|Acciones del mensaje
+reactions|Reacciones
+copy|Copiar texto
+copy_failed|No se pudo copiar el texto.
+reuse_message|Usar en el editor
+delete_message|Eliminar mensaje
+confirm_delete|¿Eliminar este mensaje?
+emoji|Emojis

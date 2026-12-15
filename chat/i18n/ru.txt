@@ -72,3 +72,11 @@ manual|Ввести вручную
 models_failed|Не удалось загрузить модели. Введите название вручную.
 clear_history|Очистить историю
 confirm_clear|Удалить все сообщения и изображения?
+message_actions|Действия с сообщением
+reactions|Реакции
+copy|Копировать текст
+copy_failed|Не удалось скопировать текст.
+reuse_message|Использовать в поле ввода
+delete_message|Удалить сообщение
+confirm_delete|Удалить это сообщение?
+emoji|Эмодзи

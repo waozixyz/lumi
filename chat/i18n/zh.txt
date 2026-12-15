@@ -72,3 +72,11 @@ manual|手动输入
 models_failed|无法加载模型，请手动输入。
 clear_history|清空历史记录
 confirm_clear|删除所有消息和图片？
+message_actions|消息操作
+reactions|表情回应
+copy|复制文本
+copy_failed|无法复制文本。
+reuse_message|在输入框中使用
+delete_message|删除消息
+confirm_delete|删除此消息？
+emoji|表情

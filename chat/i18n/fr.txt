@@ -72,3 +72,11 @@ manual|Saisir manuellement
 models_failed|Modèles indisponibles. Saisissez un nom.
 clear_history|Effacer l’historique
 confirm_clear|Supprimer les messages et les images ?
+message_actions|Actions du message
+reactions|Réactions
+copy|Copier le texte
+copy_failed|Impossible de copier le texte.
+reuse_message|Utiliser dans le champ de saisie
+delete_message|Supprimer le message
+confirm_delete|Supprimer ce message ?
+emoji|Émojis

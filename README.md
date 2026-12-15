@@ -17,7 +17,14 @@ Each user has a separate local history. Opening a conversation reads its newest
 current draft, outstanding choice and connection. The standalone app uses one
 local conversation.
 
-The composer keeps commands and the image picker on the left. JPEG, PNG and
+Right-click a saved message (or focus it and press Shift+F10) for reactions,
+copy text, reuse in the composer and confirmed deletion. Reactions persist in
+the current user's history; choosing the same reaction removes it. Deleted
+messages and their attachments are removed from the conversation and AI context.
+The shared chat supplies these actions in both Lumi and Breeze.
+
+The compact composer keeps the image picker on the left, with commands and
+emoji beside the send control. JPEG, PNG and
 WebP files up to 5 MiB work offline. Select a saved image to attach it again.
 Only a new send in online mode sends image bytes. Online images go directly in
 the current request. Lumi keeps the name and byte count, without creating a

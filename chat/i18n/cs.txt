@@ -72,3 +72,11 @@ manual|Zadat ručně
 models_failed|Modely nelze načíst. Zadejte název ručně.
 clear_history|Vymazat historii
 confirm_clear|Smazat všechny zprávy a obrázky?
+message_actions|Akce zprávy
+reactions|Reakce
+copy|Kopírovat text
+copy_failed|Text se nepodařilo zkopírovat.
+reuse_message|Použít v editoru
+delete_message|Smazat zprávu
+confirm_delete|Smazat tuto zprávu?
+emoji|Emodži

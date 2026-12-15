@@ -72,3 +72,11 @@ manual|Manuell eingeben
 models_failed|Modelle nicht geladen. Bitte manuell eingeben.
 clear_history|Verlauf löschen
 confirm_clear|Alle Nachrichten und Bilder löschen?
+message_actions|Nachrichtenaktionen
+reactions|Reaktionen
+copy|Text kopieren
+copy_failed|Text konnte nicht kopiert werden.
+reuse_message|Im Eingabefeld verwenden
+delete_message|Nachricht löschen
+confirm_delete|Diese Nachricht löschen?
+emoji|Emojis

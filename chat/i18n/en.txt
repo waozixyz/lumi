@@ -72,3 +72,11 @@ manual|Enter manually
 models_failed|Couldn’t load models. Enter one manually.
 clear_history|Clear history
 confirm_clear|Delete all messages and images?
+message_actions|Message actions
+reactions|Reactions
+copy|Copy text
+copy_failed|Could not copy text.
+reuse_message|Use in composer
+delete_message|Delete message
+confirm_delete|Delete this message?
+emoji|Emoji

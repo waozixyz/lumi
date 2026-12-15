@@ -1,4 +1,7 @@
 import { isAnthropic } from "./provider";
+import { bounds, focus, viewport } from "ziran";
+import { Popover } from "ziran/ui/popover";
+import { reactions } from "./session";
 import type { Conversation } from "./session";
 import sprite from "../assets/guide-flight.webp";
 import "./view.css";
@@ -36,7 +39,10 @@ function bubble(
   user: boolean,
   id: string,
   image?: { name: string; size: number; stored: boolean },
-  reuse?: () => void
+  reuse?: () => void,
+  chat?: Conversation,
+  index = -1,
+  reaction = ""
 ) {
   return (
     <div key={id} className={user ? "lumi-row lumi-user" : "lumi-row"}>
@@ -52,7 +58,15 @@ function bubble(
           alt=""
         />
       )}
-      <div className="lumi-bubble">
+      <div className="lumi-bubble" id={id} tabIndex={chat ? 0 : undefined}
+        onContextMenu={chat ? (event) => { chat.openMenu(index, event.clientX, event.clientY); focus("lumi-reaction-0"); return true; } : undefined}
+        onKeyDown={chat ? (event) => {
+          if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10")) return false;
+          const box = bounds(id);
+          chat.openMenu(index, box?.x ?? 16, (box?.y ?? 16) + (box?.height ?? 0));
+          focus("lumi-reaction-0");
+          return true;
+        } : undefined}>
         {user ? undefined : <span className="mui-caption lumi-author">Lumi</span>}
         {image ? (
           image.stored ? (
@@ -64,9 +78,41 @@ function bubble(
           )
         ) : undefined}
         {content ? <p>{content}</p> : undefined}
+        {reaction && chat ? <button className="mui-tonal lumi-reaction" aria-label={chat.word("reactions")} onClick={() => { chat.openMenu(index, 16, 80); chat.react(reaction); }}>{reaction}</button> : undefined}
       </div>
     </div>
   );
+}
+
+function MessageMenu(props: { chat: Conversation }) {
+  const chat = props.chat;
+  const item = chat.messages.value[chat.menu.value - chat.first.value];
+  const width = Math.min(288, viewport().width - 16);
+  const close = () => {
+    const id = "m" + chat.menu.value;
+    chat.closeMenu();
+    focus(id);
+  };
+  return <Popover id="lumi-message-menu" open={() => !!item && chat.menu.value >= 0}
+    width={width} className={"lumi-message-menu lumi-mode-" + chat.mode.value}
+    position={() => ({ x: Math.max(8, Math.min(chat.menuPoint.value.x, viewport().width - width - 8)), y: Math.max(8, Math.min(chat.menuPoint.value.y, viewport().height - 260)) })}
+    onClose={close}>
+    <div role="menu" aria-label={chat.word("message_actions")} onKeyDown={(event) => {
+      if (event.key === "Escape") { close(); return true; }
+      return false;
+    }}>
+      <div className="lumi-reactions">
+        {reactions.map((emoji, i) => <button id={"lumi-reaction-" + i} key={emoji} className="mui-icon-button" role="menuitemradio" aria-checked={item?.reaction === emoji} aria-label={emoji} onClick={() => { chat.react(emoji); }} onKeyDown={(event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") { focus("lumi-reaction-" + ((i + (event.key === "ArrowRight" ? 1 : 5)) % 6)); return true; }
+          return false;
+        }}>{emoji}</button>)}
+      </div>
+      {item?.content ? <button className="mui-text lumi-menu-action" role="menuitem" onClick={() => { chat.copyMessage(); }}>{icon("M9 9H21V21H9ZM15 5V3H3V15H5")}{chat.word("copy")}</button> : undefined}
+      <button className="mui-text lumi-menu-action" role="menuitem" disabled={chat.pending.value || chat.picking.value} onClick={() => { chat.reuseMessage(); focus("lumi-compose"); }}>{icon("M4 12H20M10 6L4 12L10 18")}{chat.word("reuse_message")}</button>
+      <button className="mui-text lumi-menu-action" role="menuitem" onClick={chat.deleteMessage}>{icon("M3 6H21M9 6V3H15V6M6 6L7 21H17L18 6")}{chat.word(chat.confirmDelete.value ? "confirm_delete" : "delete_message")}</button>
+      <button className="mui-text lumi-menu-action" role="menuitem" onClick={close}>{chat.word("cancel")}</button>
+    </div>
+  </Popover>;
 }
 
 function connection(chat: Conversation) {
@@ -288,12 +334,12 @@ export function Chat(props: {
               bubble(text("greeting"), false, "welcome")
             )}
             {chat.messages.value.map((item, index) =>
-              bubble(
+              item.deleted ? undefined : bubble(
                 item.content,
                 item.role === "user",
                 "m" + (index + chat.first.value),
                 item.image,
-                () => chat.reuse(index)
+                () => chat.reuse(index), chat, index, item.reaction
               )
             )}
             {busy ? bubble("…", false, "thinking") : undefined}
@@ -347,19 +393,6 @@ export function Chat(props: {
           <div className="lumi-composer">
             <button
               className="mui-icon-button"
-              aria-label={text("commands")}
-              aria-expanded={command}
-              disabled={busy || !!file}
-              onClick={() => {
-                chat.suggestions.value = !chat.suggestions.value;
-              }}
-            >
-              {icon(
-                "M6 3H18Q21 3 21 6V18Q21 21 18 21H6Q3 21 3 18V6Q3 3 6 3ZM9 17L15 7"
-              )}
-            </button>
-            <button
-              className="mui-icon-button"
               aria-label={text("attach")}
               title={text("attach")}
               disabled={busy}
@@ -371,7 +404,7 @@ export function Chat(props: {
             </button>
             <textarea
               id="lumi-compose"
-              rows={2}
+              rows={1}
               placeholder={text("placeholder")}
               aria-label={text("placeholder")}
               value={chat.draft.value}
@@ -386,6 +419,8 @@ export function Chat(props: {
                 return false;
               }}
             />
+            <button className="mui-icon-button" aria-label={text("commands")} aria-expanded={command} disabled={busy || !!file} onClick={() => { chat.suggestions.value = !chat.suggestions.value; }}>{icon("M9 19L15 5")}</button>
+            <button className="mui-icon-button" aria-label={text("emoji")} aria-expanded={chat.emojis.value} onClick={() => { chat.emojis.value = !chat.emojis.value; }}>{icon("M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M8 9H8.01M16 9H16.01M7 14Q12 20 17 14")}</button>
             {chat.draft.value.trim() || file ? (
               <button
                 className="mui-filled lumi-send"
@@ -399,6 +434,8 @@ export function Chat(props: {
           </div>
         </div>
       )}
+      {chat.emojis.value ? <div className="lumi-commands" role="group" aria-label={text("emoji")}>{reactions.map((emoji) => <button className="mui-icon-button" key={emoji} onClick={() => { chat.draft.value += emoji; chat.emojis.value = false; focus("lumi-compose"); }}>{emoji}</button>)}</div> : undefined}
+      <MessageMenu chat={chat} />
       {chat.error.value ? <p role="alert">{text(chat.error.value)}</p> : undefined}
     </section>
   );

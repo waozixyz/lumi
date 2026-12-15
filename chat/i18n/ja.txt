@@ -72,3 +72,11 @@ manual|手動入力
 models_failed|モデルを取得できません。手動で入力してください。
 clear_history|履歴を消去
 confirm_clear|すべてのメッセージと画像を削除しますか？
+message_actions|メッセージの操作
+reactions|リアクション
+copy|テキストをコピー
+copy_failed|コピーできませんでした。
+reuse_message|入力欄で使用
+delete_message|メッセージを削除
+confirm_delete|このメッセージを削除しますか？
+emoji|絵文字

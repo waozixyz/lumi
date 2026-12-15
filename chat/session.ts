@@ -7,6 +7,7 @@ import { answer, baseUrl, headers, isAnthropic, modelIds, payload } from "./prov
 import { imagePicker, type Attachment } from "./attachment";
 import { interpret } from "./commands";
 import { t } from "./locale";
+import { timedClipboard } from "ziran/clipboard/timed";
 
 export interface ChatHost {
   scope: () => string;
@@ -20,9 +21,12 @@ export interface ChatHost {
 interface Message {
   role: string;
   content: string;
+  reaction?: string;
+  deleted?: boolean;
   image?: { name: string; size: number; mime: string; stored: boolean };
 }
 
+export const reactions = ["👍", "❤️", "😂", "😮", "😢", "🔥"];
 const pageSize = 20;
 const store = "lumi";
 
@@ -46,6 +50,10 @@ export function createChat(host: ChatHost): Conversation {
   const error = signal("");
   const pending = signal(false);
   const first = signal(0);
+  const menu = signal(-1);
+  const menuPoint = signal({ x: 0, y: 0 });
+  const confirmDelete = signal(false);
+  const emojis = signal(false);
   let scope = "";
   let count = 0;
   let request = -1;
@@ -55,6 +63,7 @@ export function createChat(host: ChatHost): Conversation {
   let nextPoll = 0;
   let choosingHabit = false;
   let receipt: (() => string) | undefined;
+  let copying = false;
   const word = (id: string) => t(locale, id);
   const current = () => !!scope && scope === host.scope();
   const key = (name: string) => "chat." + scope + "." + name;
@@ -114,6 +123,8 @@ export function createChat(host: ChatHost): Conversation {
         role: row.role as string,
         content: row.content as string
       };
+      entry.deleted = row.deleted === true;
+      if (typeof row.reaction === "string" && reactions.includes(row.reaction)) entry.reaction = row.reaction;
       if (
         isObject(image) &&
         typeof image.name === "string" &&
@@ -131,6 +142,61 @@ export function createChat(host: ChatHost): Conversation {
     }
     first.value = start;
     messages.value = [...batch, ...messages.value];
+  }
+  function closeMenu() {
+    menu.value = -1;
+    confirmDelete.value = false;
+  }
+  function copyMessage() {
+    if (!current()) return;
+    const item = messages.value[menu.value - first.value];
+    if (!item || item.deleted || !item.content) return;
+    const result = parseJson(timedClipboard(JSON.stringify({command: "write", value: item.content, seconds: 0})) ?? "").value;
+    if (isObject(result) && (result.state === "done" || result.state === "pending")) {
+      copying = result.state === "pending";
+      closeMenu();
+    } else error.value = "copy_failed";
+  }
+  function openMenu(index: number, x: number, y: number) {
+    if (!current() || !messages.value[index] || messages.value[index].deleted) return;
+    confirmDelete.value = false;
+    menuPoint.value = { x, y };
+    menu.value = first.value + index;
+  }
+  function react(emoji: string) {
+    if (!current() || !reactions.includes(emoji)) return;
+    const index = menu.value - first.value;
+    const item = messages.value[index];
+    if (!item || item.deleted) return;
+    const entry = { ...item, reaction: item.reaction === emoji ? "" : emoji };
+    if (!save("message." + menu.value, JSON.stringify(entry))) return;
+    messages.value = messages.value.map((old, i) => i === index ? entry : old);
+    closeMenu();
+  }
+  function reuseMessage() {
+    if (!current()) return;
+    const index = menu.value - first.value;
+    const item = messages.value[index];
+    if (!item || item.deleted || pending.value || picking.value) return;
+    draft.value = item.content;
+    if (item.image?.stored) reuse(index);
+    closeMenu();
+  }
+  function deleteMessage() {
+    if (!current()) return;
+    const index = menu.value - first.value;
+    const item = messages.value[index];
+    if (!item || item.deleted) return;
+    if (!confirmDelete.value) { confirmDelete.value = true; return; }
+    // Tombstones preserve paging and attachment storage indices.
+    const entry: Message = { role: item.role, content: "", deleted: true };
+    if (!save("message." + menu.value, JSON.stringify(entry))) return;
+    messages.value = messages.value.map((old, i) => i === index ? entry : old);
+    if (item.image?.stored && save("image." + menu.value, "")) {
+      storedBytes.value = Math.max(0, storedBytes.value - item.image.size);
+      save("imageBytes", String(storedBytes.value));
+    }
+    closeMenu();
   }
   function resetModels() {
     if (discovery >= 0) cancel(discovery);
@@ -155,6 +221,8 @@ export function createChat(host: ChatHost): Conversation {
     if (owner === scope) {
       return;
     }
+    closeMenu();
+    emojis.value = false;
     receipt = undefined;
     offline();
     picker.close();
@@ -189,6 +257,7 @@ export function createChat(host: ChatHost): Conversation {
   }
   function clearHistory() {
     if (!current()) return;
+    closeMenu();
     if (!confirmClear.value) {
       confirmClear.value = true;
       return;
@@ -306,7 +375,7 @@ export function createChat(host: ChatHost): Conversation {
       url: url.value + (anthropic.value ? "/messages" : "/chat/completions"),
       method: "POST",
       headers: headers(anthropic.value, token.value),
-      body: payload(anthropic.value, model.value.trim(), messages.value, attachment),
+      body: payload(anthropic.value, model.value.trim(), messages.value.filter((item) => !item.deleted), attachment),
       timeout: 45000,
       maxBytes: 524288
     });
@@ -319,6 +388,13 @@ export function createChat(host: ChatHost): Conversation {
     pending.value = true;
   }
   function frame(time: number): boolean {
+    if (copying) {
+      const result = parseJson(timedClipboard('{"command":"status"}') ?? "").value;
+      if (isObject(result) && result.state === "pending") return false;
+      copying = false;
+      if (!isObject(result) || result.state !== "done") error.value = "copy_failed";
+      return true;
+    }
     if (scope !== host.scope()) {
       select(locale);
       return true;
@@ -474,6 +550,7 @@ export function createChat(host: ChatHost): Conversation {
     }
   }
   return {
+    menu, menuPoint, confirmDelete, emojis, openMenu, closeMenu, react, reuseMessage, deleteMessage, copyMessage,
     select,
     send,
     draft,
@@ -503,7 +580,7 @@ export function createChat(host: ChatHost): Conversation {
     file,
     reuse,
     storedBytes,
-    needsFrame: () => scroll || pending.value || picking.value || discovering.value,
+    needsFrame: () => copying || scroll || pending.value || picking.value || discovering.value,
     frame,
     current,
     word
@@ -511,6 +588,16 @@ export function createChat(host: ChatHost): Conversation {
 }
 
 export interface Conversation {
+  copyMessage: () => void;
+  menu: Signal<number>;
+  menuPoint: Signal<{ x: number; y: number }>;
+  confirmDelete: Signal<boolean>;
+  emojis: Signal<boolean>;
+  openMenu: (index: number, x: number, y: number) => void;
+  closeMenu: () => void;
+  react: (emoji: string) => void;
+  reuseMessage: () => void;
+  deleteMessage: () => void;
   select: (language: number) => void;
   send: (input: string) => void;
   draft: Signal<string>;

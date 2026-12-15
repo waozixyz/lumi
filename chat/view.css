@@ -127,14 +127,23 @@
   padding: 12px 14px;
 }
 .lumi-composer {
-  padding: 8px 12px 12px 14px;
-  gap: 6px;
+  padding: 6px 8px;
+  margin: 6px 12px 12px;
+  border-radius: 24px;
+  background: var(--mui-surface-container);
+  gap: 2px;
   flex-shrink: 0;
 }
 .lumi-composer textarea {
   flex: 1;
-  height: 62px;
+  height: 40px;
   min-width: 0;
+  min-height: 40px;
+  padding: 9px 4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--mui-surface-container);
+  color: var(--mui-text);
 }
 .lumi-chat button.lumi-send {
   min-width: 44px;
@@ -202,3 +211,29 @@
   text-transform: none;
   overflow-wrap: anywhere;
 }
+.lumi-message-menu {
+  background: var(--mui-surface-container);
+  color: var(--mui-text);
+  border: 1px solid var(--mui-divider);
+  border-radius: 16px;
+  padding: 6px;
+}
+.lumi-reactions {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--mui-divider);
+  padding-bottom: 6px;
+}
+.lumi-reactions button { min-width: 0; width: 42px; font-size: 23px; }
+.lumi-reactions button[aria-checked="true"] { background: var(--mui-primary-container); }
+.lumi-message-menu .lumi-menu-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  justify-content: flex-start;
+  text-transform: none;
+  color: var(--mui-text);
+}
+.lumi-bubble .lumi-reaction { align-self: flex-start; min-width: 40px; padding: 3px 8px; }

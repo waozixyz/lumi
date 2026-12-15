@@ -72,3 +72,11 @@ manual|Inserir manualmente
 models_failed|Não foi possível carregar os modelos. Digite um nome.
 clear_history|Limpar histórico
 confirm_clear|Excluir todas as mensagens e imagens?
+message_actions|Ações da mensagem
+reactions|Reações
+copy|Copiar texto
+copy_failed|Não foi possível copiar o texto.
+reuse_message|Usar no editor
+delete_message|Excluir mensagem
+confirm_delete|Excluir esta mensagem?
+emoji|Emojis
