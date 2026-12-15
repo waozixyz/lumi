@@ -17,4 +17,4 @@ source = "lumi.tsx"
 "ziran/audio" = "0095c81151f1b305203f19e9252944bc162156f3"
 
 [sources]
-"ziran/audio" = "../../../modules/audio"
+"ziran/audio" = "../../ziran/modules/audio"

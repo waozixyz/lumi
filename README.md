@@ -98,20 +98,20 @@ reveal the target.
 
 ## Local build
 
-In `apps/waozi/lumi` install the snapshot and link the SDK sources for launcher
+In `../waozi/lumi` install the snapshot and link the SDK sources for launcher
 access and scrolling a specific element.
 
 ```sh
-../../../ziran install
-../../../ziran link ziran/app "$PWD/../../../modules/app"
-../../../ziran link ziran/scroll "$PWD/../../../modules/scroll"
+../../ziran/ziran install
+../../ziran/ziran link ziran/app "$PWD/../../ziran/modules/app"
+../../ziran/ziran link ziran/scroll "$PWD/../../ziran/modules/scroll"
 ```
 
-Run these commands from the enclosing SDK root.
+Run these commands from `Projects/ziran`.
 
 ```sh
-PATH="$PWD/node_modules/.bin:$PATH" python3 tools/check-installed-types.py apps/waozi/lumi/tsconfig.json
-./ziran check apps/waozi/lumi/lumi.tsx
-./ziran run apps/waozi/lumi/lumi.tsx
-ZIRAN_ANDROID_ABIS=arm64-v8a sh apps/waozi/lumi/android/build.sh build
+PATH="$PWD/node_modules/.bin:$PATH" python3 tools/check-installed-types.py ../waozi/lumi/tsconfig.json
+./ziran check ../waozi/lumi/lumi.tsx
+./ziran run ../waozi/lumi/lumi.tsx
+ZIRAN_ANDROID_ABIS=arm64-v8a sh ../waozi/lumi/android/build.sh build
 ```

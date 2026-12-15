@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")/../../../.."
-app=apps/waozi/lumi
+cd "$(dirname "$0")/../../../ziran"
+app=../waozi/lumi
 ZIRAN_ANDROID_MANIFEST="$app/android/manifest.xml" \
 ZIRAN_ANDROID_VERSION_CODE=${ZIRAN_ANDROID_VERSION_CODE:-2} \
 ZIRAN_ANDROID_PACKAGE=xyz.waozi.lumi \
