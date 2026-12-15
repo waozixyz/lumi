@@ -25,7 +25,6 @@ settings_connection|Conexión de IA
 settings_url|URL base
 settings_key|Clave de API
 settings_model|Modelo
-settings_own_note|Funciona con cualquier proveedor compatible con OpenAI. Lumi envía las peticiones directamente desde este dispositivo a esta dirección con tu clave. La clave se queda en este dispositivo y nunca se sincroniza.
 settings_invalid|Escribe una dirección https:// (http solo en este dispositivo) y un nombre de modelo.
 commands|Comandos
 help|Puedo ayudarte con tus aplicaciones.
@@ -61,7 +60,15 @@ small_goodbye_phrases|adiós¦adios¦hasta luego
 close|Cerrar
 back|Atrás
 cancel|Cancelar
-consent|Cuando Lumi está en línea, envía a tu proveedor los mensajes que no puede responder localmente junto con hasta tres mensajes anteriores.
+consent|En línea, tu proveedor recibe tu pregunta, la imagen adjunta y hasta tres mensajes anteriores.
 earlier|Mensajes anteriores
 failed|No se pudo guardar el mensaje.
 unavailable|Esa acción no está disponible aquí.
+attach|Adjuntar imagen
+remove_image|Quitar imagen
+invalid_image|Usa PNG, JPEG o WebP de hasta 5 MB.
+models|Buscar modelos
+manual|Escribir manualmente
+models_failed|No se cargaron los modelos. Escribe uno.
+clear_history|Borrar historial
+confirm_clear|¿Eliminar los mensajes y las imágenes?

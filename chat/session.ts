@@ -3,6 +3,8 @@ import { parseJson, readData, writeData, signal } from "ziran";
 import { isObject } from "ziran/json/json";
 import { start, poll, cancel } from "ziran/http/text";
 import { scrollBy } from "ziran/scroll/index";
+import { answer, baseUrl, headers, isAnthropic, modelIds, payload } from "./provider";
+import { imagePicker, type Attachment } from "./attachment";
 import { interpret } from "./commands";
 import { t } from "./locale";
 
@@ -18,25 +20,11 @@ export interface ChatHost {
 interface Message {
   role: string;
   content: string;
+  image?: { name: string; size: number; mime: string; stored: boolean };
 }
 
 const pageSize = 20;
 const store = "lumi";
-
-function answer(body: string): string {
-  const root = parseJson(body).value;
-  if (isObject(root) && Array.isArray(root.choices)) {
-    const choice: unknown = root.choices[0];
-    if (
-      isObject(choice) &&
-      isObject(choice.message) &&
-      typeof choice.message.content === "string"
-    ) {
-      return choice.message.content.trim();
-    }
-  }
-  return "";
-}
 
 export function createChat(host: ChatHost): Conversation {
   const messages = signal<Message[]>([]);
@@ -47,6 +35,13 @@ export function createChat(host: ChatHost): Conversation {
   const online = signal(false);
   const url = signal("");
   const model = signal("");
+  const anthropic = signal(false);
+  const models = signal<string[]>([]);
+  const discovering = signal(false);
+  const confirmClear = signal(false);
+  const picking = signal(false);
+  const file = signal<Attachment | undefined>(undefined);
+  const storedBytes = signal(0);
   const token = signal("");
   const error = signal("");
   const pending = signal(false);
@@ -54,6 +49,7 @@ export function createChat(host: ChatHost): Conversation {
   let scope = "";
   let count = 0;
   let request = -1;
+  let discovery = -1;
   let scroll = false;
   let locale = 0;
   let nextPoll = 0;
@@ -62,6 +58,30 @@ export function createChat(host: ChatHost): Conversation {
   const word = (id: string) => t(locale, id);
   const current = () => !!scope && scope === host.scope();
   const key = (name: string) => "chat." + scope + "." + name;
+  const picker = imagePicker(word, (image, failed) => {
+    picking.value = false;
+    if (!current()) return;
+    if (image) file.value = image;
+    if (failed) error.value = "invalid_image";
+  });
+  function attach() {
+    if (!current() || pending.value || picking.value) return;
+    error.value = "";
+    picking.value = true;
+    picker.open();
+  }
+  function reuse(index: number) {
+    if (!current() || pending.value || picking.value) return;
+    const entry = messages.value[index];
+    const image = entry.image;
+    if (!image?.stored) return;
+    const data = readData<string>(store, key("image." + (first.value + index)), "");
+    if (data) {
+      file.value = { name: image.name, size: image.size, mime: image.mime, data };
+      if (!draft.value) draft.value = entry.content;
+      scroll = true;
+    }
+  }
   function save(name: string, value: string): boolean {
     if (!current()) {
       return false;
@@ -89,12 +109,38 @@ export function createChat(host: ChatHost): Conversation {
         error.value = "failed";
         return;
       }
-      batch.push({ role: row.role as string, content: row.content as string });
+      const image = row.image;
+      const entry: Message = {
+        role: row.role as string,
+        content: row.content as string
+      };
+      if (
+        isObject(image) &&
+        typeof image.name === "string" &&
+        typeof image.size === "number" &&
+        typeof image.mime === "string"
+      ) {
+        entry.image = {
+          name: image.name,
+          size: image.size,
+          mime: image.mime,
+          stored: image.stored === true
+        };
+      }
+      batch.push(entry);
     }
     first.value = start;
     messages.value = [...batch, ...messages.value];
   }
+  function resetModels() {
+    if (discovery >= 0) cancel(discovery);
+    discovery = -1;
+    discovering.value = false;
+    models.value = [];
+  }
   function offline() {
+    resetModels();
+    confirmClear.value = false;
     if (request >= 0) {
       cancel(request);
     }
@@ -111,6 +157,9 @@ export function createChat(host: ChatHost): Conversation {
     }
     receipt = undefined;
     offline();
+    picker.close();
+    picking.value = false;
+    file.value = undefined;
     choosingHabit = false;
     scope = owner;
     messages.value = [];
@@ -121,6 +170,16 @@ export function createChat(host: ChatHost): Conversation {
     mode.value = scope ? readData<string>(store, key("mode"), "system") : "system";
     url.value = scope ? readData<string>(store, key("url"), "") : "";
     model.value = scope ? readData<string>(store, key("model"), "") : "";
+    anthropic.value = scope
+      ? readData<string>(
+          store,
+          key("provider"),
+          isAnthropic(url.value) ? "anthropic" : "openai"
+        ) === "anthropic"
+      : false;
+    storedBytes.value = scope
+      ? Number(readData<string>(store, key("imageBytes"), "0"))
+      : 0;
     count = scope ? Number(readData<string>(store, key("count"), "0")) : 0;
     first.value = count;
     if (count > 0) {
@@ -128,38 +187,109 @@ export function createChat(host: ChatHost): Conversation {
     }
     scroll = true;
   }
-  function append(role: string, content: string): boolean {
-    const entry = { role, content };
+  function clearHistory() {
+    if (!current()) return;
+    if (!confirmClear.value) {
+      confirmClear.value = true;
+      return;
+    }
+    if (request >= 0) cancel(request);
+    request = -1;
+    receipt = undefined;
+    pending.value = false;
+    choosingHabit = false;
+    picker.close();
+    picking.value = false;
+    file.value = undefined;
+    suggestions.value = false;
+    error.value = "";
+    for (let i = count - 1; i >= 0; i--) {
+      const item = parseJson(readData<string>(store, key("message." + i), "")).value;
+      if (
+        isObject(item) &&
+        isObject(item.image) &&
+        item.image.stored &&
+        !save("image." + i, "")
+      )
+        return;
+      if (!save("message." + i, "")) return;
+    }
+    if (!save("count", "0") || !save("imageBytes", "0")) return;
+    count = 0;
+    first.value = 0;
+    messages.value = [];
+    storedBytes.value = 0;
+    confirmClear.value = false;
+  }
+  function append(role: string, content: string, attachment?: Attachment): boolean {
+    const entry: Message = { role, content };
+    if (attachment) {
+      // Direct online requests have no cloud file allocation. The request owns
+      // the bytes until completion. Persist only the receipt in this case.
+      const stored = !online.value;
+      if (stored) {
+        try {
+          if (!save("image." + count, attachment.data)) return false;
+        } catch {
+          error.value = "failed";
+          return false;
+        }
+      }
+      entry.image = {
+        name: attachment.name,
+        size: attachment.size,
+        mime: attachment.mime,
+        stored
+      };
+    }
     if (
       !save("message." + count, JSON.stringify(entry)) ||
       !save("count", String(count + 1))
     ) {
       return false;
     }
+    if (entry.image?.stored) {
+      storedBytes.value += entry.image.size;
+      save("imageBytes", String(storedBytes.value));
+    }
     count++;
     messages.value = [...messages.value, entry];
     scroll = true;
     return true;
   }
-  function connect() {
-    let address = url.value.trim();
-    while (address.endsWith("/")) {
-      address = address.slice(0, -1);
+  function discover() {
+    const base = baseUrl(url.value);
+    if (!current() || !base || discovering.value) return;
+    resetModels();
+    error.value = "";
+    const result = start({
+      url: base + "/models",
+      method: "GET",
+      headers: headers(anthropic.value, token.value),
+      body: "",
+      timeout: 15000,
+      maxBytes: 524288
+    });
+    if (result.state !== "started") {
+      error.value = "models_failed";
+      return;
     }
-    const local =
-      address.startsWith("http://127.0.0.1:") ||
-      address.startsWith("http://localhost:");
-    if (
-      (!address.startsWith("https://") && !local) ||
-      !address.split("/")[2] ||
-      address.includes("@") ||
-      address.includes("?") ||
-      address.includes("#") ||
-      !model.value.trim()
-    ) {
+    discovery = result.id;
+    discovering.value = true;
+    nextPoll = 0;
+  }
+  function connect() {
+    const address = baseUrl(url.value);
+    if (!current() || !address) {
       error.value = "settings_invalid";
       return;
     }
+    if (!model.value.trim()) {
+      discover();
+      return;
+    }
+    resetModels();
+    if (!save("provider", anthropic.value ? "anthropic" : "openai")) return;
     if (!save("url", address) || !save("model", model.value.trim())) {
       return;
     }
@@ -171,20 +301,12 @@ export function createChat(host: ChatHost): Conversation {
   function reply(text: string) {
     append("assistant", text);
   }
-  function ask() {
-    const headers = [{ name: "Content-Type", value: "application/json" }];
-    if (token.value.trim()) {
-      headers.push({ name: "Authorization", value: "Bearer " + token.value.trim() });
-    }
-    const base = url.value;
+  function ask(attachment?: Attachment) {
     const result = start({
-      url: base.endsWith("/chat/completions") ? base : base + "/chat/completions",
+      url: url.value + (anthropic.value ? "/messages" : "/chat/completions"),
       method: "POST",
-      headers,
-      body: JSON.stringify({
-        model: model.value.trim(),
-        messages: messages.value.slice(-4)
-      }),
+      headers: headers(anthropic.value, token.value),
+      body: payload(anthropic.value, model.value.trim(), messages.value, attachment),
       timeout: 45000,
       maxBytes: 524288
     });
@@ -199,6 +321,22 @@ export function createChat(host: ChatHost): Conversation {
   function frame(time: number): boolean {
     if (scope !== host.scope()) {
       select(locale);
+      return true;
+    }
+    if (picker.active()) return picker.frame();
+    if (discovery >= 0 && time >= nextPoll) {
+      nextPoll = time + 100;
+      const result = poll(discovery);
+      if (result.state === "pending") return false;
+      discovery = -1;
+      discovering.value = false;
+      models.value =
+        result.state === "done" && result.status >= 200 && result.status < 300
+          ? modelIds(result.body)
+          : [];
+      if (models.value.length && !models.value.includes(model.value))
+        model.value = models.value[0];
+      if (!models.value.length) error.value = "models_failed";
       return true;
     }
     if (scroll) {
@@ -227,7 +365,7 @@ export function createChat(host: ChatHost): Conversation {
     request = -1;
     pending.value = false;
     if (result.state === "done" && result.status >= 200 && result.status < 300) {
-      const text = answer(result.body);
+      const text = answer(result.body, anthropic.value);
       reply(text || word("provider_rejected"));
     } else {
       reply(word(result.state === "done" ? "provider_rejected" : "online_unavailable"));
@@ -236,15 +374,22 @@ export function createChat(host: ChatHost): Conversation {
   }
   function send(input: string) {
     const message = input.trim();
-    if (!message || pending.value || !current()) {
+    const attachment = file.value;
+    if ((!message && !attachment) || picking.value || pending.value || !current()) {
       return;
     }
     error.value = "";
-    if (!append("user", message)) {
+    if (!append("user", message, attachment)) {
       return;
     }
     suggestions.value = false;
     draft.value = "";
+    if (attachment) {
+      choosingHabit = false;
+      file.value = undefined;
+      if (online.value) ask(attachment);
+      return;
+    }
     if (choosingHabit) {
       choosingHabit = false;
       if (
@@ -346,7 +491,19 @@ export function createChat(host: ChatHost): Conversation {
     offline,
     pending,
     error,
-    needsFrame: () => scroll || pending.value,
+    anthropic,
+    models,
+    discover,
+    discovering,
+    resetModels,
+    confirmClear,
+    clearHistory,
+    attach,
+    picking,
+    file,
+    reuse,
+    storedBytes,
+    needsFrame: () => scroll || pending.value || picking.value || discovering.value,
     frame,
     current,
     word
@@ -371,6 +528,18 @@ export interface Conversation {
   offline: () => void;
   pending: Signal<boolean>;
   error: Signal<string>;
+  anthropic: Signal<boolean>;
+  models: Signal<string[]>;
+  discover: () => void;
+  discovering: Signal<boolean>;
+  resetModels: () => void;
+  clearHistory: () => void;
+  confirmClear: Signal<boolean>;
+  attach: () => void;
+  file: Signal<Attachment | undefined>;
+  picking: Signal<boolean>;
+  reuse: (index: number) => void;
+  storedBytes: Signal<number>;
   needsFrame: () => boolean;
   frame: (time: number) => boolean;
   current: () => boolean;

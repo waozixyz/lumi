@@ -1,3 +1,4 @@
+import { isAnthropic } from "./provider";
 import type { Conversation } from "./session";
 import sprite from "../assets/guide-flight.webp";
 import "./view.css";
@@ -23,7 +24,20 @@ function icon(path: string) {
   );
 }
 
-function bubble(content: string, user: boolean, id: string) {
+function sizeLabel(bytes: number) {
+  return bytes < 1024
+    ? String(bytes) + " B"
+    : bytes < 1048576
+      ? Math.ceil(bytes / 1024) + " KB"
+      : Math.round(bytes / 104857.6) / 10 + " MB";
+}
+function bubble(
+  content: string,
+  user: boolean,
+  id: string,
+  image?: { name: string; size: number; stored: boolean },
+  reuse?: () => void
+) {
   return (
     <div key={id} className={user ? "lumi-row lumi-user" : "lumi-row"}>
       {user ? undefined : (
@@ -40,7 +54,16 @@ function bubble(content: string, user: boolean, id: string) {
       )}
       <div className="lumi-bubble">
         {user ? undefined : <span className="mui-caption lumi-author">Lumi</span>}
-        <p>{content}</p>
+        {image ? (
+          image.stored ? (
+            <button className="mui-text lumi-file" onClick={reuse}>
+              {image.name + " · " + sizeLabel(image.size)}
+            </button>
+          ) : (
+            <p className="mui-caption">{image.name + " · " + sizeLabel(image.size)}</p>
+          )
+        ) : undefined}
+        {content ? <p>{content}</p> : undefined}
       </div>
     </div>
   );
@@ -48,10 +71,16 @@ function bubble(content: string, user: boolean, id: string) {
 
 function connection(chat: Conversation) {
   const text = chat.word;
+  const switchProvider = (value: boolean) => {
+    if (value !== chat.anthropic.value) {
+      chat.resetModels();
+      chat.anthropic.value = value;
+      chat.model.value = "";
+    }
+  };
   return (
     <section className="lumi-settings">
       <h2 className="mui-h6">{text("settings_connection")}</h2>
-      <p>{text("settings_own_note")}</p>
       <label>{text("settings_url")}</label>
       <input
         type="url"
@@ -59,30 +88,82 @@ function connection(chat: Conversation) {
         placeholder="https://"
         value={chat.url.value}
         onInput={(value) => {
+          chat.resetModels();
+          chat.token.value = "";
+          chat.model.value = "";
           chat.url.value = value;
+          switchProvider(isAnthropic(value));
         }}
       />
-      <label>{text("settings_model")}</label>
-      <input
-        aria-label={text("settings_model")}
-        value={chat.model.value}
-        onInput={(value) => {
-          chat.model.value = value;
-        }}
-      />
+      <div className="lumi-providers">
+        <button
+          className={chat.anthropic.value ? "mui-outlined" : "mui-tonal"}
+          aria-pressed={!chat.anthropic.value}
+          onClick={() => switchProvider(false)}
+        >
+          OpenAI
+        </button>
+        <button
+          className={chat.anthropic.value ? "mui-tonal" : "mui-outlined"}
+          aria-pressed={chat.anthropic.value}
+          onClick={() => switchProvider(true)}
+        >
+          Anthropic
+        </button>
+      </div>
       <label>{text("settings_key")}</label>
       <input
         type="password"
         aria-label={text("settings_key")}
         value={chat.token.value}
         onInput={(value) => {
+          chat.resetModels();
           chat.token.value = value;
         }}
       />
+      <label>{text("settings_model")}</label>
+      <div className="lumi-model">
+        {chat.models.value.length ? (
+          <select
+            aria-label={text("settings_model")}
+            value={chat.model.value}
+            onChange={(value) => {
+              chat.model.value = value;
+              if (!value) chat.resetModels();
+            }}
+          >
+            <option value="">{text("manual")}</option>
+            {chat.models.value.map((id) => (
+              <option key={id} value={id}>
+                {id}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <input
+            aria-label={text("settings_model")}
+            value={chat.model.value}
+            onInput={(value) => {
+              chat.model.value = value;
+            }}
+          />
+        )}
+        <button
+          className="mui-icon-button"
+          aria-label={text("models")}
+          title={text("models")}
+          disabled={chat.discovering.value || !chat.url.value.trim()}
+          onClick={chat.discover}
+        >
+          {chat.discovering.value
+            ? "…"
+            : icon("M20 4V10H14M4 20V14H10M20 10A8 8 0 0 0 5 8M4 14A8 8 0 0 0 19 16")}
+        </button>
+      </div>
       <h2 className="mui-h6">{text("agreement_title")}</h2>
       <p>{text("consent")}</p>
       <button className="mui-filled" onClick={chat.connect}>
-        {text("agreement_agree")}
+        {text(chat.model.value.trim() ? "agreement_agree" : "models")}
       </button>
       <button
         className="mui-text"
@@ -94,6 +175,27 @@ function connection(chat: Conversation) {
       >
         {text("agreement_later")}
       </button>
+      <div className="lumi-clear">
+        <button
+          className="mui-text"
+          onClick={chat.clearHistory}
+          disabled={!chat.messages.value.length}
+        >
+          {text(chat.confirmClear.value ? "confirm_clear" : "clear_history")}
+        </button>
+        {chat.confirmClear.value ? (
+          <button
+            className="mui-text"
+            onClick={() => {
+              chat.confirmClear.value = false;
+            }}
+          >
+            {text("cancel")}
+          </button>
+        ) : chat.storedBytes.value > 0 ? (
+          <span>{sizeLabel(chat.storedBytes.value)}</span>
+        ) : undefined}
+      </div>
     </section>
   );
 }
@@ -106,7 +208,8 @@ export function Chat(props: {
   const chat = props.session;
   chat.select(props.locale);
   const text = chat.word;
-  const busy = chat.pending.value;
+  const busy = chat.pending.value || chat.picking.value;
+  const file = chat.file.value;
   const connected = chat.online.value;
   const editing = chat.settings.value;
   const toggle = () => {
@@ -118,7 +221,7 @@ export function Chat(props: {
     }
     chat.settings.value = !editing;
   };
-  const command = chat.suggestions.value || chat.draft.value.startsWith("/");
+  const command = !file && (chat.suggestions.value || chat.draft.value.startsWith("/"));
   const mode = chat.mode.value;
   return (
     <section
@@ -188,7 +291,9 @@ export function Chat(props: {
               bubble(
                 item.content,
                 item.role === "user",
-                "m" + (index + chat.first.value)
+                "m" + (index + chat.first.value),
+                item.image,
+                () => chat.reuse(index)
               )
             )}
             {busy ? bubble("…", false, "thinking") : undefined}
@@ -225,7 +330,45 @@ export function Chat(props: {
                 ))}
             </div>
           ) : undefined}
+          {file ? (
+            <div className="lumi-attachment">
+              <p>{file.name + " · " + sizeLabel(file.size)}</p>
+              <button
+                aria-label={text("remove_image")}
+                className="mui-icon-button"
+                onClick={() => {
+                  chat.file.value = undefined;
+                }}
+              >
+                {icon("M6 6L18 18M6 18L18 6")}
+              </button>
+            </div>
+          ) : undefined}
           <div className="lumi-composer">
+            <button
+              className="mui-icon-button"
+              aria-label={text("commands")}
+              aria-expanded={command}
+              disabled={busy || !!file}
+              onClick={() => {
+                chat.suggestions.value = !chat.suggestions.value;
+              }}
+            >
+              {icon(
+                "M6 3H18Q21 3 21 6V18Q21 21 18 21H6Q3 21 3 18V6Q3 3 6 3ZM9 17L15 7"
+              )}
+            </button>
+            <button
+              className="mui-icon-button"
+              aria-label={text("attach")}
+              title={text("attach")}
+              disabled={busy}
+              onClick={chat.attach}
+            >
+              {icon(
+                "M20 11L11 20A6 6 0 0 1 2.5 11.5L12 2A4 4 0 0 1 17.7 7.7L8 17.4A2 2 0 0 1 5.2 14.6L14 5.8"
+              )}
+            </button>
             <textarea
               id="lumi-compose"
               rows={2}
@@ -243,7 +386,7 @@ export function Chat(props: {
                 return false;
               }}
             />
-            {chat.draft.value.trim() ? (
+            {chat.draft.value.trim() || file ? (
               <button
                 className="mui-filled lumi-send"
                 disabled={busy}
@@ -252,19 +395,7 @@ export function Chat(props: {
               >
                 {icon("M3 3L22 12L3 21L6 12ZM6 12H21")}
               </button>
-            ) : (
-              <button
-                className="mui-icon-button"
-                aria-label={text("commands")}
-                onClick={() => {
-                  chat.suggestions.value = !chat.suggestions.value;
-                }}
-              >
-                {icon(
-                  "M6 3H18Q21 3 21 6V18Q21 21 18 21H6Q3 21 3 18V6Q3 3 6 3ZM9 17L15 7"
-                )}
-              </button>
-            )}
+            ) : undefined}
           </div>
         </div>
       )}

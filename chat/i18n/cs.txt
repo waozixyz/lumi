@@ -25,7 +25,6 @@ settings_connection|Připojení k AI
 settings_url|Základní adresa URL
 settings_key|Klíč API
 settings_model|Model
-settings_own_note|Funguje s každým poskytovatelem kompatibilním s OpenAI. Lumi posílá požadavky přímo z tohoto zařízení na tuto adresu s vaším klíčem. Klíč zůstává v tomto zařízení a nikdy se nesynchronizuje.
 settings_invalid|Zadejte adresu https:// (http jen v tomto zařízení) a název modelu.
 commands|Příkazy
 help|Mohu vám pomoci s vašimi aplikacemi.
@@ -61,7 +60,15 @@ small_goodbye_phrases|na shledanou¦dobrou noc¦měj se
 close|Zavřít
 back|Zpět
 cancel|Zrušit
-consent|Když je Lumi online, odešle zprávu, kterou nedokáže zodpovědět místně, spolu s až třemi předchozími zprávami vašemu poskytovateli.
+consent|Online poskytovatel obdrží dotaz, přiložený obrázek a až tři předchozí zprávy.
 earlier|Starší zprávy
 failed|Zprávu nelze uložit.
 unavailable|Tato akce zde není dostupná.
+attach|Připojit obrázek
+remove_image|Odebrat obrázek
+invalid_image|Použijte PNG, JPEG nebo WebP do 5 MB.
+models|Najít modely
+manual|Zadat ručně
+models_failed|Modely nelze načíst. Zadejte název ručně.
+clear_history|Vymazat historii
+confirm_clear|Smazat všechny zprávy a obrázky?

@@ -25,7 +25,6 @@ settings_connection|AI 连接
 settings_url|基础 URL
 settings_key|API 密钥
 settings_model|模型
-settings_own_note|适用于任何兼容 OpenAI 的服务商。Lumi 会带着你的密钥，从这台设备直接把请求发到这个地址。密钥只留在这台设备上，从不同步。
 settings_invalid|请输入 https:// 地址（http 仅限本机）和模型名称。
 commands|命令
 help|我可以帮助你使用应用。
@@ -61,7 +60,15 @@ small_goodbye_phrases|再见¦拜拜¦晚安¦回头见
 close|关闭
 back|返回
 cancel|取消
-consent|在线时，Lumi 会将无法在设备上回答的消息和最多三条之前的消息发送给你的服务商。
+consent|联网时，服务商会收到您的问题、附图和最多三条之前的消息。
 earlier|更早的消息
 failed|无法保存这条消息。
 unavailable|此处无法执行该操作。
+attach|添加图片
+remove_image|移除图片
+invalid_image|请选择不超过 5 MB 的 PNG、JPEG 或 WebP 图片。
+models|查找模型
+manual|手动输入
+models_failed|无法加载模型，请手动输入。
+clear_history|清空历史记录
+confirm_clear|删除所有消息和图片？

@@ -134,6 +134,7 @@
 .lumi-composer textarea {
   flex: 1;
   height: 62px;
+  min-width: 0;
 }
 .lumi-chat button.lumi-send {
   min-width: 44px;
@@ -161,4 +162,43 @@
 }
 .lumi-chat p[role="alert"] {
   padding: 8px 16px;
+}
+.lumi-model,
+.lumi-clear,
+.lumi-providers,
+.lumi-attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.lumi-attachment {
+  padding: 0 12px;
+}
+.lumi-attachment p,
+.lumi-model input,
+.lumi-model select,
+.lumi-providers button {
+  min-width: 0;
+  flex: 1;
+}
+.lumi-model input,
+.lumi-model select {
+  width: 0;
+  min-height: 44px;
+}
+.lumi-composer button,
+.lumi-attachment button,
+.lumi-model button {
+  flex-shrink: 0;
+}
+.lumi-clear {
+  border-top: 1px solid var(--mui-divider);
+  justify-content: space-between;
+  padding-top: 8px;
+}
+.lumi-chat .lumi-file {
+  text-transform: none;
+  overflow-wrap: anywhere;
 }

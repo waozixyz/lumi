@@ -25,7 +25,6 @@ settings_connection|AI connection
 settings_url|Base URL
 settings_key|API key
 settings_model|Model
-settings_own_note|Works with any OpenAI-compatible provider. Lumi sends requests straight from this device to this address with your key. The key stays on this device and is never synced.
 settings_invalid|Enter an https:// address (http only on this device) and a model name.
 commands|Commands
 help|I can help with your apps.
@@ -61,7 +60,15 @@ small_goodbye_phrases|bye¦goodbye¦good night¦see you later
 close|Close
 back|Back
 cancel|Cancel
-consent|When Lumi is online, messages it cannot answer locally go to your provider with up to three earlier messages.
+consent|Online, your provider receives your question, attached image and up to three earlier messages.
 earlier|Earlier messages
 failed|Could not save this message.
 unavailable|That action is unavailable here.
+attach|Attach image
+remove_image|Remove image
+invalid_image|Use PNG, JPEG or WebP up to 5 MB.
+models|Find models
+manual|Enter manually
+models_failed|Couldn’t load models. Enter one manually.
+clear_history|Clear history
+confirm_clear|Delete all messages and images?

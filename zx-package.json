@@ -24,6 +24,8 @@
     "ziran/i18n": "latest",
     "ziran/scroll": "latest",
     "ziran/http": "latest",
+    "ziran/files": "latest",
+    "ziran/bytes": "latest",
     "ziran/json": "latest"
   }
 }

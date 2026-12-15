@@ -17,12 +17,21 @@ Each user has a separate local history. Opening a conversation reads its newest
 current draft, outstanding choice and connection. The standalone app uses one
 local conversation.
 
-From the wrench, enter a compatible chat completions base URL, model and optional
-API key. Review the notice and choose **Agree and go online** to enable remote
-answers for this session. Unrecognized conversation can then send the current
-message and up to three previous messages. Slash commands and recognized local
-requests stay local. The address and model are saved locally. The key stays in
-memory and is cleared when going offline. The app does not ship a provider key.
+The composer keeps commands and the image picker on the left. JPEG, PNG and
+WebP files up to 5 MiB work offline. Select a saved image to attach it again.
+Only a new send in online mode sends image bytes. Online images go directly in
+the current request. Lumi keeps the name and byte count, without creating a
+remote file. The selected provider controls its own retention. Local attachment
+usage counts the original bytes of saved images. Ordinary messages are excluded.
+Clear history in the wrench menu removes this user's messages and saved images.
+
+Enter an OpenAI-compatible or Anthropic Messages base URL and an optional key.
+Lumi recognizes the provider URL, with a protocol selector for gateways. Choose
+**Find models** to query the provider's model list, or enter a model manually.
+Choose **Agree and go online** to enable remote answers for this session.
+Unrecognized conversation can send the current message and up to three prior
+text messages. Recognized local commands stay local. The key is held in memory
+until going offline and is used only for requests to the configured provider.
 
 ## Guides
 
