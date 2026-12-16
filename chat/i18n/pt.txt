@@ -89,3 +89,4 @@ voice_failed|Não foi possível gravar ou reproduzir áudio. Verifique a permiss
 transcribe|Converter em texto
 transcribing|Convertendo em texto…
 transcribe_failed|Não foi possível transcrever. A gravação continua aqui.
+settings_help|Para obter respostas de IA, liga a Lumi ao teu fornecedor: introduz o URL base, a chave API se necessária e escolhe um modelo. Esta ligação é independente da tua conta na aplicação e do saldo Dew.

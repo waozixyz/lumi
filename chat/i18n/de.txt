@@ -89,3 +89,4 @@ voice_failed|Audio konnte nicht aufgenommen oder abgespielt werden. Mikrofonbere
 transcribe|In Text umwandeln
 transcribing|Wird in Text umgewandelt…
 transcribe_failed|Transkription fehlgeschlagen. Die Aufnahme bleibt erhalten.
+settings_help|Verbinde Lumi für KI-Antworten mit deinem KI-Anbieter: Gib dessen Basis-URL und bei Bedarf den API-Schlüssel ein und wähle ein Modell. Diese Verbindung ist unabhängig von deinem App-Konto und Dew-Guthaben.

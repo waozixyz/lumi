@@ -89,3 +89,4 @@ voice_failed|녹음하거나 재생하지 못했습니다. 마이크 권한을 �
 transcribe|텍스트로 변환
 transcribing|텍스트로 변환 중…
 transcribe_failed|변환하지 못했습니다. 녹음은 유지됩니다.
+settings_help|AI 답변을 받으려면 Lumi를 AI 제공업체에 연결하세요. 기본 URL과 필요한 경우 API 키를 입력하고 모델을 선택하세요. 이 연결은 앱 계정 및 Dew 잔액과 별개입니다.

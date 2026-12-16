@@ -89,3 +89,4 @@ voice_failed|Zvuk nelze nahrát nebo přehrát. Zkontrolujte oprávnění mikrof
 transcribe|Převést na text
 transcribing|Převádění na text…
 transcribe_failed|Přepis se nezdařil. Nahrávka je stále zde.
+settings_help|Pro odpovědi AI připoj Lumi ke svému poskytovateli AI: zadej jeho základní URL, případně klíč API a vyber model. Toto připojení je nezávislé na účtu v aplikaci a zůstatku Dew.

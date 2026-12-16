@@ -89,3 +89,4 @@ voice_failed|Could not record or play audio. Check microphone permission.
 transcribe|Convert to text
 transcribing|Converting to text…
 transcribe_failed|Could not transcribe. Your recording is still here.
+settings_help|For AI replies, connect Lumi to your AI provider: enter its base URL, API key if required, and choose a model. This connection is separate from your app account and Dew balance.

@@ -129,6 +129,7 @@ function connection(chat: Conversation) {
   return (
     <section className="lumi-settings">
       <h2 className="mui-h6">{text("settings_connection")}</h2>
+      <p>{text("settings_help")}</p>
       <label>{text("settings_url")}</label>
       <input
         type="url"

@@ -89,3 +89,4 @@ voice_failed|No se pudo grabar o reproducir audio. Revisa el permiso del micróf
 transcribe|Convertir a texto
 transcribing|Convirtiendo a texto…
 transcribe_failed|No se pudo transcribir. La grabación sigue aquí.
+settings_help|Para recibir respuestas de IA, conecta Lumi a tu proveedor: introduce su URL base, la clave de API si la requiere y elige un modelo. Esta conexión es independiente de tu cuenta en la app y tu saldo Dew.

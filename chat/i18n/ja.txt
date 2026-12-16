@@ -89,3 +89,4 @@ voice_failed|録音または再生できませんでした。マイクの権限�
 transcribe|文字に変換
 transcribing|文字に変換中…
 transcribe_failed|文字起こしできませんでした。録音は保持されています。
+settings_help|AIの回答を使うには、LumiをAIプロバイダーに接続してください。ベースURLと必要に応じてAPIキーを入力し、モデルを選択します。この接続はアプリのアカウントやDew残高とは別です。

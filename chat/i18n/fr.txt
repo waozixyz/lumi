@@ -89,3 +89,4 @@ voice_failed|Impossible d’enregistrer ou de lire le son. Vérifiez l’autoris
 transcribe|Convertir en texte
 transcribing|Conversion en texte…
 transcribe_failed|Transcription impossible. Votre enregistrement est conservé.
+settings_help|Pour les réponses IA, connecte Lumi à ton fournisseur : indique son URL de base, sa clé API si nécessaire et choisis un modèle. Cette connexion est indépendante de ton compte dans l’application et de ton solde Dew.

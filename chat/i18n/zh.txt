@@ -89,3 +89,4 @@ voice_failed|无法录音或播放音频。请检查麦克风权限。
 transcribe|转为文字
 transcribing|正在转为文字…
 transcribe_failed|无法转写。录音仍然保留。
+settings_help|要获得 AI 回复，请将 Lumi 连接到你的 AI 服务商：输入基础 URL、所需的 API 密钥并选择模型。此连接独立于你的应用账户和 Dew 余额。
