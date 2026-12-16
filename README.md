@@ -1,117 +1,17 @@
 # Lumi
 
-Lumi opens in chat. The [standalone app](app.tsx) and the Breeze tab share
-`Chat` and `createChat` from `waozi/lumi/chat`. A host supplies a user scope,
-app navigation and the actions it supports. See [the Breeze integration](../breeze/lumi.tsx).
+**A friendly place to start.**
 
-## Conversation
+Chat with Lumi, open your apps and start a practice with a few words.
+Local commands work offline; connect your own AI provider when you want remote answers.
 
-Local commands work offline. Try `hello`, `/help`, `theme forest`, `/dark`,
-`/system`, `open diary` or `start tai chi`. Practice commands match complete
-requests, including spacing and punctuation variants. Android asks the installed
-Practice service to start the exercise and checks its reply. Breeze opens the
-embedded runner. Breeze also supplies task and habit operations.
+- **Just ask.** Try `open diary`, `start tai chi` or `/help`. On Android, app and practice commands use your installed companion apps.
+- **Make the conversation yours.** Send images and voice clips, react to messages and return to your saved local history.
+- **Choose your connection.** Use an OpenAI-compatible or Anthropic Messages provider, select a model and agree to go online for the session.
 
-Each user has a separate local history. Opening a conversation reads its newest
-20 messages. Earlier messages load on request. Changing scope discards the
-current draft, outstanding choice and connection. The standalone app uses one
-local conversation.
+Recognized commands stay local. Online requests can include recent conversation
+text and images you send; recorded voice clips stay on your device.
 
-Right-click a saved message (or focus it and press Shift+F10) for reactions,
-copy text, reuse in the composer and confirmed deletion. Reactions persist in
-the current user's history; choosing the same reaction removes it. Deleted
-messages and their attachments are removed from the conversation and AI context.
-The shared chat supplies these actions in both Lumi and Breeze.
-
-The compact composer keeps the image picker on the left, with commands and
-emoji beside the send control. JPEG, PNG and
-WebP files up to 5 MiB work offline. Select a saved image to attach it again.
-Only a new send in online mode sends image bytes. Online images go directly in
-the current request. Lumi keeps the name and byte count, without creating a
-remote file. The selected provider controls its own retention. Local attachment
-usage counts the original bytes of saved images and voice clips. Ordinary messages are excluded.
-The microphone records a voice clip up to 60 seconds. Finish to preview, send or
-discard it. Sent clips remain on this device, can be played after reopening, and
-count toward saved attachment usage. Draft clips are temporary and do not count.
-Hosts can provide `transcribe(audio)` and `canTranscribe()` to convert a draft to
-text with their connected service. The callback receives standard base64 mono
-16 kHz PCM WAV and returns cancellable `poll()` results (`pending`, `done` with
-`text`, or `failed`). Transcription inputs are temporary and are not saved in
-history; a failed conversion keeps the draft for retry. Scope changes cancel
-recording, playback and transcription. No audio goes to the external AI provider.
-Clear history in the wrench menu removes this user's messages and saved attachments.
-
-Enter an OpenAI-compatible or Anthropic Messages base URL and an optional key.
-Lumi recognizes the provider URL, with a protocol selector for gateways. Choose
-**Find models** to query the provider's model list, or enter a model manually.
-Choose **Agree and go online** to enable remote answers for this session.
-Unrecognized conversation can send the current message and up to three prior
-text messages. Recognized local commands stay local. The key is held in memory
-until going offline and is used only for requests to the configured provider.
-
-## Guides
-
-Apps that need onboarding can import `waozi/lumi/guide-tour`,
-`waozi/lumi/guide-view` and `waozi/lumi/locale` independently of chat.
-
-`guide/tour.ts` owns progression, replay, dismissal and owner-scope invalidation.
-A host supplies its step count, eligibility, automatic-start policy and completion
-write. Failed completion writes preserve the current step for retry. Scope changes
-clear manual progress; a completion crossing an owner change cannot dismiss the
-new owner's guide. The controller imports only the Ziran signal API.
-
-`guide/view.tsx` supplies the navigation icons, the translated-label contract and
-Lumi herself: `guide/sprite.tsx` shows her original flight sheet
-(`assets/guide-flight.webp`, sixteen 192 by 157 frames on a 200 by 165 grid) as
-eight right-facing frames that a CSS keyframe animation steps through at ten
-frames a second. The guide does not name itself; the host's title label names
-the dialog for assistive technology.
-
-`guide/spotlight.tsx` owns anchor reveal, placement and the target outline.
-Target shapes can be rounded rectangles or pills. Nothing shades the app behind
-the guide: only the outline marks the target, and the panel has its own surface
-and border. The panel takes the larger free band above or below the target and
-sizes to its content inside that band, so placement reads only the target's
-bounds. When neither band is usable, the panel rests at the bottom of the window.
-Long text scrolls inside the panel. Next receives initial focus. Enter and Space
-activate the focused button; Left/Right move between steps, and Escape closes the
-guide. The panel also advances on a press outside its controls. The last step's
-button uses the `finish_button` label.
-
-The host imports the `ziran/mui` stylesheets listed in `app.tsx` before its own
-styles. Material tokens supply button contrast, control shape, surfaces, focus
-and system-scaled typography.
-
-Hosts provide all guide text and labels, own persistence and route changes, and
-choose stable anchor IDs. Importing Lumi does not read app data, select accounts
-or start networking.
-The guide has 109 language catalogs. The chat has ten catalogs.
-
-```tsx
-import {createTour} from "waozi/lumi/guide-tour";
-import {Guide} from "waozi/lumi/guide-view";
-```
-
-Keep app-specific anchors, eligibility and saved-progress writes in the host.
-Lumi has no Entity or Habits dependency. It uses the `ziran/scroll` package to
-reveal the target.
-
-## Local build
-
-In `../waozi/lumi` install the snapshot and link the SDK sources for launcher
-access and scrolling a specific element.
-
-```sh
-../../ziran/ziran install
-../../ziran/ziran link ziran/app "$PWD/../../ziran/modules/app"
-../../ziran/ziran link ziran/scroll "$PWD/../../ziran/modules/scroll"
-```
-
-Run these commands from `Projects/ziran`.
-
-```sh
-PATH="$PWD/node_modules/.bin:$PATH" python3 tools/check-installed-types.py ../waozi/lumi/tsconfig.json
-./ziran check ../waozi/lumi/lumi.tsx
-./ziran run ../waozi/lumi/lumi.tsx
-ZIRAN_ANDROID_ABIS=arm64-v8a sh ../waozi/lumi/android/build.sh build
-```
+[Using Lumi](docs/technical.md#conversation)
+· [Build it yourself](docs/technical.md#local-build)
+· [Embed chat and guides](docs/technical.md)
