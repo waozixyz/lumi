@@ -9,6 +9,7 @@
   background: var(--mui-background);
   color: var(--mui-text);
 }
+.lumi-mode-system,
 .lumi-mode-forest,
 .lumi-mode-dark,
 .lumi-mode-light {

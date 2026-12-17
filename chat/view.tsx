@@ -86,7 +86,7 @@ function bubble(
   );
 }
 
-function MessageMenu(props: { chat: Conversation }) {
+function MessageMenu(props: { chat: Conversation; inheritTheme?: boolean }) {
   const chat = props.chat;
   const item = chat.messages.value[chat.menu.value - chat.first.value];
   const width = Math.min(288, viewport().width - 16);
@@ -96,7 +96,7 @@ function MessageMenu(props: { chat: Conversation }) {
     focus(id);
   };
   return <Popover id="lumi-message-menu" open={() => !!item && chat.menu.value >= 0}
-    width={width} className={"lumi-message-menu lumi-mode-" + chat.mode.value}
+    width={width} className={"lumi-message-menu lumi-mode-" + (props.inheritTheme ? "system" : chat.mode.value)}
     position={() => ({ x: Math.max(8, Math.min(chat.menuPoint.value.x, viewport().width - width - 8)), y: Math.max(8, Math.min(chat.menuPoint.value.y, viewport().height - 260)) })}
     onClose={close}>
     <div role="menu" aria-label={chat.word("message_actions")} onKeyDown={(event) => {
@@ -253,6 +253,7 @@ export function Chat(props: {
   session: Conversation;
   locale: number;
   back?: () => void;
+  inheritTheme?: boolean;
 }) {
   const chat = props.session;
   chat.select(props.locale);
@@ -272,7 +273,7 @@ export function Chat(props: {
     chat.settings.value = !editing;
   };
   const command = !file && (chat.suggestions.value || chat.draft.value.startsWith("/"));
-  const mode = chat.mode.value;
+  const mode = props.inheritTheme ? "system" : chat.mode.value;
   return (
     <section
       className={"lumi-chat lumi-mode-" + mode}
@@ -445,7 +446,7 @@ export function Chat(props: {
         </div>
       )}
       {chat.emojis.value ? <div className="lumi-commands" role="group" aria-label={text("emoji")}>{reactions.map((emoji) => <button className="mui-icon-button" key={emoji} onClick={() => { chat.draft.value += emoji; chat.emojis.value = false; focus("lumi-compose"); }}>{emoji}</button>)}</div> : undefined}
-      <MessageMenu chat={chat} />
+      <MessageMenu chat={chat} inheritTheme={props.inheritTheme} />
       {chat.error.value ? <p role="alert">{text(chat.error.value)}</p> : undefined}
     </section>
   );
