@@ -1,4 +1,12 @@
-import { systemTheme } from "ziran/mui/system";
+import {
+  accountOwner,
+  askLumi,
+  canUseLumi,
+  canTranscribeVoice,
+  transcribeVoice,
+  profileTheme,
+  startStandaloneAccounts
+} from "waozi/entity/profile";
 import {
   languageCodes,
   languageDirections,
@@ -13,10 +21,21 @@ import "ziran/mui/platform.css";
 import { Chat, createChat } from "./chat/view";
 import "./app.css";
 
-const appearance = systemTheme();
+const appearance = profileTheme();
+let accounts: (() => boolean) | undefined;
+function frame(time: number) {
+  if (!accounts)
+    accounts = startStandaloneAccounts(undefined, undefined, undefined, "lumi");
+  const changed = accounts();
+  return appearance.frame(time) || changed;
+}
 const locale = Math.max(0, languageCodes.indexOf(systemLanguage()));
 const chat = createChat({
-  scope: () => "local",
+  scope: () => accountOwner.value || "local",
+  ask: askLumi,
+  canAsk: canUseLumi,
+  transcribe: transcribeVoice,
+  canTranscribe: canTranscribeVoice,
   practice: (key) =>
     requestInstalledContract(
       { id: "practice", api: 1 },
@@ -37,7 +56,7 @@ export function App() {
       style={appearance.style()}
       lang={languageCodes[locale]}
       dir={languageDirections[locale]}
-      onFrame={appearance.frame}
+      onFrame={frame}
     >
       <Chat session={chat} locale={locale} />
     </main>

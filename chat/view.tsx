@@ -119,6 +119,28 @@ function MessageMenu(props: { chat: Conversation; inheritTheme?: boolean }) {
 
 function connection(chat: Conversation) {
   const text = chat.word;
+  if (!chat.custom.value)
+    return (
+      <section className="lumi-settings">
+        <h2 className="mui-h6">{text("agreement_title")}</h2>
+        <p>{text("consent")}</p>
+        <button className="mui-filled" onClick={chat.connect}>
+          {text("agreement_agree")}
+        </button>
+        <button className="mui-text" onClick={chat.later}>
+          {text("agreement_later")}
+        </button>
+        <button
+          className="mui-text"
+          onClick={() => {
+            chat.custom.value = true;
+          }}
+        >
+          {text("custom_server")}
+        </button>
+        {chat.error.value ? <p role="alert">{text(chat.error.value)}</p> : undefined}
+      </section>
+    );
   const switchProvider = (value: boolean) => {
     if (value !== chat.anthropic.value) {
       chat.resetModels();
@@ -129,7 +151,14 @@ function connection(chat: Conversation) {
   return (
     <section className="lumi-settings">
       <h2 className="mui-h6">{text("settings_connection")}</h2>
-      <p>{text("settings_help")}</p>
+      <button
+        className="mui-text"
+        onClick={() => {
+          chat.custom.value = false;
+        }}
+      >
+        {text("default_server")}
+      </button>
       <label>{text("settings_url")}</label>
       <input
         type="url"

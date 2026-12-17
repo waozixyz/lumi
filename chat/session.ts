@@ -24,6 +24,8 @@ export interface ChatHost {
   checkIn?: (name: string) => () => string;
   transcribe?: (audio: string) => Transcription;
   canTranscribe?: () => boolean;
+  ask?: (messages: { role: string; content: string }[]) => Transcription;
+  canAsk?: () => boolean;
 }
 
 interface Message {
@@ -46,6 +48,7 @@ export function createChat(host: ChatHost): Conversation {
   const settings = signal(false);
   const suggestions = signal(false);
   const online = signal(false);
+  const custom = signal(false);
   const url = signal("");
   const model = signal("");
   const anthropic = signal(false);
@@ -70,6 +73,7 @@ export function createChat(host: ChatHost): Conversation {
   const capture = voiceCapture();
   const player = voicePlayer();
   let transcription: Transcription | undefined;
+  let answerRequest: Transcription | undefined;
   let scope = "";
   let count = 0;
   let request = -1;
@@ -265,13 +269,16 @@ export function createChat(host: ChatHost): Conversation {
     discovering.value = false;
     models.value = [];
   }
+  function cancelAnswer() {
+    answerRequest?.cancel();
+    answerRequest = undefined;
+    if (request >= 0) cancel(request);
+    request = -1;
+  }
   function offline() {
+    cancelAnswer();
     resetModels();
     confirmClear.value = false;
-    if (request >= 0) {
-      cancel(request);
-    }
-    request = -1;
     pending.value = receipt !== undefined;
     online.value = false;
     token.value = "";
@@ -296,6 +303,14 @@ export function createChat(host: ChatHost): Conversation {
     draft.value = "";
     error.value = "";
     settings.value = false;
+    custom.value = scope
+      ? readData<string>(store, key("connection"), "account") === "custom"
+      : false;
+    const agreement = scope
+      ? readData<string>(store, key("agreement"), "")
+      : "";
+    settings.value = !!scope && !agreement;
+    online.value = !!scope && agreement === "yes" && !custom.value;
     suggestions.value = false;
     mode.value = scope ? readData<string>(store, key("mode"), "system") : "system";
     url.value = scope ? readData<string>(store, key("url"), "") : "";
@@ -325,8 +340,7 @@ export function createChat(host: ChatHost): Conversation {
       confirmClear.value = true;
       return;
     }
-    if (request >= 0) cancel(request);
-    request = -1;
+    cancelAnswer();
     receipt = undefined;
     pending.value = false;
     choosingHabit = false;
@@ -422,6 +436,17 @@ export function createChat(host: ChatHost): Conversation {
     nextPoll = 0;
   }
   function connect() {
+    if (!custom.value) {
+      if (!current() || !host.ask || (host.canAsk && !host.canAsk())) {
+        error.value = "online_unavailable";
+        return;
+      }
+      if (!save("connection", "account") || !save("agreement", "yes")) return;
+      settings.value = false;
+      error.value = "";
+      online.value = true;
+      return;
+    }
     const address = baseUrl(url.value);
     if (!current() || !address) {
       error.value = "settings_invalid";
@@ -437,14 +462,32 @@ export function createChat(host: ChatHost): Conversation {
       return;
     }
     url.value = address;
+    if (!save("connection", "custom") || !save("agreement", "yes")) return;
     error.value = "";
     settings.value = false;
     online.value = true;
+  }
+  function later() {
+    if (current() && save("agreement", "later")) settings.value = false;
   }
   function reply(text: string) {
     append("assistant", text);
   }
   function ask(attachment?: Attachment) {
+    if (!custom.value) {
+      if (!host.ask) {
+        reply(word("online_unavailable"));
+        return;
+      }
+      answerRequest = host.ask(
+        messages.value
+          .filter((item) => !item.deleted && item.content.trim() !== "")
+          .slice(-20)
+          .map((item) => ({ role: item.role, content: item.content }))
+      );
+      pending.value = true;
+      return;
+    }
     const result = start({
       url: url.value + (anthropic.value ? "/messages" : "/chat/completions"),
       method: "POST",
@@ -462,7 +505,19 @@ export function createChat(host: ChatHost): Conversation {
     pending.value = true;
   }
   function frame(time: number): boolean {
-    if (scope !== host.scope()) { select(locale); return true; }
+    if (scope !== host.scope()) {
+      select(locale);
+      return true;
+    }
+    if (answerRequest) {
+      const result = answerRequest.poll();
+      if (result.state === "pending") return false;
+      answerRequest.cancel();
+      answerRequest = undefined;
+      pending.value = false;
+      reply(result.state === "done" ? result.text : word("online_unavailable"));
+      return true;
+    }
     if (capture.active()) {
       const result = capture.poll();
       if (result.seconds !== undefined) recordingSeconds.value = result.seconds;
@@ -554,6 +609,10 @@ export function createChat(host: ChatHost): Conversation {
       return;
     }
     error.value = "";
+    if (attachment && online.value && !custom.value) {
+      error.value = "image_provider";
+      return;
+    }
     if (!append("user", message, attachment)) {
       return;
     }
@@ -661,6 +720,8 @@ export function createChat(host: ChatHost): Conversation {
     settings,
     suggestions,
     online,
+    custom,
+    later,
     url,
     model,
     token,
@@ -718,6 +779,8 @@ export interface Conversation {
   settings: Signal<boolean>;
   suggestions: Signal<boolean>;
   online: Signal<boolean>;
+  custom: Signal<boolean>;
+  later: () => void;
   url: Signal<string>;
   model: Signal<string>;
   token: Signal<string>;

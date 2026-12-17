@@ -13,9 +13,9 @@ light|Světlý režim
 system|Systémový režim
 settings_changed|Nastavení změněno.
 opened|Otevírám tuto aplikaci.
-offline_unknown|Tomu jsem v tomto zařízení nerozuměla. Zkuste kratší požadavek, nebo v záhlaví přepněte Lumi online a zeptejte se AI.
-online_unavailable|Teď se nemohu připojit. Místní příkazy aplikace stále fungují.
-provider_rejected|Váš poskytovatel AI požadavek odmítl. Zkontrolujte klíč a model pod ikonou nástroje v záhlaví Lumi.
+offline_unknown|Zkuste /help nebo přepněte Lumi online.
+online_unavailable|Teď se nelze připojit.
+provider_rejected|Požadavek odmítnut. Zkontrolujte připojení.
 toggle_offline|Offline
 toggle_online|Online
 agreement_agree|Souhlasit a přejít online
@@ -25,7 +25,7 @@ settings_connection|Připojení k AI
 settings_url|Základní adresa URL
 settings_key|Klíč API
 settings_model|Model
-settings_invalid|Zadejte adresu https:// (http jen v tomto zařízení) a název modelu.
+settings_invalid|Zadejte URL serveru a model.
 commands|Příkazy
 help|Mohu vám pomoci s vašimi aplikacemi.
 add|Přidat úkol
@@ -60,7 +60,7 @@ small_goodbye_phrases|na shledanou¦dobrou noc¦měj se
 close|Zavřít
 back|Zpět
 cancel|Zrušit
-consent|Online poskytovatel obdrží dotaz, přiložený obrázek a až tři předchozí zprávy.
+consent|Online zprávy se odesílají na vybraný server.
 earlier|Starší zprávy
 failed|Zprávu nelze uložit.
 unavailable|Tato akce zde není dostupná.
@@ -89,4 +89,6 @@ voice_failed|Zvuk nelze nahrát nebo přehrát. Zkontrolujte oprávnění mikrof
 transcribe|Převést na text
 transcribing|Převádění na text…
 transcribe_failed|Přepis se nezdařil. Nahrávka je stále zde.
-settings_help|Pro odpovědi AI připoj Lumi ke svému poskytovateli AI: zadej jeho základní URL, případně klíč API a vyber model. Toto připojení je nezávislé na účtu v aplikaci a zůstatku Dew.
+default_server|Server účtu
+custom_server|Vlastní server (volitelné)
+image_provider|Obrázky vyžadují vlastního poskytovatele.

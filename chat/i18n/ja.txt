@@ -13,9 +13,9 @@ light|ライトモード
 system|システムモード
 settings_changed|設定を変更しました。
 opened|アプリを開きます。
-offline_unknown|この端末では理解できませんでした。短くして試すか、タイトルバーでLumiをオンラインにしてAIに聞いてください。
-online_unavailable|現在接続できません。アプリのローカルコマンドは引き続き使えます。
-provider_rejected|AI プロバイダーがリクエストを拒否しました。Lumi のタイトルバーのレンチからキーとモデルを確認してください。
+offline_unknown|/help を試すか、Lumiをオンラインにしてください。
+online_unavailable|現在接続できません。
+provider_rejected|リクエストが拒否されました。接続設定を確認してください。
 toggle_offline|オフライン
 toggle_online|オンライン
 agreement_agree|同意してオンラインにする
@@ -25,7 +25,7 @@ settings_connection|AI の接続先
 settings_url|ベース URL
 settings_key|API キー
 settings_model|モデル
-settings_invalid|https:// のアドレス（http はこの端末内のみ）とモデル名を入力してください。
+settings_invalid|サーバーURLとモデルを入力してください。
 commands|コマンド
 help|アプリの操作をお手伝いします。
 add|タスクを追加
@@ -60,7 +60,7 @@ small_goodbye_phrases|さようなら¦またね¦おやすみ¦おやすみな�
 close|閉じる
 back|戻る
 cancel|キャンセル
-consent|オンラインでは質問、添付画像、直前の最大3件のメッセージがプロバイダーに送信されます。
+consent|オンラインのメッセージは選択したサーバーに送信されます。
 earlier|以前のメッセージ
 failed|メッセージを保存できませんでした。
 unavailable|この操作はここでは使用できません。
@@ -89,4 +89,6 @@ voice_failed|録音または再生できませんでした。マイクの権限�
 transcribe|文字に変換
 transcribing|文字に変換中…
 transcribe_failed|文字起こしできませんでした。録音は保持されています。
-settings_help|AIの回答を使うには、LumiをAIプロバイダーに接続してください。ベースURLと必要に応じてAPIキーを入力し、モデルを選択します。この接続はアプリのアカウントやDew残高とは別です。
+default_server|アカウントのサーバー
+custom_server|カスタムサーバー（任意）
+image_provider|画像にはカスタムプロバイダーが必要です。

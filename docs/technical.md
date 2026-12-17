@@ -16,8 +16,8 @@ embedded runner. Breeze also supplies task and habit operations.
 
 Each user has a separate local history. Opening a conversation reads its newest
 20 messages. Earlier messages load on request. Changing scope discards the
-current draft, outstanding choice and connection. The standalone app uses one
-local conversation.
+current draft, outstanding choice and connection. The standalone app uses the signed-in account scope, with a separate local
+conversation when signed out.
 
 Right-click a saved message (or focus it and press Shift+F10) for reactions,
 copy text, reuse in the composer and confirmed deletion. Reactions persist in
@@ -43,13 +43,20 @@ history; a failed conversion keeps the draft for retry. Scope changes cancel
 recording, playback and transcription. No audio goes to the external AI provider.
 Clear history in the wrench menu removes this user's messages and saved attachments.
 
-Enter an OpenAI-compatible or Anthropic Messages base URL and an optional key.
-Lumi recognizes the provider URL, with a protocol selector for gateways. Choose
-**Find models** to query the provider's model list, or enter a model manually.
-Choose **Agree and go online** to enable remote answers for this session.
-Unrecognized conversation can send the current message and up to three prior
-text messages. Recognized local commands stay local. The key is held in memory
-until going offline and is used only for requests to the configured provider.
+The first conversation asks whether to use the connected account server. Agree
+to enable online answers, or choose Not now to keep commands offline. The choice
+is remembered for that account. No server URL or API key is required. Hosts
+supply `ask(messages)` and `canAsk()` using their existing account connection;
+owner changes and clearing history cancel outstanding answers. Account-server
+requests include up to twenty recent, undeleted text messages.
+
+Custom server is optional. Enter an OpenAI-compatible or Anthropic Messages base
+URL and an optional key, then select or enter a model. Custom-provider consent
+is remembered, but reconnecting requires an explicit action because keys remain
+in memory only. This path includes the current message and up to three prior
+text messages, and supports image attachments. The account chat endpoint accepts
+text; selecting an online image there keeps the draft and asks for a custom
+image-capable provider. Recognized local commands stay local in either mode.
 
 ## Guides
 
@@ -95,18 +102,16 @@ import {Guide} from "waozi/lumi/guide-view";
 ```
 
 Keep app-specific anchors, eligibility and saved-progress writes in the host.
-Lumi has no Entity or Habits dependency. It uses the `ziran/scroll` package to
+The guide module has no Entity or Habits dependency. It uses `ziran/scroll` to
 reveal the target.
 
 ## Local build
 
-In `../waozi/lumi` install the snapshot and link the SDK sources for launcher
-access and scrolling a specific element.
+In `../waozi/lumi`, install the pinned source snapshot. Keep local development
+links consistent across the dependency graph when working on sibling packages.
 
 ```sh
 ../../ziran/ziran install
-../../ziran/ziran link ziran/app "$PWD/../../ziran/modules/app"
-../../ziran/ziran link ziran/scroll "$PWD/../../ziran/modules/scroll"
 ```
 
 Run these commands from `Projects/ziran`.

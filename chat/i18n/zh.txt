@@ -13,9 +13,9 @@ light|浅色模式
 system|系统模式
 settings_changed|设置已更改。
 opened|正在为你打开该应用。
-offline_unknown|我在这台设备上没能理解。请换个更短的说法，或在标题栏把 Lumi 切换为在线，向 AI 提问。
-online_unavailable|现在无法连接。应用的本地命令仍然可用。
-provider_rejected|你的 AI 服务商拒绝了请求。请通过 Lumi 标题栏的扳手图标检查密钥和模型。
+offline_unknown|请试试 /help，或将 Lumi 切换为在线。
+online_unavailable|现在无法连接。
+provider_rejected|请求被拒绝。请检查连接设置。
 toggle_offline|离线
 toggle_online|在线
 agreement_agree|同意并在线
@@ -25,7 +25,7 @@ settings_connection|AI 连接
 settings_url|基础 URL
 settings_key|API 密钥
 settings_model|模型
-settings_invalid|请输入 https:// 地址（http 仅限本机）和模型名称。
+settings_invalid|请输入服务器网址和模型。
 commands|命令
 help|我可以帮助你使用应用。
 add|添加待办
@@ -60,7 +60,7 @@ small_goodbye_phrases|再见¦拜拜¦晚安¦回头见
 close|关闭
 back|返回
 cancel|取消
-consent|联网时，服务商会收到您的问题、附图和最多三条之前的消息。
+consent|在线消息会发送至所选服务器。
 earlier|更早的消息
 failed|无法保存这条消息。
 unavailable|此处无法执行该操作。
@@ -89,4 +89,6 @@ voice_failed|无法录音或播放音频。请检查麦克风权限。
 transcribe|转为文字
 transcribing|正在转为文字…
 transcribe_failed|无法转写。录音仍然保留。
-settings_help|要获得 AI 回复，请将 Lumi 连接到你的 AI 服务商：输入基础 URL、所需的 API 密钥并选择模型。此连接独立于你的应用账户和 Dew 余额。
+default_server|账户服务器
+custom_server|自定义服务器（可选）
+image_provider|图片需要自定义服务商。

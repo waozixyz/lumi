@@ -13,9 +13,9 @@ light|Modo claro
 system|Modo del sistema
 settings_changed|Ajustes cambiados.
 opened|Abriendo esa aplicación para ti.
-offline_unknown|No lo entendí en este dispositivo. Prueba con una petición más corta o activa Lumi en línea en la barra de título para preguntar a la IA.
-online_unavailable|Ahora no puedo conectarme. Los comandos locales de la app siguen funcionando.
-provider_rejected|Tu proveedor de IA rechazó la petición. Revisa la clave y el modelo con la llave inglesa de la barra de título de Lumi.
+offline_unknown|Prueba /help o activa Lumi en línea.
+online_unavailable|No se puede conectar ahora.
+provider_rejected|Petición rechazada. Revisa la conexión.
 toggle_offline|Sin red
 toggle_online|En línea
 agreement_agree|Aceptar y conectar
@@ -25,7 +25,7 @@ settings_connection|Conexión de IA
 settings_url|URL base
 settings_key|Clave de API
 settings_model|Modelo
-settings_invalid|Escribe una dirección https:// (http solo en este dispositivo) y un nombre de modelo.
+settings_invalid|Escribe la URL del servidor y el modelo.
 commands|Comandos
 help|Puedo ayudarte con tus aplicaciones.
 add|Añadir tarea
@@ -60,7 +60,7 @@ small_goodbye_phrases|adiós¦adios¦hasta luego
 close|Cerrar
 back|Atrás
 cancel|Cancelar
-consent|En línea, tu proveedor recibe tu pregunta, la imagen adjunta y hasta tres mensajes anteriores.
+consent|Los mensajes en línea se envían al servidor elegido.
 earlier|Mensajes anteriores
 failed|No se pudo guardar el mensaje.
 unavailable|Esa acción no está disponible aquí.
@@ -89,4 +89,6 @@ voice_failed|No se pudo grabar o reproducir audio. Revisa el permiso del micróf
 transcribe|Convertir a texto
 transcribing|Convirtiendo a texto…
 transcribe_failed|No se pudo transcribir. La grabación sigue aquí.
-settings_help|Para recibir respuestas de IA, conecta Lumi a tu proveedor: introduce su URL base, la clave de API si la requiere y elige un modelo. Esta conexión es independiente de tu cuenta en la app y tu saldo Dew.
+default_server|Servidor de la cuenta
+custom_server|Servidor propio (opcional)
+image_provider|Las imágenes requieren un proveedor propio.

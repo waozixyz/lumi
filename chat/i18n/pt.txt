@@ -13,9 +13,9 @@ light|Modo claro
 system|Modo do sistema
 settings_changed|Configurações alteradas.
 opened|Abrindo esse aplicativo para você.
-offline_unknown|Não entendi isso neste dispositivo. Tente um pedido mais curto ou deixe a Lumi online na barra de título para perguntar à IA.
-online_unavailable|Não consigo me conectar agora. Os comandos locais do aplicativo continuam funcionando.
-provider_rejected|Seu provedor de IA recusou o pedido. Verifique a chave e o modelo na chave inglesa da barra de título da Lumi.
+offline_unknown|Tente /help ou coloque a Lumi online.
+online_unavailable|Não é possível conectar agora.
+provider_rejected|Pedido recusado. Verifique a conexão.
 toggle_offline|Offline
 toggle_online|Online
 agreement_agree|Concordar e ficar online
@@ -25,7 +25,7 @@ settings_connection|Conexão de IA
 settings_url|URL base
 settings_key|Chave de API
 settings_model|Modelo
-settings_invalid|Digite um endereço https:// (http só neste dispositivo) e um nome de modelo.
+settings_invalid|Digite a URL do servidor e o modelo.
 commands|Comandos
 help|Posso ajudar com seus aplicativos.
 add|Adicionar tarefa
@@ -60,7 +60,7 @@ small_goodbye_phrases|tchau¦até logo¦ate logo
 close|Fechar
 back|Voltar
 cancel|Cancelar
-consent|Online, seu provedor recebe sua pergunta, a imagem anexada e até três mensagens anteriores.
+consent|As mensagens online vão para o servidor escolhido.
 earlier|Mensagens anteriores
 failed|Não foi possível salvar a mensagem.
 unavailable|Esta ação não está disponível aqui.
@@ -89,4 +89,6 @@ voice_failed|Não foi possível gravar ou reproduzir áudio. Verifique a permiss
 transcribe|Converter em texto
 transcribing|Convertendo em texto…
 transcribe_failed|Não foi possível transcrever. A gravação continua aqui.
-settings_help|Para obter respostas de IA, liga a Lumi ao teu fornecedor: introduz o URL base, a chave API se necessária e escolhe um modelo. Esta ligação é independente da tua conta na aplicação e do saldo Dew.
+default_server|Servidor da conta
+custom_server|Servidor próprio (opcional)
+image_provider|Imagens exigem um provedor próprio.

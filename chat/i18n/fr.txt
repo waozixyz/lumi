@@ -13,9 +13,9 @@ light|Mode clair
 system|Mode système
 settings_changed|Paramètres modifiés.
 opened|J’ouvre cette application pour toi.
-offline_unknown|Je n’ai pas compris cela sur cet appareil. Essaie une demande plus courte, ou passe Lumi en ligne dans la barre de titre pour demander à l’IA.
-online_unavailable|Je ne peux pas me connecter pour le moment. Les commandes locales de l’application fonctionnent toujours.
-provider_rejected|Ton fournisseur d’IA a refusé la demande. Vérifie la clé et le modèle avec la clé à molette de la barre de titre de Lumi.
+offline_unknown|Essaie /help ou passe Lumi en ligne.
+online_unavailable|Connexion impossible pour le moment.
+provider_rejected|Demande refusée. Vérifie la connexion.
 toggle_offline|Hors ligne
 toggle_online|En ligne
 agreement_agree|Accepter et passer en ligne
@@ -25,7 +25,7 @@ settings_connection|Connexion à l’IA
 settings_url|URL de base
 settings_key|Clé d’API
 settings_model|Modèle
-settings_invalid|Saisis une adresse https:// (http seulement sur cet appareil) et un nom de modèle.
+settings_invalid|Saisis l’URL du serveur et le modèle.
 commands|Commandes
 help|Je peux vous aider avec vos applications.
 add|Ajouter une tâche
@@ -60,7 +60,7 @@ small_goodbye_phrases|au revoir¦bonne nuit¦à bientôt
 close|Fermer
 back|Retour
 cancel|Annuler
-consent|En ligne, votre fournisseur reçoit votre question, l’image jointe et jusqu’à trois messages précédents.
+consent|Les messages en ligne sont envoyés au serveur choisi.
 earlier|Messages précédents
 failed|Impossible d’enregistrer le message.
 unavailable|Cette action est indisponible ici.
@@ -89,4 +89,6 @@ voice_failed|Impossible d’enregistrer ou de lire le son. Vérifiez l’autoris
 transcribe|Convertir en texte
 transcribing|Conversion en texte…
 transcribe_failed|Transcription impossible. Votre enregistrement est conservé.
-settings_help|Pour les réponses IA, connecte Lumi à ton fournisseur : indique son URL de base, sa clé API si nécessaire et choisis un modèle. Cette connexion est indépendante de ton compte dans l’application et de ton solde Dew.
+default_server|Serveur du compte
+custom_server|Serveur personnalisé (facultatif)
+image_provider|Les images nécessitent un fournisseur personnalisé.

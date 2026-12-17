@@ -13,9 +13,9 @@ light|Heller Modus
 system|Systemmodus
 settings_changed|Einstellungen geändert.
 opened|Ich öffne diese App für dich.
-offline_unknown|Das habe ich auf diesem Gerät nicht verstanden. Versuch es kürzer oder schalte Lumi in der Titelleiste online, um die KI zu fragen.
-online_unavailable|Ich kann mich gerade nicht verbinden. Lokale App-Befehle funktionieren weiterhin.
-provider_rejected|Dein KI-Anbieter hat die Anfrage abgelehnt. Prüfe Schlüssel und Modell über den Schraubenschlüssel in Lumis Titelleiste.
+offline_unknown|Versuch /help oder schalte Lumi online.
+online_unavailable|Verbindung gerade nicht möglich.
+provider_rejected|Anfrage abgelehnt. Prüfe die Verbindungseinstellungen.
 toggle_offline|Offline
 toggle_online|Online
 agreement_agree|Zustimmen und online gehen
@@ -25,7 +25,7 @@ settings_connection|KI-Verbindung
 settings_url|Basis-URL
 settings_key|API-Schlüssel
 settings_model|Modell
-settings_invalid|Gib eine https://-Adresse (http nur auf diesem Gerät) und einen Modellnamen ein.
+settings_invalid|Gib Server-URL und Modell ein.
 commands|Befehle
 help|Ich kann dir mit deinen Apps helfen.
 add|Aufgabe hinzufügen
@@ -60,7 +60,7 @@ small_goodbye_phrases|tschüss¦auf wiedersehen¦gute nacht¦bis später
 close|Schließen
 back|Zurück
 cancel|Abbrechen
-consent|Online erhält dein Anbieter deine Frage, das angehängte Bild und bis zu drei vorherige Nachrichten.
+consent|Online-Nachrichten gehen an den gewählten Server.
 earlier|Frühere Nachrichten
 failed|Nachricht konnte nicht gespeichert werden.
 unavailable|Diese Aktion ist hier nicht verfügbar.
@@ -89,4 +89,6 @@ voice_failed|Audio konnte nicht aufgenommen oder abgespielt werden. Mikrofonbere
 transcribe|In Text umwandeln
 transcribing|Wird in Text umgewandelt…
 transcribe_failed|Transkription fehlgeschlagen. Die Aufnahme bleibt erhalten.
-settings_help|Verbinde Lumi für KI-Antworten mit deinem KI-Anbieter: Gib dessen Basis-URL und bei Bedarf den API-Schlüssel ein und wähle ein Modell. Diese Verbindung ist unabhängig von deinem App-Konto und Dew-Guthaben.
+default_server|Kontoserver
+custom_server|Eigener Server (optional)
+image_provider|Bilder benötigen einen eigenen Anbieter.

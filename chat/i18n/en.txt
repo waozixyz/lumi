@@ -13,9 +13,9 @@ light|Light mode
 system|System mode
 settings_changed|Settings changed.
 opened|Opening that app for you.
-offline_unknown|I didn’t understand that on this device. Try a shorter request, or turn Lumi online in the title bar to ask the AI.
-online_unavailable|I can’t connect right now. Local app commands still work.
-provider_rejected|Your AI provider refused the request. Check the key and model with the wrench in Lumi's title bar.
+offline_unknown|Try /help or turn Lumi online.
+online_unavailable|Can’t connect right now.
+provider_rejected|Request declined. Check connection settings.
 toggle_offline|Offline
 toggle_online|Online
 agreement_agree|Agree and go online
@@ -25,7 +25,7 @@ settings_connection|AI connection
 settings_url|Base URL
 settings_key|API key
 settings_model|Model
-settings_invalid|Enter an https:// address (http only on this device) and a model name.
+settings_invalid|Enter a server URL and model.
 commands|Commands
 help|I can help with your apps.
 add|Add todo
@@ -60,7 +60,7 @@ small_goodbye_phrases|bye¦goodbye¦good night¦see you later
 close|Close
 back|Back
 cancel|Cancel
-consent|Online, your provider receives your question, attached image and up to three earlier messages.
+consent|Online messages go to the selected server.
 earlier|Earlier messages
 failed|Could not save this message.
 unavailable|That action is unavailable here.
@@ -89,4 +89,6 @@ voice_failed|Could not record or play audio. Check microphone permission.
 transcribe|Convert to text
 transcribing|Converting to text…
 transcribe_failed|Could not transcribe. Your recording is still here.
-settings_help|For AI replies, connect Lumi to your AI provider: enter its base URL, API key if required, and choose a model. This connection is separate from your app account and Dew balance.
+default_server|Account server
+custom_server|Custom server (optional)
+image_provider|Images require a custom provider.
