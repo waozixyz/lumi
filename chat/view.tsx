@@ -1,5 +1,6 @@
 import { isAnthropic } from "./provider";
 import { bounds, focus, viewport } from "ziran";
+import { Snackbar } from "ziran/mui/snackbar";
 import { Popover } from "ziran/ui/popover";
 import { reactions } from "./session";
 import type { Conversation } from "./session";
@@ -138,7 +139,6 @@ function connection(chat: Conversation) {
         >
           {text("custom_server")}
         </button>
-        {chat.error.value ? <p role="alert">{text(chat.error.value)}</p> : undefined}
       </section>
     );
   const switchProvider = (value: boolean) => {
@@ -476,7 +476,16 @@ export function Chat(props: {
       )}
       {chat.emojis.value ? <div className="lumi-commands" role="group" aria-label={text("emoji")}>{reactions.map((emoji) => <button className="mui-icon-button" key={emoji} onClick={() => { chat.draft.value += emoji; chat.emojis.value = false; focus("lumi-compose"); }}>{emoji}</button>)}</div> : undefined}
       <MessageMenu chat={chat} inheritTheme={props.inheritTheme} />
-      {chat.error.value ? <p role="alert">{text(chat.error.value)}</p> : undefined}
+      <Snackbar
+        id="lumi-chat-error"
+        open={() => chat.error.value !== ""}
+        message={() => (chat.error.value ? text(chat.error.value) : "")}
+        closeLabel={() => text("close_button")}
+        autoHideDuration={8000}
+        onClose={() => {
+          chat.error.value = "";
+        }}
+      />
     </section>
   );
 }
