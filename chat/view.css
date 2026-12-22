@@ -22,6 +22,7 @@
 .lumi-mode-forest {
   --mui-background: #162f21;
   --mui-surface-container: #21392c;
+  --mui-surface-raised: #21392c;
   --mui-primary-container: #304b38;
   --mui-text: #dae8d6;
   --mui-text-secondary: #b5cdb8;
@@ -32,6 +33,7 @@
 .lumi-mode-dark {
   --mui-background: #16181b;
   --mui-surface-container: #24282d;
+  --mui-surface-raised: #24282d;
   --mui-primary-container: #253d54;
   --mui-text: #eef3f7;
   --mui-text-secondary: #bbc7d4;
@@ -42,6 +44,7 @@
 .lumi-mode-light {
   --mui-background: #fcfcfd;
   --mui-surface-container: #f0f2f4;
+  --mui-surface-raised: #f0f2f4;
   --mui-primary-container: #dfedff;
   --mui-text: #172533;
   --mui-text-secondary: #526476;
@@ -77,15 +80,42 @@
   justify-content: flex-end;
 }
 .lumi-dialogue,
-.lumi-history,
-.lumi-settings {
+.lumi-history {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
 }
-.lumi-history,
 .lumi-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lumi-agreement {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lumi-agreement .lumi-term {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lumi-agreement .lumi-term h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.lumi-agreement p {
+  margin: 0;
+  color: var(--mui-text-secondary);
+}
+.lumi-settings > button {
+  align-self: flex-start;
+}
+.lumi-history {
   overflow: auto;
   padding: 12px 14px 14px;
   gap: 10px;

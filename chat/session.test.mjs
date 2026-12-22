@@ -25,6 +25,7 @@ function fixture() {
     scope: () => owner,
     open: () => false,
     canAsk: () => true,
+    transcribe: () => ({ poll: () => ({ state: "pending" }), cancel() {} }),
     ask: (messages) => {
       calls.push(messages);
       return { poll: () => result, cancel: () => cancelled++ };
@@ -108,6 +109,35 @@ test("Not now stays quiet on reopening and sends no remote request", () => {
   assert.equal(chat.online.value, false);
   chat.send("A local question");
   assert.equal(f.calls.length, 0);
+});
+
+test("only the message and three earlier ones are sent, as the agreement says", () => {
+  const f = fixture(),
+    chat = f.chat;
+  chat.connect();
+  for (let i = 0; i < 4; i++) {
+    chat.send("Question " + i);
+    f.respond("Answer " + i);
+    chat.frame(i + 1);
+  }
+  assert.deepEqual(
+    f.calls.at(-1).map((message) => message.content),
+    ["Answer 1", "Question 2", "Answer 2", "Question 3"]
+  );
+});
+
+test("withdrawing goes offline, stays offline and stops transcription", () => {
+  const f = fixture(),
+    chat = f.chat;
+  assert.equal(chat.canTranscribe(), false);
+  chat.connect();
+  assert.equal(chat.canTranscribe(), true);
+  chat.later();
+  assert.equal(chat.online.value, false);
+  assert.equal(chat.canTranscribe(), false);
+  const reopened = f.reopen();
+  assert.equal(reopened.online.value, false);
+  assert.equal(reopened.settings.value, false);
 });
 
 for (const action of ["offline", "clearHistory", "owner"]) {

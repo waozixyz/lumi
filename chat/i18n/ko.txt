@@ -60,7 +60,17 @@ small_goodbye_phrases|잘 가¦안녕히 가세요¦잘 자¦다음에 봐
 close|닫기
 back|뒤로
 cancel|취소
-consent|온라인 메시지는 선택한 서버로 전송됩니다.
+agreement_intro|오프라인에서는 Lumi가 이 기기에서 요청을 이해하고 아무것도 보내지 않아요. 온라인에서는 혼자 이해하지 못할 때 AI 모델에 물어봐요.
+agreement_sent_title|보내는 내용
+agreement_sent|내 메시지와 이 채팅의 이전 메시지 최대 3개(Lumi의 답 포함). 음성 메시지를 글자로 바꾸면 그 녹음. 습관, 할 일, 일기, 설정은 추가하지 않아요.
+agreement_where_title|보내는 곳
+agreement_where|Inner Breeze 서버(api.waozi.xyz, Cloudflare 경유)로 보내고, 서버가 Lumi 지침을 덧붙여 메시지를 Z.ai의 GLM 모델에 전달해요. Z.ai는 계정 ID도 내 IP 주소도 받지 않으며, 무엇을 보관할지는 Z.ai의 약관을 따라요. 녹음은 서버에서 글자로 바뀌고 다른 곳으로 전달되지 않아요. 내 서버를 연결했다면 모두 그 서버로 가요.
+agreement_where_own|이 기기에서 내가 입력한 서버로 API 키와 첨부한 이미지와 함께 바로 보내요. 무엇을 보관할지는 그 제공자의 약관을 따라요. 키는 저장하지 않아요. 글자로 바꾸는 음성 녹음만 내 계정의 서버로 가요.
+agreement_kept_title|서버가 보관하는 것
+agreement_kept|메시지, 녹음, Lumi의 답은 저장하거나 기록하지 않아요. 하루 요청 횟수를 계정 ID, 날짜와 함께 세고 그 횟수를 보관해요.
+agreement_choice_title|나의 선택
+agreement_choice|요청은 암호화(HTTPS)되어 전송돼요. 언제든 제목 표시줄에서 Lumi를 오프라인으로 바꿀 수 있고, 다시 온라인이 되기 전에 또 물어봐요. Lumi는 틀릴 수 있고 의학적 조언을 하지 않아요.
+agreement_withdraw|동의 철회
 earlier|이전 메시지
 failed|메시지를 저장할 수 없습니다.
 unavailable|여기서는 이 작업을 수행할 수 없습니다.

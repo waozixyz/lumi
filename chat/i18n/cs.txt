@@ -60,7 +60,17 @@ small_goodbye_phrases|na shledanou¦dobrou noc¦měj se
 close|Zavřít
 back|Zpět
 cancel|Zrušit
-consent|Online zprávy se odesílají na vybraný server.
+agreement_intro|Offline Lumi rozumí požadavkům přímo v tomto zařízení a nic neodesílá. Online se zeptá modelu AI, když vám sama neporozumí.
+agreement_sent_title|Co se odesílá
+agreement_sent|Vaše zpráva a až tři předchozí zprávy z tohoto chatu včetně odpovědí Lumi. Pokud převedete hlasovou zprávu na text, také její nahrávka. Vaše návyky, úkoly, deník ani nastavení se nepřidávají.
+agreement_where_title|Kam to jde
+agreement_where|Na server Inner Breeze (api.waozi.xyz, přes Cloudflare), který přidá pokyny pro Lumi a předá zprávy modelu GLM od Z.ai. Z.ai nedostane ID účtu ani vaši IP adresu; co si ponechá, určují jeho vlastní podmínky. Nahrávky se na text převádějí na serveru a dál se nepředávají. Pokud jste připojili vlastní server, jde vše tam.
+agreement_where_own|Přímo z tohoto zařízení na server, který zadáte, s vaším klíčem API a připojeným obrázkem. Co si poskytovatel ponechá, určují jeho podmínky. Klíč se neukládá. Na server vašeho účtu jdou jen hlasové nahrávky, které převedete na text.
+agreement_kept_title|Co si server ponechá
+agreement_kept|Vaše zprávy, nahrávky ani odpovědi Lumi neukládá ani nezaznamenává. Počítá vaše požadavky po dnech s ID účtu a datem a tyto počty si ponechává.
+agreement_choice_title|Vaše volba
+agreement_choice|Požadavky putují šifrovaně (HTTPS). Lumi můžete kdykoli přepnout offline v záhlaví; před dalším připojením se znovu zeptá. Lumi se může mýlit a neposkytuje lékařské rady.
+agreement_withdraw|Odvolat souhlas
 earlier|Starší zprávy
 failed|Zprávu nelze uložit.
 unavailable|Tato akce zde není dostupná.

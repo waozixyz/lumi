@@ -85,8 +85,11 @@ export function createChat(host: ChatHost): Conversation {
   let receipt: (() => string) | undefined;
   let copying = false;
   const word = (id: string) => t(locale, id);
+  // The agreement names what is sent. An answer to an earlier text does not cover it.
+  const agreed = "yes-2";
   const current = () => !!scope && scope === host.scope();
-  const canTranscribe = () => !!host.transcribe && (!host.canTranscribe || host.canTranscribe());
+  const canTranscribe = () =>
+    online.value && !!host.transcribe && (!host.canTranscribe || host.canTranscribe());
   function cancelVoice() {
     capture.cancel(); player.close();
     transcription?.cancel(); transcription = undefined;
@@ -309,8 +312,8 @@ export function createChat(host: ChatHost): Conversation {
     const agreement = scope
       ? readData<string>(store, key("agreement"), "")
       : "";
-    settings.value = !!scope && !agreement;
-    online.value = !!scope && agreement === "yes" && !custom.value;
+    settings.value = !!scope && agreement !== agreed && agreement !== "later";
+    online.value = !!scope && agreement === agreed && !custom.value;
     suggestions.value = false;
     mode.value = scope ? readData<string>(store, key("mode"), "system") : "system";
     url.value = scope ? readData<string>(store, key("url"), "") : "";
@@ -441,7 +444,7 @@ export function createChat(host: ChatHost): Conversation {
         error.value = "online_unavailable";
         return;
       }
-      if (!save("connection", "account") || !save("agreement", "yes")) return;
+      if (!save("connection", "account") || !save("agreement", agreed)) return;
       settings.value = false;
       error.value = "";
       online.value = true;
@@ -462,12 +465,14 @@ export function createChat(host: ChatHost): Conversation {
       return;
     }
     url.value = address;
-    if (!save("connection", "custom") || !save("agreement", "yes")) return;
+    if (!save("connection", "custom") || !save("agreement", agreed)) return;
     error.value = "";
     settings.value = false;
     online.value = true;
   }
   function later() {
+    offline();
+    error.value = "";
     if (current() && save("agreement", "later")) settings.value = false;
   }
   function reply(text: string) {
@@ -482,7 +487,8 @@ export function createChat(host: ChatHost): Conversation {
       answerRequest = host.ask(
         messages.value
           .filter((item) => !item.deleted && item.content.trim() !== "")
-          .slice(-20)
+          // The agreement allows the message and three earlier ones.
+          .slice(-4)
           .map((item) => ({ role: item.role, content: item.content }))
       );
       pending.value = true;

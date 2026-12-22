@@ -1,6 +1,7 @@
 import { isAnthropic } from "./provider";
 import { bounds, focus, viewport } from "ziran";
 import { Snackbar } from "ziran/mui/snackbar";
+import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { Popover } from "ziran/ui/popover";
 import { reactions } from "./session";
 import type { Conversation } from "./session";
@@ -120,18 +121,27 @@ function MessageMenu(props: { chat: Conversation; inheritTheme?: boolean }) {
 
 function connection(chat: Conversation) {
   const text = chat.word;
+  const part = (name: string, body: string) => (
+    <section className="lumi-term">
+      <h3>{text(name + "_title")}</h3>
+      <p>{text(body)}</p>
+    </section>
+  );
+  const terms = (where: string) => (
+    <div className="lumi-agreement">
+      <p>{text("agreement_intro")}</p>
+      {part("agreement_sent", "agreement_sent")}
+      {part("agreement_where", where)}
+      {part("agreement_kept", "agreement_kept")}
+      {part("agreement_choice", "agreement_choice")}
+    </div>
+  );
   if (!chat.custom.value)
     return (
-      <section className="lumi-settings">
-        <h2 className="mui-h6">{text("agreement_title")}</h2>
-        <p>{text("consent")}</p>
-        <button className="mui-filled" onClick={chat.connect}>
-          {text("agreement_agree")}
-        </button>
-        <button className="mui-text" onClick={chat.later}>
-          {text("agreement_later")}
-        </button>
+      <div className="lumi-settings">
+        {terms("agreement_where")}
         <button
+          id="lumi-custom-server"
           className="mui-text"
           onClick={() => {
             chat.custom.value = true;
@@ -139,7 +149,7 @@ function connection(chat: Conversation) {
         >
           {text("custom_server")}
         </button>
-      </section>
+      </div>
     );
   const switchProvider = (value: boolean) => {
     if (value !== chat.anthropic.value) {
@@ -149,8 +159,7 @@ function connection(chat: Conversation) {
     }
   };
   return (
-    <section className="lumi-settings">
-      <h2 className="mui-h6">{text("settings_connection")}</h2>
+    <div className="lumi-settings">
       <button
         className="mui-text"
         onClick={() => {
@@ -238,21 +247,7 @@ function connection(chat: Conversation) {
             : icon("M20 4V10H14M4 20V14H10M20 10A8 8 0 0 0 5 8M4 14A8 8 0 0 0 19 16")}
         </button>
       </div>
-      <h2 className="mui-h6">{text("agreement_title")}</h2>
-      <p>{text("consent")}</p>
-      <button className="mui-filled" onClick={chat.connect}>
-        {text(chat.model.value.trim() ? "agreement_agree" : "models")}
-      </button>
-      <button
-        className="mui-text"
-        onClick={() => {
-          chat.offline();
-          chat.settings.value = false;
-          chat.error.value = "";
-        }}
-      >
-        {text("agreement_later")}
-      </button>
+      {terms("agreement_where_own")}
       <div className="lumi-clear">
         <button
           className="mui-text"
@@ -274,7 +269,51 @@ function connection(chat: Conversation) {
           <span>{sizeLabel(chat.storedBytes.value)}</span>
         ) : undefined}
       </div>
-    </section>
+    </div>
+  );
+}
+
+// The online agreement and the provider settings, on top of the conversation.
+function ConnectionDialog(props: { chat: Conversation }) {
+  const chat = props.chat;
+  const text = chat.word;
+  const title = () => text(chat.custom.value ? "settings_connection" : "agreement_title");
+  const close = () => {
+    if (chat.online.value) {
+      chat.settings.value = false;
+    } else {
+      chat.later();
+    }
+  };
+  return (
+    <Dialog
+      id="lumi-connection"
+      open={() => chat.settings.value}
+      label={title}
+      closeLabel={() => text("close")}
+      width={() => Math.min(440, viewport().width - 32)}
+      scrollable
+      onCancel={close}
+    >
+      <h2>{title()}</h2>
+      <DialogBody>{connection(chat)}</DialogBody>
+      <DialogActions>
+        <button id="lumi-connection-later" className="mui-outlined" onClick={chat.later}>
+          {text(chat.online.value ? "agreement_withdraw" : "agreement_later")}
+        </button>
+        {chat.online.value && !chat.custom.value ? (
+          <button id="lumi-connection-close" className="mui-filled" onClick={close}>
+            {text("close")}
+          </button>
+        ) : (
+          <button id="lumi-connection-agree" className="mui-filled" onClick={chat.connect}>
+            {text(
+              chat.custom.value && !chat.model.value.trim() ? "models" : "agreement_agree"
+            )}
+          </button>
+        )}
+      </DialogActions>
+    </Dialog>
   );
 }
 
@@ -290,16 +329,9 @@ export function Chat(props: {
   const busy = chat.pending.value || chat.picking.value || chat.recording.value || chat.transcribing.value;
   const file = chat.file.value;
   const connected = chat.online.value;
-  const editing = chat.settings.value;
-  const toggle = () => {
+  const settings = () => {
     chat.cancelVoice();
-    if (editing) {
-      chat.offline();
-      chat.error.value = "";
-    } else if (connected) {
-      chat.offline();
-    }
-    chat.settings.value = !editing;
+    chat.settings.value = true;
   };
   const command = !file && (chat.suggestions.value || chat.draft.value.startsWith("/"));
   const mode = props.inheritTheme ? "system" : chat.mode.value;
@@ -322,158 +354,148 @@ export function Chat(props: {
         </div>
         <h1 className="mui-subtitle1">Lumi</h1>
         <div className="lumi-tools lumi-end">
-          {editing ? undefined : (
-            <button
-              className="mui-icon-button"
-              aria-label={text(connected ? "toggle_online" : "toggle_offline")}
-              title={text(connected ? "toggle_online" : "toggle_offline")}
-              onClick={() => {
-                if (connected) {
-                  chat.offline();
-                } else {
-                  toggle();
-                }
-              }}
-            >
-              {icon(
-                connected
-                  ? "M2 8Q12 0 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M12 20V19"
-                  : "M3 3L21 21M2 8L4 7M9 5Q16 3 22 8M5 12L8 10M14 10L19 12M8 16Q12 12 16 16M12 20V19"
-              )}
-            </button>
-          )}
           <button
             className="mui-icon-button"
-            aria-label={text(editing ? "close" : "settings_connection")}
-            onClick={toggle}
+            aria-label={text(connected ? "toggle_online" : "toggle_offline")}
+            title={text(connected ? "toggle_online" : "toggle_offline")}
+            onClick={connected ? chat.later : settings}
           >
             {icon(
-              editing
-                ? "M5 5L19 19M19 5L5 19"
-                : "M14 6L18 10L21 7Q23 15 15 15L9 21Q6 23 4 20Q3 18 5 16L11 10Q9 2 17 3Z"
+              connected
+                ? "M2 8Q12 0 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M12 20V19"
+                : "M3 3L21 21M2 8L4 7M9 5Q16 3 22 8M5 12L8 10M14 10L19 12M8 16Q12 12 16 16M12 20V19"
+            )}
+          </button>
+          <button
+            className="mui-icon-button"
+            aria-label={text("settings_connection")}
+            title={text("settings_connection")}
+            onClick={settings}
+          >
+            {icon(
+              "M14 6L18 10L21 7Q23 15 15 15L9 21Q6 23 4 20Q3 18 5 16L11 10Q9 2 17 3Z"
             )}
           </button>
         </div>
       </header>
-      {editing ? (
-        connection(chat)
-      ) : (
-        <div className="lumi-dialogue">
-          <div id="lumi-history" className="lumi-history" role="log">
-            {chat.first.value > 0 ? (
-              <button className="mui-outlined mui-small" onClick={chat.earlier}>
-                {text("earlier")}
-              </button>
-            ) : (
-              bubble(text("greeting"), false, "welcome")
-            )}
-            {chat.messages.value.map((item, index) =>
-              item.deleted ? undefined : bubble(
-                item.content,
-                item.role === "user",
-                "m" + (index + chat.first.value),
-                item.image,
-                () => chat.reuse(index), chat, index, item.reaction, item.voice
-              )
-            )}
-            {chat.pending.value || chat.picking.value ? bubble("…", false, "thinking") : undefined}
-          </div>
-          {command ? (
-            <div className="lumi-commands">
-              {[
-                "/help",
-                "/habits",
-                "/practice",
-                "/start meditation",
-                "/start tai chi",
-                "/diary",
-                "/dark",
-                "/light",
-                "/system",
-                "/theme forest"
-              ]
-                .filter((value) =>
-                  value.startsWith(
-                    chat.draft.value.startsWith("/")
-                      ? chat.draft.value.toLowerCase()
-                      : ""
-                  )
-                )
-                .map((value) => (
-                  <button
-                    className="mui-outlined mui-small"
-                    key={value}
-                    onClick={() => chat.send(value)}
-                  >
-                    {value}
-                  </button>
-                ))}
-            </div>
-          ) : undefined}
-          {file ? (
-            <div className="lumi-attachment">
-              <p>{file.name + " · " + sizeLabel(file.size)}</p>
-              <button
-                aria-label={text("remove_image")}
-                className="mui-icon-button"
-                onClick={() => {
-                  chat.file.value = undefined;
-                }}
-              >
-                {icon("M6 6L18 18M6 18L18 6")}
-              </button>
-            </div>
-          ) : undefined}
-          {chat.recording.value || chat.voiceDraft.value ? <div className="lumi-attachment lumi-voice-draft">
-            <button className="mui-icon-button" aria-label={text("cancel")} onClick={chat.cancelVoice}>{icon("M6 6L18 18M6 18L18 6")}</button>
-            <p>{text(chat.recording.value ? "recording" : "voice_message") + " · " + Math.floor(chat.voiceDraft.value?.duration ?? chat.recordingSeconds.value) + " s"}</p>
-            {chat.voiceDraft.value ? <button className="mui-icon-button" aria-label={text("play_voice")} onClick={() => chat.playVoice()}>{icon("M8 4L20 12L8 20Z")}</button> : undefined}
-            {chat.voiceDraft.value && chat.canTranscribe() ? <button className="mui-text" disabled={chat.transcribing.value} onClick={chat.transcribeVoice}>{text(chat.transcribing.value ? "transcribing" : "transcribe")}</button> : undefined}
-          </div> : undefined}
-          <div className="lumi-composer">
-            <button
-              className="mui-icon-button"
-              aria-label={text("attach")}
-              title={text("attach")}
-              disabled={busy || !!chat.voiceDraft.value}
-              onClick={chat.attach}
-            >
-              {icon(
-                "M20 11L11 20A6 6 0 0 1 2.5 11.5L12 2A4 4 0 0 1 17.7 7.7L8 17.4A2 2 0 0 1 5.2 14.6L14 5.8"
-              )}
+      <div className="lumi-dialogue">
+        <div id="lumi-history" className="lumi-history" role="log">
+          {chat.first.value > 0 ? (
+            <button className="mui-outlined mui-small" onClick={chat.earlier}>
+              {text("earlier")}
             </button>
-            <textarea
-              id="lumi-compose"
-              rows={1}
-              placeholder={text("placeholder")}
-              aria-label={text("placeholder")}
-              value={chat.draft.value}
-              onInput={(value) => {
-                chat.draft.value = value;
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.shiftKey) {
-                  chat.send(chat.draft.value);
-                  return true;
-                }
-                return false;
-              }}
-            />
-            <button className="mui-icon-button" aria-label={text("commands")} aria-expanded={command} disabled={busy || !!file} onClick={() => { chat.suggestions.value = !chat.suggestions.value; }}>{icon("M9 19L15 5")}</button>
-            <button className="mui-icon-button" aria-label={text("emoji")} aria-expanded={chat.emojis.value} onClick={() => { chat.emojis.value = !chat.emojis.value; }}>{icon("M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M8 9H8.01M16 9H16.01M7 14Q12 20 17 14")}</button>
-            {chat.recording.value ? <button className="mui-icon-button" aria-label={text("finish_recording")} onClick={chat.finishVoice}>{icon("M6 6H18V18H6Z")}</button> : chat.draft.value.trim() || file || chat.voiceDraft.value ? (
-              <button
-                className="mui-filled lumi-send"
-                disabled={busy}
-                aria-label={text("send")}
-                onClick={() => chat.send(chat.draft.value)}
-              >
-                {icon("M3 3L22 12L3 21L6 12ZM6 12H21")}
-              </button>
-            ) : <button className="mui-icon-button" aria-label={text("record_voice")} disabled={busy} onClick={chat.startVoice}>{icon("M9 5A3 3 0 0 1 15 5V12A3 3 0 0 1 9 12ZM5 10V12A7 7 0 0 0 19 12V10M12 19V22M8 22H16")}</button>}
-          </div>
+          ) : (
+            bubble(text("greeting"), false, "welcome")
+          )}
+          {chat.messages.value.map((item, index) =>
+            item.deleted ? undefined : bubble(
+              item.content,
+              item.role === "user",
+              "m" + (index + chat.first.value),
+              item.image,
+              () => chat.reuse(index), chat, index, item.reaction, item.voice
+            )
+          )}
+          {chat.pending.value || chat.picking.value ? bubble("…", false, "thinking") : undefined}
         </div>
-      )}
+        {command ? (
+          <div className="lumi-commands">
+            {[
+              "/help",
+              "/habits",
+              "/practice",
+              "/start meditation",
+              "/start tai chi",
+              "/diary",
+              "/dark",
+              "/light",
+              "/system",
+              "/theme forest"
+            ]
+              .filter((value) =>
+                value.startsWith(
+                  chat.draft.value.startsWith("/")
+                    ? chat.draft.value.toLowerCase()
+                    : ""
+                )
+              )
+              .map((value) => (
+                <button
+                  className="mui-outlined mui-small"
+                  key={value}
+                  onClick={() => chat.send(value)}
+                >
+                  {value}
+                </button>
+              ))}
+          </div>
+        ) : undefined}
+        {file ? (
+          <div className="lumi-attachment">
+            <p>{file.name + " · " + sizeLabel(file.size)}</p>
+            <button
+              aria-label={text("remove_image")}
+              className="mui-icon-button"
+              onClick={() => {
+                chat.file.value = undefined;
+              }}
+            >
+              {icon("M6 6L18 18M6 18L18 6")}
+            </button>
+          </div>
+        ) : undefined}
+        {chat.recording.value || chat.voiceDraft.value ? <div className="lumi-attachment lumi-voice-draft">
+          <button className="mui-icon-button" aria-label={text("cancel")} onClick={chat.cancelVoice}>{icon("M6 6L18 18M6 18L18 6")}</button>
+          <p>{text(chat.recording.value ? "recording" : "voice_message") + " · " + Math.floor(chat.voiceDraft.value?.duration ?? chat.recordingSeconds.value) + " s"}</p>
+          {chat.voiceDraft.value ? <button className="mui-icon-button" aria-label={text("play_voice")} onClick={() => chat.playVoice()}>{icon("M8 4L20 12L8 20Z")}</button> : undefined}
+          {chat.voiceDraft.value && chat.canTranscribe() ? <button className="mui-text" disabled={chat.transcribing.value} onClick={chat.transcribeVoice}>{text(chat.transcribing.value ? "transcribing" : "transcribe")}</button> : undefined}
+        </div> : undefined}
+        <div className="lumi-composer">
+          <button
+            className="mui-icon-button"
+            aria-label={text("attach")}
+            title={text("attach")}
+            disabled={busy || !!chat.voiceDraft.value}
+            onClick={chat.attach}
+          >
+            {icon(
+              "M20 11L11 20A6 6 0 0 1 2.5 11.5L12 2A4 4 0 0 1 17.7 7.7L8 17.4A2 2 0 0 1 5.2 14.6L14 5.8"
+            )}
+          </button>
+          <textarea
+            id="lumi-compose"
+            rows={1}
+            placeholder={text("placeholder")}
+            aria-label={text("placeholder")}
+            value={chat.draft.value}
+            onInput={(value) => {
+              chat.draft.value = value;
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.shiftKey) {
+                chat.send(chat.draft.value);
+                return true;
+              }
+              return false;
+            }}
+          />
+          <button className="mui-icon-button" aria-label={text("commands")} aria-expanded={command} disabled={busy || !!file} onClick={() => { chat.suggestions.value = !chat.suggestions.value; }}>{icon("M9 19L15 5")}</button>
+          <button className="mui-icon-button" aria-label={text("emoji")} aria-expanded={chat.emojis.value} onClick={() => { chat.emojis.value = !chat.emojis.value; }}>{icon("M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M8 9H8.01M16 9H16.01M7 14Q12 20 17 14")}</button>
+          {chat.recording.value ? <button className="mui-icon-button" aria-label={text("finish_recording")} onClick={chat.finishVoice}>{icon("M6 6H18V18H6Z")}</button> : chat.draft.value.trim() || file || chat.voiceDraft.value ? (
+            <button
+              className="mui-filled lumi-send"
+              disabled={busy}
+              aria-label={text("send")}
+              onClick={() => chat.send(chat.draft.value)}
+            >
+              {icon("M3 3L22 12L3 21L6 12ZM6 12H21")}
+            </button>
+          ) : <button className="mui-icon-button" aria-label={text("record_voice")} disabled={busy} onClick={chat.startVoice}>{icon("M9 5A3 3 0 0 1 15 5V12A3 3 0 0 1 9 12ZM5 10V12A7 7 0 0 0 19 12V10M12 19V22M8 22H16")}</button>}
+        </div>
+      </div>
+      {chat.settings.value ? (
+        <ConnectionDialog chat={chat} />
+      ) : undefined}
       {chat.emojis.value ? <div className="lumi-commands" role="group" aria-label={text("emoji")}>{reactions.map((emoji) => <button className="mui-icon-button" key={emoji} onClick={() => { chat.draft.value += emoji; chat.emojis.value = false; focus("lumi-compose"); }}>{emoji}</button>)}</div> : undefined}
       <MessageMenu chat={chat} inheritTheme={props.inheritTheme} />
       <Snackbar

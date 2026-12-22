@@ -60,7 +60,17 @@ small_goodbye_phrases|さようなら¦またね¦おやすみ¦おやすみな�
 close|閉じる
 back|戻る
 cancel|キャンセル
-consent|オンラインのメッセージは選択したサーバーに送信されます。
+agreement_intro|オフラインでは、Lumi はこの端末だけでリクエストを理解し、何も送信しません。オンラインでは、自分で理解できないときに AI モデルに尋ねます。
+agreement_sent_title|送信される内容
+agreement_sent|あなたのメッセージと、このチャットの直前のメッセージ最大3件（Lumi の返信を含む）。音声メッセージを文字に変換するときは、その録音。習慣、タスク、日記、設定は追加されません。
+agreement_where_title|送信先
+agreement_where|Inner Breeze のサーバー（api.waozi.xyz、Cloudflare 経由）。サーバーが Lumi への指示を加え、メッセージを Z.ai の GLM モデルに渡します。Z.ai にはアカウント ID もあなたの IP アドレスも渡りません。Z.ai が何を保存するかは Z.ai 自身の規約によります。録音はサーバー上で文字に変換され、他には渡されません。自分のサーバーを接続している場合は、すべてそちらに送信されます。
+agreement_where_own|この端末から、入力したサーバーへ、API キーと添付した画像とともに直接送信します。何を保存するかはそのプロバイダーの規約によります。キーは保存されません。文字に変換する音声の録音だけが、アカウントのサーバーに送られます。
+agreement_kept_title|サーバーが保存するもの
+agreement_kept|メッセージ、録音、Lumi の回答は保存も記録もしません。1日あたりのリクエスト数をアカウント ID と日付とともに数え、その回数を保存します。
+agreement_choice_title|あなたの選択
+agreement_choice|リクエストは暗号化（HTTPS）されて送られます。タイトルバーでいつでも Lumi をオフラインにでき、次にオンラインにする前に再び確認します。Lumi は間違えることがあり、医療上の助言はしません。
+agreement_withdraw|同意を取り消す
 earlier|以前のメッセージ
 failed|メッセージを保存できませんでした。
 unavailable|この操作はここでは使用できません。

@@ -60,7 +60,17 @@ small_goodbye_phrases|bye¦goodbye¦good night¦see you later
 close|Close
 back|Back
 cancel|Cancel
-consent|Online messages go to the selected server.
+agreement_intro|Offline, Lumi understands requests on this device and sends nothing. Online, it asks an AI model when it can’t understand you on its own.
+agreement_sent_title|What is sent
+agreement_sent|Your message and up to three earlier messages of this chat, including Lumi’s replies. If you turn a voice message into text, its recording. Your habits, tasks, diary and settings are not added.
+agreement_where_title|Where it goes
+agreement_where|To Inner Breeze’s server (api.waozi.xyz, through Cloudflare), which adds Lumi’s instructions and passes the messages to Z.ai’s GLM model. Z.ai gets no account ID and not your IP address; its own terms decide what it keeps. Recordings are turned into text on the server and not passed on. If you connected your own server, it all goes there instead.
+agreement_where_own|Straight from this device to the server you enter, with your API key and the image you attach. That provider’s terms decide what it keeps. Your key is not saved. Only voice recordings you turn into text go to the server of your account.
+agreement_kept_title|What the server keeps
+agreement_kept|It doesn’t store or log your messages, recordings or Lumi’s answers. It counts your requests per day with your account ID and the date, and keeps these counts.
+agreement_choice_title|Your choice
+agreement_choice|Requests are encrypted (HTTPS). You can switch Lumi offline in the title bar at any time; it then asks again before going online. Lumi can be wrong and gives no medical advice.
+agreement_withdraw|Withdraw agreement
 earlier|Earlier messages
 failed|Could not save this message.
 unavailable|That action is unavailable here.

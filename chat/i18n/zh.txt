@@ -60,7 +60,17 @@ small_goodbye_phrases|再见¦拜拜¦晚安¦回头见
 close|关闭
 back|返回
 cancel|取消
-consent|在线消息会发送至所选服务器。
+agreement_intro|离线时，Lumi 在这台设备上理解你的请求，不发送任何内容。在线时，若它自己理解不了，就会询问 AI 模型。
+agreement_sent_title|发送的内容
+agreement_sent|你的消息和此聊天中最多三条之前的消息，包括 Lumi 的回复。如果你把语音消息转成文字，还会发送它的录音。不会附加你的习惯、任务、日记和设置。
+agreement_where_title|发往何处
+agreement_where|发往 Inner Breeze 的服务器（api.waozi.xyz，经由 Cloudflare），服务器加上 Lumi 的指令后把消息转给 Z.ai 的 GLM 模型。Z.ai 不会收到账户 ID，也不会收到你的 IP 地址；它保存什么由它自己的条款决定。录音在服务器上转成文字，不会转给他人。如果你连接了自己的服务器，则全部发往那里。
+agreement_where_own|从这台设备直接发往你填写的服务器，并附上你的 API 密钥和你添加的图片。该服务商保存什么由它的条款决定。密钥不会被保存。只有你转成文字的语音录音会发往你账户的服务器。
+agreement_kept_title|服务器保留的内容
+agreement_kept|它不会存储或记录你的消息、录音和 Lumi 的回答。它会按天统计你的请求次数，连同你的账户 ID 和日期一起保留这些计数。
+agreement_choice_title|由你决定
+agreement_choice|请求以加密方式（HTTPS）传输。你可以随时在标题栏中把 Lumi 切换为离线；下次上线前会再次询问。Lumi 可能会出错，也不提供医疗建议。
+agreement_withdraw|撤回同意
 earlier|更早的消息
 failed|无法保存这条消息。
 unavailable|此处无法执行该操作。

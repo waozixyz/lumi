@@ -60,7 +60,17 @@ small_goodbye_phrases|tchau¦até logo¦ate logo
 close|Fechar
 back|Voltar
 cancel|Cancelar
-consent|As mensagens online vão para o servidor escolhido.
+agreement_intro|Offline, a Lumi entende os pedidos neste dispositivo e não envia nada. Online, ela pergunta a um modelo de IA quando não consegue entender você sozinha.
+agreement_sent_title|O que é enviado
+agreement_sent|Sua mensagem e até três mensagens anteriores deste chat, incluindo as respostas da Lumi. Se você converter uma mensagem de voz em texto, a gravação dela. Seus hábitos, tarefas, diário e configurações não são adicionados.
+agreement_where_title|Para onde vai
+agreement_where|Para o servidor do Inner Breeze (api.waozi.xyz, via Cloudflare), que acrescenta as instruções da Lumi e repassa as mensagens ao modelo GLM da Z.ai. A Z.ai não recebe nenhum ID de conta nem seu endereço IP; os termos dela decidem o que ela guarda. As gravações são convertidas em texto no servidor e não são repassadas. Se você conectou seu próprio servidor, tudo vai para ele.
+agreement_where_own|Direto deste dispositivo para o servidor que você informar, com sua chave de API e a imagem que você anexar. Os termos desse provedor decidem o que ele guarda. Sua chave não é salva. Só as gravações de voz que você converter em texto vão para o servidor da sua conta.
+agreement_kept_title|O que o servidor guarda
+agreement_kept|Ele não armazena nem registra suas mensagens, gravações ou as respostas da Lumi. Ele conta seus pedidos por dia com seu ID de conta e a data, e guarda essas contagens.
+agreement_choice_title|A escolha é sua
+agreement_choice|Os pedidos trafegam criptografados (HTTPS). Você pode deixar a Lumi offline na barra de título quando quiser; ela pergunta de novo antes de ficar online. A Lumi pode errar e não dá aconselhamento médico.
+agreement_withdraw|Retirar acordo
 earlier|Mensagens anteriores
 failed|Não foi possível salvar a mensagem.
 unavailable|Esta ação não está disponível aqui.
