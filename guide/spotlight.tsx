@@ -34,8 +34,11 @@ export interface SpotlightProps {
   shape?: () => "pill" | "rounded";
 }
 
+// The last reveal of each guide. A host can recreate its guide on every update,
+// so an anchor that cannot scroll further must not be tried again.
+const attemptedReveals = new Map<string, string>();
+
 export function Spotlight(props: SpotlightProps): Element {
-  let attemptedReveal = "";
   const view = () => viewport();
   const compact = () => view().height < 220;
   const target = () => bounds(props.anchor());
@@ -86,13 +89,13 @@ export function Spotlight(props: SpotlightProps): Element {
   }
   function needsReveal(): boolean {
     if (!props.open()) {
-      attemptedReveal = "";
+      attemptedReveals.delete(props.id);
       return false;
     }
-    return revealDelta() !== 0 && attemptedReveal !== revealKey();
+    return revealDelta() !== 0 && attemptedReveals.get(props.id) !== revealKey();
   }
   function reveal(): boolean {
-    attemptedReveal = revealKey();
+    attemptedReveals.set(props.id, revealKey());
     scrollBy(revealDelta());
     return true;
   }

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Stop the guide from rebuilding the page on every frame when its target cannot be scrolled into view.
 - Pin Entity 27f62ef, the shared toast and the settled SDK cohort. Lock X25519,
   which Entity now imports.
 
