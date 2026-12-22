@@ -3,7 +3,7 @@ id = "lumi"
 source = "lumi.tsx"
 
 [dependencies]
-"waozi/entity" = "a191735322a1c053ed1a3744b52a07761b007c50"
+"waozi/entity" = "b7ecbd3a6f8cb6d7d06c1447b771769687f2f54f"
 "ziran/app" = "4bf210a5bc7fc536ac2422e35155b778c773ae78"
 "ziran/argon2id" = "9737070348b074b0806ca5765b80906f63e2e0d8"
 "ziran/audio" = "400e349f02475ae4607d6dcf2cb3081edea95843"
