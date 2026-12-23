@@ -15,9 +15,38 @@
 .lumi-mode-light {
   --mui-field: var(--mui-surface-container);
   --mui-field-text: var(--mui-text);
+  --mui-placeholder: var(--mui-text-secondary);
   --mui-primary-ink: var(--mui-primary-main);
   --mui-tone: var(--mui-primary-main);
   --mui-on-tone: var(--mui-primary-contrast);
+}
+/* Lumi's own themes replace every color of the desktop that a control here uses. */
+.lumi-mode-forest,
+.lumi-mode-dark,
+.lumi-mode-light {
+  --mui-surface: var(--mui-surface-container);
+  --mui-surface-text: var(--mui-text);
+  --mui-outline: var(--mui-divider);
+  --mui-hover: color-mix(in srgb, var(--mui-text) 8%, var(--mui-surface-container));
+  --mui-pressed: color-mix(in srgb, var(--mui-text) 16%, var(--mui-surface-container));
+  --mui-selected: var(--mui-primary-container);
+  --mui-on-selected: var(--mui-text);
+  --mui-disabled: var(--mui-surface-container);
+  --mui-on-disabled: var(--mui-text-disabled);
+  --mui-text-disabled: color-mix(in srgb, var(--mui-text) 60%, var(--mui-background));
+  --mui-primary-on-container: var(--mui-text);
+  --mui-tone-ink: var(--mui-primary-main);
+  --mui-tone-hover: var(--mui-primary-main);
+  --mui-tone-pressed: var(--mui-primary-main);
+  --mui-tone-container: var(--mui-primary-container);
+  --mui-on-tone-container: var(--mui-text);
+}
+.lumi-mode-forest,
+.lumi-mode-dark {
+  color-scheme: dark;
+}
+.lumi-mode-light {
+  color-scheme: light;
 }
 .lumi-mode-forest {
   --mui-background: #162f21;
@@ -179,6 +208,23 @@
   border-radius: 0;
   background: var(--mui-surface-container);
   color: var(--mui-text);
+}
+/* GTK would fill the button and the field with its own colors instead of the theme's. */
+.mui-platform-gtk .lumi-chat:not(.lumi-mode-system) button.mui-filled {
+  appearance: none;
+  border-radius: 5px;
+  color: var(--mui-on-tone);
+}
+.mui-platform-gtk .lumi-chat:not(.lumi-mode-system) button.mui-filled:focus-visible {
+  outline: var(--mui-focus-width) solid var(--mui-text);
+}
+.mui-platform-gtk .lumi-chat:not(.lumi-mode-system) .lumi-composer textarea {
+  appearance: none;
+  border: 1px solid var(--mui-divider);
+  border-radius: 8px;
+}
+.mui-platform-gtk .lumi-chat:not(.lumi-mode-system) .lumi-composer textarea:focus {
+  border-color: var(--mui-primary-main);
 }
 .lumi-chat button.lumi-send {
   min-width: 44px;

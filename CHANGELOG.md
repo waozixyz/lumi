@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Your own messages are easy to read on their background in every theme.
+- Icons and the message field follow the dark, light and forest theme.
 - Ask for online use and provider settings in a dialog that lists what is sent, where it goes and what is kept.
 - Send at most three earlier messages with a question, as agreed, and stay offline after switching offline.
 - Stop the guide from rebuilding the page on every frame when its target cannot be scrolled into view.
