@@ -157,6 +157,10 @@
   background: var(--mui-primary-container);
   padding: 12px 14px;
 }
+/* A desktop's selection color is too strong for text, so tint the page with its accent. */
+.lumi-mode-system .lumi-user .lumi-bubble {
+  background: color-mix(in srgb, var(--mui-primary-main) 18%, var(--mui-background));
+}
 .lumi-composer {
   padding: 6px 8px;
   margin: 6px 12px 12px;
