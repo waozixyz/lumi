@@ -21,14 +21,14 @@
     }
   },
   "dependencies": {
-    "ziran/i18n": "latest",
-    "ziran/scroll": "latest",
-    "ziran/http": "latest",
-    "ziran/files": "latest",
-    "ziran/bytes": "latest",
-    "ziran/json": "latest",
-    "ziran/ui": "latest",
-    "ziran/clipboard": "latest",
-    "ziran/audio": "latest"
+    "ziran/i18n": "98a28488b9f7c9adf5e6e1b40ad4704a8fd41c48",
+    "ziran/scroll": "0e65abf9e543d1170043fd1bf19727404a605696",
+    "ziran/http": "b6685aea893e86bf4e01152a318258d2e6bca82a",
+    "ziran/files": "58ac3bc4ed221e346c19b48d3fc0041ba0e89d2c",
+    "ziran/bytes": "4ef57b299299a20fb4e144231c8fa16a2a9242af",
+    "ziran/json": "677d0f77458faa6d0ba06f2d5987693d22ed2285",
+    "ziran/ui": "715964dff7ea09009823d077d7f60fa2b9377833",
+    "ziran/clipboard": "5c42923c63e856d02866c380a3c806835f5070f3",
+    "ziran/audio": "5fae80d76abdac86b9089073d2db5e9bebbc221e"
   }
 }
