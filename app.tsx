@@ -17,7 +17,6 @@ import "ziran/mui/palette.css";
 import "ziran/mui/foundation.css";
 import "ziran/mui/typography.css";
 import "ziran/mui/controls.css";
-import "ziran/mui/platform.css";
 import { Chat, createChat } from "./chat/view";
 import "./app.css";
 
