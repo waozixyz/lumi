@@ -12,6 +12,8 @@
     ],
     "types": [],
     "paths": {
+      "waozi/entity/profile": ["../entity/profile/api.ts"],
+      "waozi/entity/wallet-funding": ["../entity/profile/walt-funding.tsx"],
       "ziran/*": ["../../ziran/ziran/modules/*"]
     }
   },
