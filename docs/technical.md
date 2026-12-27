@@ -107,18 +107,18 @@ reveal the target.
 
 ## Local build
 
-In `../waozi/lumi`, install the pinned source snapshot. Keep local development
+In `../../waozi/lumi`, install the pinned source snapshot. Keep local development
 links consistent across the dependency graph when working on sibling packages.
 
 ```sh
-../../ziran/ziran install
+../../ziran/ziran/ziran install
 ```
 
-Run these commands from `Projects/ziran`.
+Run these commands from `Projects/ziran/ziran`.
 
 ```sh
-PATH="$PWD/node_modules/.bin:$PATH" python3 tools/check-installed-types.py ../waozi/lumi/tsconfig.json
-./ziran check ../waozi/lumi/lumi.tsx
-./ziran run ../waozi/lumi/lumi.tsx
-ZIRAN_ANDROID_ABIS=arm64-v8a sh ../waozi/lumi/android/build.sh build
+PATH="$PWD/node_modules/.bin:$PATH" python3 tools/check-installed-types.py ../../waozi/lumi/tsconfig.json
+./ziran check ../../waozi/lumi/lumi.tsx
+./ziran run ../../waozi/lumi/lumi.tsx
+ZIRAN_ANDROID_ABIS=arm64-v8a sh ../../waozi/lumi/android/build.sh build
 ```
