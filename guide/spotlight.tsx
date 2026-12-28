@@ -3,7 +3,7 @@ import type { Element } from "ziran";
 import type { KeyEvent } from "ziran";
 import {
   spotlightFocus,
-  spotlightRadius,
+  spotlightOutline,
   spotlightRegion,
   spotlightSide
 } from "./layout";
@@ -79,8 +79,8 @@ export function Spotlight(props: SpotlightProps): Element {
   const offset = () => props.topLeftPanel?.() && region().height >= 180 ? 104 : 0;
   const panelWidth = () => region().width - side;
   const actionWidth = () => (props.iconActions ? 44 : (panelWidth() - 44) / 2);
-  const radius = () =>
-    spotlightRadius(focus(), props.shape ? props.shape() : "rounded");
+  const outline = () =>
+    spotlightOutline(focus(), props.shape ? props.shape() : "rounded");
   const visible = () =>
     props.open() &&
     view().width >= 200 &&
@@ -149,10 +149,11 @@ export function Spotlight(props: SpotlightProps): Element {
         onCancel={props.onClose}
       >
         <svg className="lumi-spotlight-focus" width={view().width} height={view().height} aria-hidden={true}>
-          <rect width={view().width} height={focus().y} fill="#091320" fill-opacity={0.62} />
-          <rect y={focus().y} width={focus().x} height={focus().height} fill="#091320" fill-opacity={0.62} />
-          <rect x={focus().x + focus().width} y={focus().y} width={view().width - focus().x - focus().width} height={focus().height} fill="#091320" fill-opacity={0.62} />
-          <rect y={focus().y + focus().height} width={view().width} height={view().height - focus().y - focus().height} fill="#091320" fill-opacity={0.62} />
+          <path
+            d={`M0 0H${view().width}V${view().height}H0Z${outline()}`}
+            fill="#091320"
+            fill-opacity={0.62}
+          />
         </svg>
         <div className="lumi-spotlight-stage" height={view().height} style={`margin-top:-${view().height}px`}>
           <div className="lumi-spotlight-gap" height={region().top} />
@@ -286,13 +287,9 @@ export function Spotlight(props: SpotlightProps): Element {
           style={`margin-top:-${view().height}px`}
           aria-hidden={true}
         >
-          <rect
+          <path
             id={`${props.id}-focus`}
-            x={focus().x}
-            y={focus().y}
-            width={focus().width}
-            height={focus().height}
-            rx={radius()}
+            d={outline()}
             fill="none"
             stroke="currentColor"
             stroke-width={2}

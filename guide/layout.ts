@@ -77,3 +77,15 @@ export function spotlightRadius(focus: Rectangle, shape: "pill" | "rounded"): nu
     )
   );
 }
+
+// Trace counterclockwise so this contour cuts a hole in the clockwise backdrop.
+export function spotlightOutline(box: Rectangle, shape: "pill" | "rounded"): string {
+  const r = spotlightRadius(box, shape);
+  const left = box.x, top = box.y;
+  const right = left + box.width, bottom = top + box.height;
+  const arc = `A${r} ${r} 0 0 0 `;
+  return `M${left + r} ${top}${arc}${left} ${top + r}` +
+    `V${bottom - r}${arc}${left + r} ${bottom}` +
+    `H${right - r}${arc}${right} ${bottom - r}` +
+    `V${top + r}${arc}${right - r} ${top}Z`;
+}
