@@ -69,12 +69,17 @@ write. Failed completion writes preserve the current step for retry. Scope chang
 clear manual progress; a completion crossing an owner change cannot dismiss the
 new owner's guide. The controller imports only the Ziran signal API.
 
-`guide/view.tsx` supplies the navigation icons, the translated-label contract and
-Lumi herself: `guide/sprite.tsx` shows her original flight sheet
-(`assets/guide-flight.webp`, sixteen 192 by 157 frames on a 200 by 165 grid) as
-eight right-facing frames that a CSS keyframe animation steps through at ten
-frames a second. The guide does not name itself; the host's title label names
-the dialog for assistive technology.
+`guide/view.tsx` supplies navigation icons and the translated-label contract.
+The host's title label names the dialog for assistive technology. The decorative
+character in `guide/sprite.tsx` shares one local Ziran Three model with chat.
+The guide reserves 72 × 59 logical pixels and chat reserves 37 × 31. A scene-only
+frame callback moves the wings, head, antennae and eyes at up to 25 updates per
+second. Older replies hold their pose. System reduced motion also holds the
+current reply and guide still. No model download or host callback is needed.
+
+Run `../../ziran/ziran/ziran run portrait.test.tsx` to inspect the idle, blink
+and turn side by side. `guide.test.tsx` mounts the shared guide over the real
+standalone chat with the composer as its target.
 
 `guide/spotlight.tsx` owns anchor reveal, placement and the target outline.
 Target shapes can be rounded rectangles or pills. Nothing shades the app behind

@@ -5,7 +5,7 @@ import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { Popover } from "ziran/ui/popover";
 import { reactions } from "./session";
 import type { Conversation } from "./session";
-import sprite from "../assets/guide-flight.webp";
+import { LumiSprite } from "../guide/sprite";
 import "./view.css";
 
 export { createChat } from "./session";
@@ -40,6 +40,7 @@ function bubble(
   content: string,
   user: boolean,
   id: string,
+  animate: boolean,
   image?: { name: string; size: number; stored: boolean },
   reuse?: () => void,
   chat?: Conversation,
@@ -49,18 +50,7 @@ function bubble(
 ) {
   return (
     <div key={id} className={user ? "lumi-row lumi-user" : "lumi-row"}>
-      {user ? undefined : (
-        <img
-          src={sprite}
-          srcX={4}
-          srcY={5}
-          srcWidth={192}
-          srcHeight={157}
-          width={37}
-          height={31}
-          alt=""
-        />
-      )}
+      {user ? undefined : <LumiSprite compact still={!animate} />}
       <div className="lumi-bubble" id={id} tabIndex={chat ? 0 : undefined}
         onContextMenu={chat ? (event) => { chat.openMenu(index, event.clientX, event.clientY); focus("lumi-reaction-0"); return true; } : undefined}
         onKeyDown={chat ? (event) => {
@@ -336,6 +326,15 @@ export function Chat(props: {
     chat.settings.value = true;
   };
   const command = !file && (chat.suggestions.value || chat.draft.value.startsWith("/"));
+  function latestReply() {
+    const messages = chat.messages.value;
+    let index = messages.length - 1;
+    while (index >= 0 && (messages[index].deleted || messages[index].role === "user")) {
+      index--;
+    }
+    return index;
+  }
+  const waiting = () => chat.pending.value || chat.picking.value;
   const mode = props.inheritTheme ? "system" : chat.mode.value;
   return (
     <section
@@ -387,18 +386,19 @@ export function Chat(props: {
               {text("earlier")}
             </button>
           ) : (
-            bubble(text("greeting"), false, "welcome")
+            bubble(text("greeting"), false, "welcome", !waiting() && latestReply() < 0)
           )}
           {chat.messages.value.map((item, index) =>
             item.deleted ? undefined : bubble(
               item.content,
               item.role === "user",
               "m" + (index + chat.first.value),
+              !waiting() && index === latestReply(),
               item.image,
               () => chat.reuse(index), chat, index, item.reaction, item.voice
             )
           )}
-          {chat.pending.value || chat.picking.value ? bubble("…", false, "thinking") : undefined}
+          {waiting() ? bubble("…", false, "thinking", true) : undefined}
         </div>
         {command ? (
           <div className="lumi-commands">

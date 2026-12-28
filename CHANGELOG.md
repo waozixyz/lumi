@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Lumi now hovers, turns and blinks in 3D in chat and onboarding, with support for reduced motion.
 - Ask again when an embedded app requests permission to share saved data with Lumi.
 
 - Your own messages are easy to read on their background in every theme.

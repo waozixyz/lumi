@@ -154,9 +154,6 @@
   flex-shrink: 0;
   margin-right: 22px;
 }
-.lumi-row img {
-  flex-shrink: 0;
-}
 .lumi-row .lumi-bubble {
   display: flex;
   flex-direction: column;

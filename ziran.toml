@@ -3,6 +3,8 @@ id = "lumi"
 source = "lumi.tsx"
 
 [dependencies]
+"ziran/three" = "68ed629791b5e307be3c6c29364c63d5f8f8a5ce"
+"ziran/gltf" = "f84b1d514ddf5ecf47f3693112fdcb7d11b32cb3"
 "waozi/entity" = "5700d11415b46d50ff2d20c0580fc9eca9224e4a"
 "ziran/app" = "3bdeacced203c5457c2e40cb97b7bf3c39714ae7"
 "ziran/argon2id" = "032ed20c925e0836704fc2611726568c75d1378f"
@@ -36,6 +38,8 @@ source = "lumi.tsx"
 "ziran/x25519" = "9b96cfdfa25c9a499bac390b85b1a841986bf947"
 
 [sources]
+"ziran/three" = "../../ziran/ziran/modules/three"
+"ziran/gltf" = "../../ziran/ziran/modules/gltf"
 "ziran/server" = "../../ziran/ziran/modules/server"
 "ziran/image-folders" = "../../ziran/ziran/modules/image-folders"
 "waozi/entity" = "../entity"
