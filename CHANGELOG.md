@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Ask again when an embedded app requests permission to share saved data with Lumi.
 
 - Your own messages are easy to read on their background in every theme.
 - Icons and the message field follow the dark, light and forest theme.

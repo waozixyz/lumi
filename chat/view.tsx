@@ -144,6 +144,7 @@ function connection(chat: Conversation) {
           id="lumi-custom-server"
           className="mui-text"
           onClick={() => {
+            chat.offline();
             chat.custom.value = true;
           }}
         >
@@ -163,6 +164,7 @@ function connection(chat: Conversation) {
       <button
         className="mui-text"
         onClick={() => {
+          chat.offline();
           chat.custom.value = false;
         }}
       >

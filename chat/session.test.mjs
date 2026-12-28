@@ -63,6 +63,7 @@ function fixture() {
   return {
     chat,
     calls,
+    host,
     reopen: () => {
       const next = createChat(host);
       next.select(0);
@@ -201,4 +202,25 @@ test("local voice-only history does not send invalid empty chat messages", () =>
   chat.send("");
   chat.send("Question after a voice clip");
   assert.deepEqual(f.calls, [[{ role: "user", content: "Question after a voice clip" }]]);
+});
+
+test("local account tools require fresh consent and respect withdrawal", () => {
+  const f = fixture();
+  f.chat.connect();
+  f.host.accountData = { version: "1", disclosure: () => "Saved habits" };
+  const chat = f.reopen();
+  assert.equal(chat.online.value, false);
+  assert.equal(chat.settings.value, true);
+  assert.equal(chat.word("agreement_sent"), "Saved habits");
+  chat.send("before");
+  assert.equal(f.calls.length, 0);
+  chat.connect();
+  assert.equal(f.reopen().online.value, true);
+  chat.send("after");
+  assert.equal(f.calls.length, 1);
+  chat.later();
+  assert.equal(f.cancelled(), 1);
+  assert.equal(f.reopen().online.value, false);
+  chat.custom.value = true;
+  assert.equal(chat.word("agreement_sent"), "agreement_sent");
 });

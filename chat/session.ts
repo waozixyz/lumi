@@ -25,6 +25,8 @@ export interface ChatHost {
   transcribe?: (audio: string) => Transcription;
   canTranscribe?: () => boolean;
   ask?: (messages: { role: string; content: string }[]) => Transcription;
+  // Account-only disclosure replaces the ordinary message-only agreement.
+  accountData?: { version: string; disclosure: (locale: number) => string };
   canAsk?: () => boolean;
 }
 
@@ -84,9 +86,12 @@ export function createChat(host: ChatHost): Conversation {
   let choosingHabit = false;
   let receipt: (() => string) | undefined;
   let copying = false;
-  const word = (id: string) => t(locale, id);
+  const word = (id: string) =>
+    id === "agreement_sent" && host.accountData && !custom.value
+      ? host.accountData.disclosure(locale) : t(locale, id);
   // The agreement names what is sent. An answer to an earlier text does not cover it.
-  const agreed = "yes-2";
+  const agreed = () => host.accountData && !custom.value
+    ? "account-data-" + host.accountData.version : "yes-2";
   const current = () => !!scope && scope === host.scope();
   const canTranscribe = () =>
     online.value && !!host.transcribe && (!host.canTranscribe || host.canTranscribe());
@@ -312,8 +317,8 @@ export function createChat(host: ChatHost): Conversation {
     const agreement = scope
       ? readData<string>(store, key("agreement"), "")
       : "";
-    settings.value = !!scope && agreement !== agreed && agreement !== "later";
-    online.value = !!scope && agreement === agreed && !custom.value;
+    settings.value = !!scope && agreement !== agreed() && agreement !== "later";
+    online.value = !!scope && agreement === agreed() && !custom.value;
     suggestions.value = false;
     mode.value = scope ? readData<string>(store, key("mode"), "system") : "system";
     url.value = scope ? readData<string>(store, key("url"), "") : "";
@@ -444,7 +449,7 @@ export function createChat(host: ChatHost): Conversation {
         error.value = "online_unavailable";
         return;
       }
-      if (!save("connection", "account") || !save("agreement", agreed)) return;
+      if (!save("connection", "account") || !save("agreement", agreed())) return;
       settings.value = false;
       error.value = "";
       online.value = true;
@@ -465,7 +470,7 @@ export function createChat(host: ChatHost): Conversation {
       return;
     }
     url.value = address;
-    if (!save("connection", "custom") || !save("agreement", agreed)) return;
+    if (!save("connection", "custom") || !save("agreement", agreed())) return;
     error.value = "";
     settings.value = false;
     online.value = true;
