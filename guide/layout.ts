@@ -30,6 +30,8 @@ export function spotlightFocus(
   };
 }
 
+export const spotlightSide = 82;
+
 export function spotlightRegion(
   focus: Rectangle,
   width: number,

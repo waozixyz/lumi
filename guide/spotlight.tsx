@@ -4,7 +4,8 @@ import type { KeyEvent } from "ziran";
 import {
   spotlightFocus,
   spotlightRadius,
-  spotlightRegion
+  spotlightRegion,
+  spotlightSide
 } from "./layout";
 import { scrollBy } from "ziran/scroll/index";
 import "./spotlight.css";
@@ -47,16 +48,16 @@ export function Spotlight(props: SpotlightProps): Element {
       view().width,
       view().height
     );
-  const wide = () => view().height < 440 && view().width >= 420;
+  const side = props.mascot ? spotlightSide : 0;
   const region = () =>
     spotlightRegion(
       focus(),
       view().width,
       view().height,
-      props.mascot ? (wide() ? 164 : 72) : 0,
+      side,
       props.topLeftPanel?.() === true
     );
-  const panelWidth = () => region().width;
+  const panelWidth = () => region().width - side;
   const actionWidth = () => (props.iconActions ? 44 : (panelWidth() - 44) / 2);
   const radius = () =>
     spotlightRadius(focus(), props.shape ? props.shape() : "rounded");
@@ -135,6 +136,36 @@ export function Spotlight(props: SpotlightProps): Element {
             style={`padding-left:${region().x}px`}
           >
             <div className="lumi-spotlight-row" width={region().width}>
+              <div className="lumi-spotlight-mascot" when={!!props.mascot}>
+                {props.mascot}
+              </div>
+              <div
+                className="lumi-spotlight-tail"
+                when={!!props.mascot}
+                aria-hidden={true}
+              >
+                <svg
+                  className="lumi-spotlight-tail-edge"
+                  width={11}
+                  height={18}
+                  viewBox="0 0 11 18"
+                >
+                  <path
+                    d="M11 0L0 9L11 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width={1}
+                  />
+                </svg>
+                <svg
+                  className="lumi-spotlight-tail-fill"
+                  width={11}
+                  height={18}
+                  viewBox="0 0 11 18"
+                >
+                  <path d="M11 1L1.5 9L11 17Z" fill="currentColor" />
+                </svg>
+              </div>
               <section
                 id={`${props.id}-panel`}
                 key={props.progress()}
@@ -158,12 +189,9 @@ export function Spotlight(props: SpotlightProps): Element {
                     {props.closeIcon ?? "×"}
                   </button>
                 </header>
-                <div className={wide() ? "lumi-spotlight-body lumi-spotlight-wide" : "lumi-spotlight-body"}>
-                  {props.mascot}
-                  <p id={`${props.id}-text`} className="lumi-spotlight-text">
-                    {props.text()}
-                  </p>
-                </div>
+                <p id={`${props.id}-text`} className="lumi-spotlight-text">
+                  {props.text()}
+                </p>
                 <footer
                   id={`${props.id}-actions`}
                   className={`lumi-spotlight-actions${props.iconActions ? " lumi-spotlight-icons" : ""}`}

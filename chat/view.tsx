@@ -386,11 +386,6 @@ export function Chat(props: {
             <button className="mui-outlined mui-small" onClick={chat.earlier}>
               {text("earlier")}
             </button>
-          ) : !chat.messages.value.length && !waiting() ? (
-            <div className="lumi-welcome">
-              <LumiSprite compact size={Math.min(224, viewport().width - 64, Math.max(96, Math.floor(viewport().height * 0.31)))} listening={listening} />
-              <p id="welcome">{text("greeting")}</p>
-            </div>
           ) : (
             bubble(text("greeting"), false, "welcome", !waiting() && latestReply() < 0 ? listening : undefined)
           )}

@@ -1,4 +1,3 @@
-import { viewport } from "ziran";
 import { Spotlight } from "./spotlight";
 import { LumiSprite } from "./sprite";
 import type { Element } from "ziran";
@@ -63,7 +62,7 @@ export function Guide(props: GuideProps): Element {
       }
       closeLabel={props.labels.close}
       hasPrevious={() => props.index() > 0}
-      mascot={<LumiSprite size={Math.min(168, Math.max(96, Math.floor(viewport().height * 0.25)))} />}
+      mascot={<LumiSprite />}
       previousIcon={<Arrow back />}
       nextIcon={
         <div>
