@@ -30,7 +30,6 @@ export interface SpotlightProps {
   closeIcon?: Element;
   iconActions?: boolean;
   centerPanel?: () => boolean;
-  topLeftPanel?: () => boolean;
   avoid?: () => string;
   shape?: () => "pill" | "rounded";
 }
@@ -52,31 +51,12 @@ export function Spotlight(props: SpotlightProps): Element {
     );
   const side = props.mascot ? spotlightSide : 0;
   const region = () => {
-    const area = spotlightRegion(
-      focus(),
-      view().width,
-      view().height,
-      side,
-      props.topLeftPanel?.() === true
-    );
     const avoid = props.avoid?.();
-    const title = avoid ? bounds(avoid) : undefined;
-    if (!area.below && title && title.y > area.top + 230) {
-      area.height = Math.min(area.height, title.y - area.top - 28);
-    }
-    // Leave the toolbar below a highlighted tab strip unobstructed.
-    if (props.avoid && area.below && area.height >= 278) {
-      // On short phones use the compact card so its footer clears the title.
-      const gap = view().height <= 600 ? 40 : 56;
-      area.top += gap;
-      area.height -= gap;
-    } else if (props.avoid && area.below && view().width >= area.width + 200) {
-      // In landscape the toolbar buttons flank the banner.
-      area.x = Math.floor((view().width - area.width) / 2);
-    }
-    return area;
+    return spotlightRegion(
+      focus(), view().width, view().height, side,
+      props.centerPanel?.() === true, avoid ? bounds(avoid) : undefined
+    );
   };
-  const offset = () => props.topLeftPanel?.() && region().height >= 180 ? 104 : 0;
   const panelWidth = () => region().width - side;
   const actionWidth = () => (props.iconActions ? 44 : (panelWidth() - 44) / 2);
   const outline = () =>
@@ -92,9 +72,6 @@ export function Spotlight(props: SpotlightProps): Element {
     const box = target();
     if (!box) {
       return 0;
-    }
-    if (props.topLeftPanel?.() && box.y < 240 && view().height >= box.height + 256) {
-      return Math.floor(box.y - 240);
     }
     if (box.y < 16 || box.height > view().height - 32) {
       return Math.floor(box.y - 16);
@@ -158,17 +135,16 @@ export function Spotlight(props: SpotlightProps): Element {
         <div className="lumi-spotlight-stage" height={view().height} style={`margin-top:-${view().height}px`}>
           <div className="lumi-spotlight-gap" height={region().top} />
           <div
-            className={`lumi-spotlight-region${props.topLeftPanel?.() ? "" : props.centerPanel?.() ? " lumi-spotlight-center" : region().below ? "" : " lumi-spotlight-above"}`}
+            className={`lumi-spotlight-region${props.centerPanel?.() || region().below ? "" : " lumi-spotlight-above"}`}
             height={region().height}
             style={`padding-left:${region().x}px`}
           >
             <div className="lumi-spotlight-row" width={region().width}>
-              <div className="lumi-spotlight-mascot" when={!!props.mascot} style={`margin-top:${2 + offset()}px`}>
+              <div className="lumi-spotlight-mascot" when={!!props.mascot}>
                 {props.mascot}
               </div>
               <div
                 className="lumi-spotlight-tail"
-                style={`margin-top:${22 + offset()}px`}
                 when={!!props.mascot}
                 aria-hidden={true}
               >

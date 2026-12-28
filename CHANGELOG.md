@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Lumi spotlights controls with a seamless rounded opening and speaks in chat bubbles with a visible pointer.
+- Lumi stays centered beside the tour bubble, highlights controls with a seamless rounded opening and speaks in chat bubbles with a visible pointer.
 - Lumi has a seamless velvet face, soft teal eyes with a single glint, translucent wings and matching arms that gently open and curl their fingers.
 - Lumi glances toward the composer as you type or record and settles back when you finish.
 - Lumi now hovers, turns and blinks in 3D in chat and onboarding, with support for reduced motion.

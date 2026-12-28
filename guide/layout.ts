@@ -37,25 +37,33 @@ export function spotlightRegion(
   width: number,
   height: number,
   side = 0,
-  topLeft = false
+  centered = false,
+  title?: Rectangle
 ): PanelRegion {
   const panelWidth = Math.min(320 + side, width - 24);
   const x = Math.max(12, Math.min(width - panelWidth - 12, focus.x));
   const belowTop = focus.y + focus.height + 12;
   const below = height - 12 - belowTop,
     above = focus.y - 24;
-  if (topLeft) {
-    // In short landscape the guide can sit beside the carousel arrow.
-    if (focus.x >= panelWidth + 24) {
-      return { x: 12, width: panelWidth, top: 12, height: height - 24, below: false };
+  if (centered) {
+    // Reserve the same space for the longest card on every step. Align the
+    // top edges so shorter copy never moves Lumi or the close button.
+    const card = panelWidth - side < 250 ? 226 : 190;
+    const middle = Math.floor((height - card) / 2);
+    const centerX = Math.floor((width - panelWidth) / 2);
+    const beside = focus.x >= panelWidth + 24 && Math.max(above, below) < card;
+    const useBelow = !beside && below > above;
+    let start = useBelow ? belowTop : 12;
+    let end = useBelow || beside ? height - 12 : focus.y - 12;
+    // Keep the slide dots and caption together below the tour.
+    if (title && title.y - 28 >= start + 160) {
+      end = Math.min(end, title.y - 28);
     }
-    const useBelow = above < 120 && below > above;
+    if (useBelow && end - start >= 200) start += 40;
+    const top = Math.max(start, Math.min(middle, end - card));
     return {
-      x: 12,
-      width: panelWidth,
-      top: useBelow ? belowTop : 12,
-      height: Math.max(1, useBelow ? below : above),
-      below: useBelow
+      x: beside ? Math.min(centerX, focus.x - panelWidth - 12) : centerX,
+      width: panelWidth, top, height: Math.max(1, end - top), below: useBelow
     };
   }
   if (Math.max(below, above) < 160) {

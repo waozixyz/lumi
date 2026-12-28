@@ -29,9 +29,6 @@
   justify-content: flex-start;
   flex-shrink: 0;
 }
-.lumi-spotlight-center {
-  justify-content: center;
-}
 .lumi-spotlight-above {
   justify-content: flex-end;
 }

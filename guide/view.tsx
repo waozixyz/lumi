@@ -21,7 +21,6 @@ export interface GuideProps {
   labels: GuideLabels;
   iconActions?: boolean;
   centerPanel?: () => boolean;
-  topLeftPanel?: () => boolean;
   avoid?: () => string;
   shape?: () => "pill" | "rounded";
   onPrevious: () => void;
@@ -54,7 +53,6 @@ export function Guide(props: GuideProps): Element {
       shape={props.shape}
       iconActions={props.iconActions}
       centerPanel={props.centerPanel}
-      topLeftPanel={props.topLeftPanel}
       avoid={props.avoid}
       label={props.labels.title}
       progress={() => props.labels.progress(props.index() + 1, props.count)}
