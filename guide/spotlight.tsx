@@ -41,7 +41,8 @@ const attemptedReveals = new Map<string, string>();
 
 export function Spotlight(props: SpotlightProps): Element {
   const view = () => viewport();
-  const compact = () => view().height < 220;
+  const compact = () => view().height < 220 ||
+    (!!props.avoid && view().height <= 600 && region().below);
   const target = () => bounds(props.anchor());
   const focus = () =>
     spotlightFocus(
@@ -65,8 +66,13 @@ export function Spotlight(props: SpotlightProps): Element {
     }
     // Leave the toolbar below a highlighted tab strip unobstructed.
     if (props.avoid && area.below && area.height >= 278) {
-      area.top += 56;
-      area.height -= 56;
+      // On short phones use the compact card so its footer clears the title.
+      const gap = view().height <= 600 ? 40 : 56;
+      area.top += gap;
+      area.height -= gap;
+    } else if (props.avoid && area.below && view().width >= area.width + 200) {
+      // In landscape the toolbar buttons flank the banner.
+      area.x = Math.floor((view().width - area.width) / 2);
     }
     return area;
   };
