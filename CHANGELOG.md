@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Lumi has a seamless velvet face, bright teal eyes and translucent veined wings.
 - Lumi glances toward the composer as you type or record and settles back when you finish.
 - Lumi now hovers, turns and blinks in 3D in chat and onboarding, with support for reduced motion.
 - Ask again when an embedded app requests permission to share saved data with Lumi.

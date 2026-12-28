@@ -1,14 +1,18 @@
 import { signal } from "ziran";
-import type { Element } from "ziran";
-import { Canvas } from "ziran/three/fiber";
+import type { Element, Resource } from "ziran";
+import { Canvas, DoubleSide } from "ziran/three/fiber";
 import { readSystemTheme } from "ziran/theme/system";
+
+import { face, feeler, iris, lid, petal, smile, surface } from "./surfaces";
+import creamMap from "./materials/cream.webp";
+import honeyMap from "./materials/honey.webp";
+import irisMap from "./materials/iris.webp";
+import wingMap from "./materials/wing.webp";
 
 const chatClock = signal(0);
 const attention = signal(0);
 const guideClock = signal(0);
 const cocoa = "#743b16";
-const honey = "#e69624";
-const cream = "#ffe5a1";
 
 // Radii in model space. Keep the small parts inexpensive at message size.
 function oval(
@@ -21,6 +25,7 @@ function oval(
   rz: number,
   roll = 0,
   glow = false,
+  map?: Resource,
 ) {
   const n = rx > 0.4 ? 28 : rx > 0.12 ? 16 : 10;
   return (
@@ -29,7 +34,11 @@ function oval(
       {glow ? (
         <meshBasicMaterial color={color} />
       ) : (
-        <meshStandardMaterial color={color} roughness={0.53} />
+        <meshStandardMaterial
+          color={color}
+          map={color === cocoa ? creamMap : map}
+          roughness={0.68}
+        />
       )}
     </mesh>
   );
@@ -51,7 +60,7 @@ function eyelids(t: number) {
             : 16.3;
   const age = phase - at;
   const progress = Math.min(1, Math.abs(age) / (age < 0 ? 0.11 : 0.19));
-  return 0.55 - 0.45 * Math.cos(progress * Math.PI);
+  return 0.501 - 0.499 * Math.cos(progress * Math.PI);
 }
 
 function glance(t: number) {
@@ -73,23 +82,14 @@ function side(s: number, time: () => number, look: () => number) {
             0.045 * Math.sin(4.2 * time()),
         ]}
       >
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-          const angle = ((i + 0.5) * Math.PI) / 8;
-          return (
-            <mesh
-              key={i}
-              position={[
-                s * 0.31 * (1 - Math.cos(angle)),
-                0.31 * Math.sin(angle),
-                0,
-              ]}
-              rotation={[0, 0, -s * angle]}
-            >
-              <cylinderGeometry args={[0.048, 0.048, 0.148, 8]} />
-              <meshStandardMaterial color={cocoa} />
-            </mesh>
-          );
-        })}
+        <mesh rotation={[0, s < 0 ? Math.PI : 0, 0]}>
+          {surface(feeler)}
+          <meshStandardMaterial
+            color={cocoa}
+            map={creamMap}
+            side={DoubleSide}
+          />
+        </mesh>
         {oval("#ff9900", s * 0.62, 0.015, 0, 0.164, 0.164, 0.164)}
         {oval(
           "#fff7a1",
@@ -105,28 +105,40 @@ function side(s: number, time: () => number, look: () => number) {
       </group>
       <group
         position={[
-          s * 0.313 + 0.032 * glance(time()),
+          s * 0.313 + 0.026 * glance(time()),
           0.025 - 0.038 * look(),
-          0.655,
+          0.683,
         ]}
-        rotation={[0, s * 0.31, 0]}
-        scale={[1, eyelids(time()), 1]}
+        rotation={[0, s * 0.27, 0]}
       >
-        {oval("#35170e", 0, 0, 0, 0.134, 0.174, 0.087)}
-        {oval("#fffdf3", -0.035, 0.064, 0.075, 0.046, 0.046, 0.025, 0, true)}
-        {oval("#ffcf70", 0.052, -0.064, 0.073, 0.021, 0.021, 0.013, 0, true)}
+        <group
+          scale={[
+            Math.min(1, 8 * eyelids(time())),
+            eyelids(time()),
+            Math.min(1, 8 * eyelids(time())),
+          ]}
+        >
+          {oval("#ffffff", -0.053, 0.08, 0.055, 0.033, 0.036, 0.018, 0, true)}
+          {oval("#e0ffff", 0.053, -0.078, 0.054, 0.014, 0.016, 0.012, 0, true)}
+          {oval("#271326", 0, 0.009, -0.015, 0.158, 0.193, 0.052)}
+          <mesh sceneImmutable={true}>
+            {surface(iris)}
+            <meshBasicMaterial map={irisMap} />
+          </mesh>
+        </group>
+        <mesh scale={[1, Math.max(0.001, 1 - 3 * eyelids(time())), 1]}>
+          {surface(lid)}
+          <meshBasicMaterial color="#301724" />
+        </mesh>
       </group>
-      {oval(
-        cocoa,
-        s * 0.36,
-        0.29 + 0.032 * look(),
-        0.604,
-        0.092,
-        0.025,
-        0.024,
-        -s * 0.21,
-      )}
-      {oval("#ff915b", s * 0.494, -0.118, 0.607, 0.103, 0.064, 0.046)}
+      <mesh
+        position={[s * 0.329, 0.27 + 0.03 * look(), 0.621]}
+        rotation={[0, s * 0.29, -s * 0.14]}
+        scale={[0.68, 0.71, 0.31]}
+      >
+        {surface(lid)}
+        <meshStandardMaterial color="#874318" />
+      </mesh>
     </group>
   );
 }
@@ -142,9 +154,39 @@ function wing(s: number, time: () => number) {
         s * 0.09 * Math.cos(beat()),
       ]}
     >
-      {oval("#a7d6e6", s * 0.59, 0.06, 0, 0.59, 0.203, 0.089, s * 0.17)}
-      {oval("#d3f5ff", s * 0.71, 0.42, 0, 0.75, 0.25, 0.105, s * 0.56)}
-      {oval("#ffffff", s * 0.92, 0.63, 0.071, 0.351, 0.046, 0.025, s * 0.56)}
+      <group rotation={[0, s < 0 ? Math.PI : 0, 0]}>
+        <mesh
+          position={[0.57, 0.04, 0]}
+          rotation={[0, 0, 0.13]}
+          scale={[0.58, 0.213, 1]}
+        >
+          {surface(petal)}
+          <meshStandardMaterial
+            map={wingMap}
+            emissive="#6c8b9d"
+            color="#bce5fc"
+            side={DoubleSide}
+            roughness={0.32}
+            transparent
+            opacity={0.78}
+          />
+        </mesh>
+        <mesh
+          position={[0.695, 0.42, 0.063]}
+          rotation={[0, 0, 0.56]}
+          scale={[0.765, 0.279, 1]}
+        >
+          {surface(petal)}
+          <meshStandardMaterial
+            map={wingMap}
+            emissive="#6c8b9d"
+            side={DoubleSide}
+            roughness={0.29}
+            transparent
+            opacity={0.89}
+          />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -224,9 +266,31 @@ export function LumiSprite(props: {
           >
             {oval(cocoa, -0.16, -0.48, 0, 0.105, 0.242, 0.116, -0.13)}
             {oval(cocoa, 0.16, -0.48, 0, 0.105, 0.242, 0.116, 0.13)}
-            {oval(honey, 0, 0, 0, 0.5, 0.574, 0.435)}
-            {oval("#ffc326", 0, -0.071, 0.19, 0.45, 0.485, 0.339)}
-            {oval("#fff39d", 0, -0.106, 0.364, 0.335, 0.365, 0.211)}
+            {oval("#fff3dc", 0, 0, 0, 0.5, 0.574, 0.435, 0, false, honeyMap)}
+            {oval(
+              "#ffed99",
+              0,
+              -0.071,
+              0.19,
+              0.45,
+              0.485,
+              0.339,
+              0,
+              false,
+              creamMap,
+            )}
+            {oval(
+              "#fffad1",
+              0,
+              -0.106,
+              0.364,
+              0.335,
+              0.365,
+              0.211,
+              0,
+              false,
+              creamMap,
+            )}
           </group>
           {oval(cocoa, -0.43, -0.492, 0.405, 0.248, 0.115, 0.13, -0.43)}
           <group
@@ -248,19 +312,22 @@ export function LumiSprite(props: {
               0.065 * Math.cos(1.55 * time()) + 0.086 * look(),
             ]}
           >
-            {oval("#c48225", 0, 0, 0, 0.849, 0.703, 0.604)}
-            {oval(cream, -0.251, -0.066, 0.321, 0.487, 0.506, 0.35)}
-            {oval(cream, 0.251, -0.066, 0.321, 0.487, 0.506, 0.35)}
-            {oval(cream, 0, -0.175, 0.327, 0.682, 0.442, 0.36)}
+            {oval("#ffe1ac", 0, 0, 0, 0.849, 0.703, 0.604, 0, false, honeyMap)}
+            <mesh sceneImmutable={true}>
+              {surface(face)}
+              <meshStandardMaterial
+                map={creamMap}
+                vertexColors={true}
+                roughness={0.88}
+              />
+            </mesh>
             {side(-1, time, look)}
             {side(1, time, look)}
-            <mesh position={[0, -0.126, 0.685]} scale={[0.152, 0.16, 0.042]}>
-              <sphereGeometry
-                args={[1, 20, 8, 0, 2 * Math.PI, Math.PI / 2, Math.PI / 2]}
-              />
-              <meshStandardMaterial color="#792717" />
+            <mesh sceneImmutable={true}>
+              {surface(smile)}
+              <meshStandardMaterial color="#64202a" />
             </mesh>
-            {oval("#ff7357", 0, -0.231, 0.713, 0.081, 0.045, 0.018)}
+            {oval("#ff786a", 0, -0.22, 0.704, 0.069, 0.029, 0.015)}
           </group>
         </group>
       </Canvas>
