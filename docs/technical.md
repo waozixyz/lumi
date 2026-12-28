@@ -75,8 +75,8 @@ character in `guide/sprite.tsx` shares one local Ziran Three model with chat.
 The face, curved eyelids, smile, irises, antennae and wings use indexed meshes
 from `guide/surfaces.tsx`. The four local maps in `guide/materials` supply the
 velvet, irises and wing veins. The blush is interpolated across the face mesh.
-Each arm rotates from the torso through the elbow and wrist. The near hand
-rests across the belly while the other opens toward the conversation.
+The arms share mirrored joints rooted in the torso. The elbows lead each
+gesture, followed by a wrist roll and a gentle curl of the fingers.
 The guide reserves 72 × 59 logical pixels and chat reserves 37 × 31. A scene-only
 frame callback moves the wings, head, antennae and eyes at up to 25 updates per
 second. Only a boolean indicating a draft or recording drives the eased downward glance. Older replies hold their pose. System reduced motion also holds the

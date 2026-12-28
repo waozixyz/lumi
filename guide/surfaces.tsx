@@ -23,7 +23,7 @@ function patch(
         const x = (Math.abs(p[0]) - 0.504) / 0.128;
         const y = (p[1] + 0.136) / 0.093;
         const tint = Math.exp(-x * x - y * y);
-        colors.push(1, 1 - 0.69 * tint, 1 - 0.78 * tint);
+        colors.push(1, 1 - 0.73 * tint, 1 - 0.69 * tint);
       }
       // Central differences keep the normals continuous around curved rims.
       const a = shape(u - 0.001, v),
@@ -86,7 +86,7 @@ export const feeler = patch(18, 8, (u: number, v: number): Point => {
 
 export const iris = patch(10, 10, (u: number, v: number): Point => {
   const p = disk(u, v);
-  return [0.144 * p[0], 0.178 * p[1], 0.069 * (1 - p[2])];
+  return [0.154 * p[0], 0.188 * p[1], 0.069 * (1 - p[2])];
 });
 
 export const lid = patch(12, 2, (u, v) => [

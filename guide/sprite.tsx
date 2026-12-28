@@ -78,7 +78,7 @@ function side(s: number, time: () => number, look: () => number) {
         rotation={[
           0,
           0,
-          s * 0.075 * Math.sin(2.45 * time() - 0.8 + s * 0.3) +
+          s * 0.075 * Math.sin(2.45 * time() - 0.8) +
             0.045 * Math.sin(4.2 * time()),
         ]}
       >
@@ -105,8 +105,8 @@ function side(s: number, time: () => number, look: () => number) {
       </group>
       <group
         position={[
-          s * 0.313 + 0.026 * glance(time()),
-          0.025 - 0.038 * look(),
+          s * 0.306 + 0.026 * glance(time()),
+          0.012 - 0.038 * look(),
           0.683,
         ]}
         rotation={[0, s * 0.27, 0]}
@@ -118,9 +118,9 @@ function side(s: number, time: () => number, look: () => number) {
             Math.min(1, 8 * eyelids(time())),
           ]}
         >
-          {oval("#ffffff", -0.053, 0.08, 0.055, 0.033, 0.036, 0.018, 0, true)}
+          {oval("#ffffff", -0.053, 0.08, 0.055, 0.038, 0.04, 0.018, 0, true)}
           {oval("#e0ffff", 0.053, -0.078, 0.054, 0.014, 0.016, 0.012, 0, true)}
-          {oval("#271326", 0, 0.009, -0.015, 0.158, 0.193, 0.052)}
+          {oval("#271326", 0, 0.009, -0.015, 0.165, 0.199, 0.052)}
           <mesh sceneImmutable={true}>
             {surface(iris)}
             <meshBasicMaterial map={irisMap} />
@@ -131,6 +131,8 @@ function side(s: number, time: () => number, look: () => number) {
           <meshBasicMaterial color="#301724" />
         </mesh>
       </group>
+      {oval("#ffedd2", s * 0.499, -0.125, 0.613, 0.022, 0.017, 0.014, 0, true)}
+      {oval("#ffebc6", s * 0.559, -0.145, 0.574, 0.013, 0.012, 0.011, 0, true)}
       <mesh
         position={[s * 0.329, 0.27 + 0.03 * look(), 0.621]}
         rotation={[0, s * 0.29, -s * 0.14]}
@@ -144,7 +146,7 @@ function side(s: number, time: () => number, look: () => number) {
 }
 
 function wing(s: number, time: () => number) {
-  const beat = () => time() * 12 + 0.8 * Math.sin(time() * 2.45) + 0.1 * s;
+  const beat = () => time() * 12 + 0.8 * Math.sin(time() * 2.45);
   return (
     <group
       position={[s * 0.25, -0.27, -0.33]}
@@ -191,62 +193,95 @@ function wing(s: number, time: () => number) {
   );
 }
 
-function hand(raised: boolean, time: () => number) {
+// Open both palms in a soft arc, pausing between gestures. The wrist and
+// fingertips trail the elbow, then curl back in as Lumi listens.
+function openPalm(t: number) {
+  const phase = (t + 12) % 12;
+  const center = phase < 6 ? 2.18 : 8.82;
+  const distance = Math.min(
+    1,
+    Math.abs(phase - center) / (phase < center ? 1.4 : 2.04),
+  );
+  return 0.5 + 0.5 * Math.cos(distance * Math.PI);
+}
+
+function hand(s: number, time: () => number, look: () => number) {
+  const relax = () => openPalm(time() - 0.21) * (1 - 0.65 * look());
+  const curl = () =>
+    0.31 -
+    0.35 * openPalm(time() - 0.32) +
+    0.16 * look() +
+    0.065 * Math.sin(2.45 * time() - 1.2);
+  const mitten = "#995226";
   return (
     <group
-      position={[0.18, 0, 0]}
-      scale={raised ? 1 : 0.94}
+      position={[s * 0.181, 0, 0]}
       rotation={[
-        raised ? 0.22 : -0.45,
-        0,
-        raised ? 0.13 + 0.12 * Math.sin(time() * 2.45 - 1.23) : -0.14,
+        -0.27 + 0.44 * relax(),
+        s * (-0.18 + 0.09 * relax()),
+        s * (0.05 + 0.13 * Math.sin(2.45 * time() - 0.93) + 0.12 * relax()),
       ]}
     >
-      {oval(cocoa, 0.07, 0.007, 0, 0.147, 0.116, 0.097)}
-      {oval(cocoa, 0.066, 0.095, 0.048, 0.087, 0.055, 0.057, 0.68)}
-      {oval(cocoa, 0.171, 0.043, 0.006, 0.083, 0.058, 0.074, 0.19)}
-      {oval(cocoa, 0.173, -0.034, 0.007, 0.073, 0.056, 0.069, -0.08)}
+      {oval(mitten, s * 0.066, 0, 0, 0.144, 0.119, 0.099, 0, false, creamMap)}
+      <group
+        position={[s * 0.034, 0.065, 0.046]}
+        rotation={[0, 0, s * (0.56 + 0.34 * relax())]}
+      >
+        {oval(mitten, s * 0.046, 0, 0, 0.086, 0.054, 0.054, 0, false, creamMap)}
+      </group>
+      <group position={[s * 0.124, 0, 0]} rotation={[0, -s * curl(), 0]}>
+        {oval(
+          mitten,
+          s * 0.049,
+          0.046,
+          0,
+          0.083,
+          0.064,
+          0.078,
+          s * 0.14,
+          false,
+          creamMap,
+        )}
+        {oval(
+          mitten,
+          s * 0.042,
+          -0.037,
+          0,
+          0.079,
+          0.063,
+          0.074,
+          -s * 0.09,
+          false,
+          creamMap,
+        )}
+      </group>
     </group>
   );
 }
 
-// All pivots live in the torso hierarchy. The shoulder is inside the chest,
-// and each segment extends past its child pivot so flexion never opens a gap.
-function arm(raised: boolean, time: () => number, look: () => number) {
-  const length = raised ? 0.36 : 0.31;
-  const sweep = raised ? -0.28 : -2.26;
-  const reach = raised ? -0.55 : -0.72;
-  const drift = () => 0.085 * Math.sin(time() * 2.45 - (raised ? 0.68 : 1.46));
-  const bend = () =>
-    raised
-      ? 0.62 +
-        0.17 * Math.sin(time() * 1.62 - 0.7) -
-        0.26 * look() +
-        0.17 * glance(time() - 0.5)
-      : -0.07 + 0.1 * Math.sin(time() * 1.94 - 0.2) + 0.22 * look();
+// Reflect the same shoulder, elbow and wrist about the torso's centreline.
+// Each joint sits inside both adjoining volumes, including at full extension.
+function arm(s: number, time: () => number, look: () => number) {
+  const reach = () => openPalm(time()) * (1 - 0.65 * look());
+  const swing = () => -0.65 + 0.095 * Math.sin(time() * 2.45) + 0.19 * reach();
   return (
-    <group position={raised ? [0.19, 0.357, 0.207] : [-0.29, 0.19, 0.24]}>
-      <group rotation={[0, 0, 0.53]}>
-        <group rotation={[-0.32, 0, 0]}>
-          <group rotation={[0, 0, sweep + drift()]}>
-            <group rotation={[0, reach, 0]}>
-              {oval(
-                cocoa,
-                length * 0.5,
+    <group position={[s * 0.318, 0.192, 0.158]} rotation={[0, 0, s * swing()]}>
+      <group rotation={[0, -s * 0.69, 0]}>
+        {oval(cocoa, s * 0.157, 0, 0, 0.251, 0.11, 0.113)}
+        <group position={[s * 0.314, 0, 0]} rotation={[0, s * 0.69, 0]}>
+          <group rotation={[0, 0, -s * swing()]}>
+            <group
+              rotation={[
                 0,
-                0,
-                length * 0.5 + 0.094,
-                0.111,
-                0.112,
-              )}
-              <group position={[length, 0, 0]} rotation={[0, -reach, 0]}>
-                <group rotation={[0, 0, bend() - sweep]}>
-                  <group rotation={[0, raised ? -0.33 : -0.62, 0]}>
-                    {oval(cocoa, 0.088, 0, 0, 0.185, 0.096, 0.1)}
-                    {hand(raised, time)}
-                  </group>
-                </group>
-              </group>
+                s * (-2.22 + 1.48 * reach() - 0.13 * look()),
+                s *
+                  (0.14 +
+                    0.27 * reach() +
+                    0.12 * Math.sin(time() * 2.45 - 0.52)),
+              ]}
+            >
+              {oval(cocoa, s * 0.088, 0, 0, 0.182, 0.098, 0.099)}
+              {hand(s, time, look)}
             </group>
           </group>
         </group>
@@ -316,20 +351,18 @@ export function LumiSprite(props: {
           ]}
           rotation={[
             0,
-            0.26 +
-              0.077 * Math.sin(time() * 1.38) +
-              0.09 * glance(time() - 0.3),
-            -0.13 + 0.048 * Math.sin(time() * 2.45 - 0.6),
+            0.108 * Math.sin(time() * 1.38) + 0.073 * glance(time() - 0.3),
+            0.043 * Math.sin(time() * 2.45),
           ]}
         >
           {wing(-1, time)}
           {wing(1, time)}
           <group
-            position={[-0.2, -0.65, -0.05]}
-            rotation={[0.32, 0, -0.53 + 0.084 * Math.sin(time() * 2.45 - 1.1)]}
+            position={[0, -0.583, -0.05]}
+            rotation={[0.19 + 0.045 * Math.sin(time() * 2.45 - 0.82), 0, 0]}
           >
-            {oval(cocoa, -0.16, -0.48, 0, 0.105, 0.242, 0.116, -0.13)}
-            {oval(cocoa, 0.16, -0.48, 0, 0.105, 0.242, 0.116, 0.13)}
+            {oval(cocoa, -0.164, -0.484, 0.012, 0.113, 0.211, 0.128, -0.13)}
+            {oval(cocoa, 0.164, -0.484, 0.012, 0.113, 0.211, 0.128, 0.13)}
             {oval("#fff3dc", 0, 0, 0, 0.5, 0.574, 0.435, 0, false, honeyMap)}
             {oval(
               "#ffed99",
@@ -355,15 +388,15 @@ export function LumiSprite(props: {
               false,
               creamMap,
             )}
-            {arm(false, time, look)}
-            {arm(true, time, look)}
+            {arm(-1, time, look)}
+            {arm(1, time, look)}
           </group>
           <group
-            position={[0.08, 0.212, 0]}
+            position={[0, 0.212, 0]}
             rotation={[
               0.042 * Math.sin(2.45 * time() + 0.4) + 0.21 * look(),
               0.19 * glance(time() - 0.15),
-              0.065 * Math.cos(1.55 * time()) + 0.086 * look(),
+              0.112 * Math.sin(1.55 * time()) + 0.086 * look(),
             ]}
           >
             {oval("#ffe1ac", 0, 0, 0, 0.849, 0.703, 0.604, 0, false, honeyMap)}
