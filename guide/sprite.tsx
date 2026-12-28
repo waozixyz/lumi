@@ -296,11 +296,11 @@ export function LumiSprite(props: {
   size?: number;
 }): Element {
   const clock = props.compact ? chatClock : guideClock;
-  const width = props.size || (props.compact ? 37 : 72);
+  const width = props.size || (props.compact ? 52 : 72);
   const height = props.size
     ? Math.round(width * 0.82)
     : props.compact
-      ? 31
+      ? 43
       : 59;
   const fixed = props.still || props.pose !== undefined;
   const system = fixed ? undefined : readSystemTheme();

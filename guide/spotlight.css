@@ -44,31 +44,18 @@
   flex-direction: row;
   align-items: flex-start;
 }
-.lumi-spotlight-mascot {
+.lumi-spotlight-body {
   display: flex;
-  flex-shrink: 0;
-  width: 72px;
-  margin-top: 2px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
-.lumi-spotlight-tail {
-  display: flex;
+.lumi-spotlight-wide {
   flex-direction: row;
-  flex-shrink: 0;
-  width: 11px;
-  height: 18px;
-  margin-top: 22px;
-  margin-right: -1px;
 }
-.lumi-spotlight-tail svg {
-  display: block;
-  flex-shrink: 0;
-}
-.lumi-spotlight-tail-edge {
-  color: var(--mui-outline);
-}
-.lumi-spotlight-tail-fill {
-  margin-left: -11px;
-  color: var(--mui-surface-raised);
+.lumi-spotlight-wide .lumi-spotlight-text {
+  flex: 1;
+  min-width: 0;
 }
 .lumi-spotlight-panel {
   box-sizing: border-box;
