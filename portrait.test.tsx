@@ -4,7 +4,7 @@ export default (
     <main style="display:flex;flex-direction:row">
       <LumiSprite size={320} pose={0} />
       <LumiSprite size={320} pose={2.3} />
-      <LumiSprite size={320} pose={3.2} />
+      <LumiSprite size={320} pose={3.6} />
     </main>
   </window>
 );

@@ -40,7 +40,7 @@ function bubble(
   content: string,
   user: boolean,
   id: string,
-  animate: boolean,
+  listening?: () => boolean,
   image?: { name: string; size: number; stored: boolean },
   reuse?: () => void,
   chat?: Conversation,
@@ -50,7 +50,7 @@ function bubble(
 ) {
   return (
     <div key={id} className={user ? "lumi-row lumi-user" : "lumi-row"}>
-      {user ? undefined : <LumiSprite compact still={!animate} />}
+      {user ? undefined : <LumiSprite compact still={!listening} listening={listening} />}
       <div className="lumi-bubble" id={id} tabIndex={chat ? 0 : undefined}
         onContextMenu={chat ? (event) => { chat.openMenu(index, event.clientX, event.clientY); focus("lumi-reaction-0"); return true; } : undefined}
         onKeyDown={chat ? (event) => {
@@ -334,6 +334,7 @@ export function Chat(props: {
     }
     return index;
   }
+  const listening = () => chat.draft.value.length > 0 || chat.recording.value;
   const waiting = () => chat.pending.value || chat.picking.value;
   const mode = props.inheritTheme ? "system" : chat.mode.value;
   return (
@@ -386,19 +387,19 @@ export function Chat(props: {
               {text("earlier")}
             </button>
           ) : (
-            bubble(text("greeting"), false, "welcome", !waiting() && latestReply() < 0)
+            bubble(text("greeting"), false, "welcome", !waiting() && latestReply() < 0 ? listening : undefined)
           )}
           {chat.messages.value.map((item, index) =>
             item.deleted ? undefined : bubble(
               item.content,
               item.role === "user",
               "m" + (index + chat.first.value),
-              !waiting() && index === latestReply(),
+              !waiting() && index === latestReply() ? listening : undefined,
               item.image,
               () => chat.reuse(index), chat, index, item.reaction, item.voice
             )
           )}
-          {waiting() ? bubble("…", false, "thinking", true) : undefined}
+          {waiting() ? bubble("…", false, "thinking", listening) : undefined}
         </div>
         {command ? (
           <div className="lumi-commands">

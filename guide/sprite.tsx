@@ -4,6 +4,7 @@ import { Canvas } from "ziran/three/fiber";
 import { readSystemTheme } from "ziran/theme/system";
 
 const chatClock = signal(0);
+const attention = signal(0);
 const guideClock = signal(0);
 const cocoa = "#743b16";
 const honey = "#e69624";
@@ -34,18 +35,43 @@ function oval(
   );
 }
 
+// Close quickly, then open more slowly. A short second blink occasionally
+// follows a glance. The eyes lead the head into each turn.
 function eyelids(t: number) {
-  const phase = t % 10;
-  const age = Math.min(Math.abs(phase - 2.3), Math.abs(phase - 6.85));
-  return age > 0.16 ? 1 : 0.55 - 0.45 * Math.cos((age * Math.PI) / 0.16);
+  const phase = t % 18;
+  const at =
+    phase < 4
+      ? 2.3
+      : phase < 7
+        ? 6.5
+        : phase < 10
+          ? 7.15
+          : phase < 14
+            ? 11.8
+            : 16.3;
+  const age = phase - at;
+  const progress = Math.min(1, Math.abs(age) / (age < 0 ? 0.11 : 0.19));
+  return 0.55 - 0.45 * Math.cos(progress * Math.PI);
 }
 
-function side(s: number, time: () => number) {
+function glance(t: number) {
+  const phase = t % 12;
+  const distance = Math.abs(phase - (phase < 6 ? 3.45 : 9.15));
+  const u = Math.min(1, Math.max(0, (distance - 0.54) / 0.62));
+  return (phase < 6 ? -1 : 0.68) * (1 - u * u * (3 - 2 * u));
+}
+
+function side(s: number, time: () => number, look: () => number) {
   return (
     <group>
       <group
         position={[s * 0.31, 0.63, 0]}
-        rotation={[0, 0, s * 0.09 * Math.sin(2.7 * time() + s)]}
+        rotation={[
+          0,
+          0,
+          s * 0.075 * Math.sin(2.45 * time() - 0.8 + s * 0.3) +
+            0.045 * Math.sin(4.2 * time()),
+        ]}
       >
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
           const angle = ((i + 0.5) * Math.PI) / 8;
@@ -78,7 +104,11 @@ function side(s: number, time: () => number) {
         )}
       </group>
       <group
-        position={[s * 0.313, 0.025, 0.655]}
+        position={[
+          s * 0.313 + 0.032 * glance(time()),
+          0.025 - 0.038 * look(),
+          0.655,
+        ]}
         rotation={[0, s * 0.31, 0]}
         scale={[1, eyelids(time()), 1]}
       >
@@ -86,20 +116,30 @@ function side(s: number, time: () => number) {
         {oval("#fffdf3", -0.035, 0.064, 0.075, 0.046, 0.046, 0.025, 0, true)}
         {oval("#ffcf70", 0.052, -0.064, 0.073, 0.021, 0.021, 0.013, 0, true)}
       </group>
-      {oval(cocoa, s * 0.36, 0.29, 0.604, 0.092, 0.025, 0.024, -s * 0.21)}
+      {oval(
+        cocoa,
+        s * 0.36,
+        0.29 + 0.032 * look(),
+        0.604,
+        0.092,
+        0.025,
+        0.024,
+        -s * 0.21,
+      )}
       {oval("#ff915b", s * 0.494, -0.118, 0.607, 0.103, 0.064, 0.046)}
     </group>
   );
 }
 
 function wing(s: number, time: () => number) {
+  const beat = () => time() * 12 + 0.8 * Math.sin(time() * 2.45) + 0.1 * s;
   return (
     <group
       position={[s * 0.25, -0.27, -0.33]}
       rotation={[
         0,
-        s * (0.27 + 0.55 * Math.sin(time() * 11)),
-        s * 0.09 * Math.cos(time() * 11),
+        s * (0.27 + 0.55 * Math.sin(beat())),
+        s * 0.09 * Math.cos(beat()),
       ]}
     >
       {oval("#a7d6e6", s * 0.59, 0.06, 0, 0.59, 0.203, 0.089, s * 0.17)}
@@ -112,6 +152,7 @@ function wing(s: number, time: () => number) {
 export function LumiSprite(props: {
   compact?: boolean;
   still?: boolean;
+  listening?: () => boolean;
   pose?: number;
   size?: number;
 }): Element {
@@ -126,8 +167,16 @@ export function LumiSprite(props: {
   const system = fixed ? undefined : readSystemTheme();
   const reduced = system?.state === "ready" && system.theme.reducedMotion;
   const time = () => (fixed || reduced ? props.pose || 0 : clock.value);
+  const look = () =>
+    props.listening && !fixed && !reduced ? attention.value : 0;
   function advance(ms: number): false | { scene: true } {
     if (fixed || reduced || ms - clock.value * 1000 < 40) return false;
+    if (props.listening) {
+      const elapsed = Math.min(80, ms - clock.value * 1000);
+      const target = props.listening() ? 1 : 0;
+      attention.value +=
+        ((target - attention.value) * elapsed) / (150 + elapsed);
+    }
     clock.value = ms / 1000;
     return { scene: true };
   }
@@ -154,16 +203,25 @@ export function LumiSprite(props: {
           color="#fff4bb"
         />
         <group
-          position={[0, 0.075 * Math.sin(time() * 2.7), 0]}
+          position={[
+            0.038 * Math.sin(time() * 1.3),
+            0.058 * Math.sin(time() * 2.45) + 0.022 * Math.sin(time() * 3.83),
+            0,
+          ]}
           rotation={[
             0,
-            0.28 + 0.16 * Math.sin(time() * 1.55),
-            -0.13 + 0.063 * Math.sin(time() * 2.7 - 0.6),
+            0.26 +
+              0.077 * Math.sin(time() * 1.38) +
+              0.09 * glance(time() - 0.3),
+            -0.13 + 0.048 * Math.sin(time() * 2.45 - 0.6),
           ]}
         >
           {wing(-1, time)}
           {wing(1, time)}
-          <group position={[-0.2, -0.65, -0.05]} rotation={[0.32, 0, -0.53]}>
+          <group
+            position={[-0.2, -0.65, -0.05]}
+            rotation={[0.32, 0, -0.53 + 0.084 * Math.sin(time() * 2.45 - 1.1)]}
+          >
             {oval(cocoa, -0.16, -0.48, 0, 0.105, 0.242, 0.116, -0.13)}
             {oval(cocoa, 0.16, -0.48, 0, 0.105, 0.242, 0.116, 0.13)}
             {oval(honey, 0, 0, 0, 0.5, 0.574, 0.435)}
@@ -173,7 +231,11 @@ export function LumiSprite(props: {
           {oval(cocoa, -0.43, -0.492, 0.405, 0.248, 0.115, 0.13, -0.43)}
           <group
             position={[0.376, -0.441, 0.425]}
-            rotation={[0, 0, 0.44 + 0.23 * Math.sin(2.7 * time() + 0.8)]}
+            rotation={[
+              0,
+              0,
+              0.42 + 0.09 * Math.sin(2.45 * time() + 0.8) - 0.19 * look(),
+            ]}
           >
             {oval(cocoa, 0.255, 0, 0, 0.35, 0.121, 0.134)}
             {oval(cocoa, 0.497, 0.086, 0, 0.074, 0.095, 0.085)}
@@ -181,17 +243,17 @@ export function LumiSprite(props: {
           <group
             position={[0.08, 0.212, 0]}
             rotation={[
-              0.055 * Math.sin(2.7 * time() + 0.4),
-              0.13 * Math.sin(1.55 * time()),
-              0.085 * Math.cos(1.55 * time()),
+              0.042 * Math.sin(2.45 * time() + 0.4) + 0.21 * look(),
+              0.19 * glance(time() - 0.15),
+              0.065 * Math.cos(1.55 * time()) + 0.086 * look(),
             ]}
           >
             {oval("#c48225", 0, 0, 0, 0.849, 0.703, 0.604)}
             {oval(cream, -0.251, -0.066, 0.321, 0.487, 0.506, 0.35)}
             {oval(cream, 0.251, -0.066, 0.321, 0.487, 0.506, 0.35)}
             {oval(cream, 0, -0.175, 0.327, 0.682, 0.442, 0.36)}
-            {side(-1, time)}
-            {side(1, time)}
+            {side(-1, time, look)}
+            {side(1, time, look)}
             <mesh position={[0, -0.126, 0.685]} scale={[0.152, 0.16, 0.042]}>
               <sphereGeometry
                 args={[1, 20, 8, 0, 2 * Math.PI, Math.PI / 2, Math.PI / 2]}

@@ -74,7 +74,7 @@ The host's title label names the dialog for assistive technology. The decorative
 character in `guide/sprite.tsx` shares one local Ziran Three model with chat.
 The guide reserves 72 × 59 logical pixels and chat reserves 37 × 31. A scene-only
 frame callback moves the wings, head, antennae and eyes at up to 25 updates per
-second. Older replies hold their pose. System reduced motion also holds the
+second. Only a boolean indicating a draft or recording drives the eased downward glance. Older replies hold their pose. System reduced motion also holds the
 current reply and guide still. No model download or host callback is needed.
 
 Run `../../ziran/ziran/ziran run portrait.test.tsx` to inspect the idle, blink
