@@ -1,7 +1,8 @@
 import { isAnthropic } from "./provider";
 import { bounds, focus, viewport } from "ziran";
 import { Snackbar } from "ziran/mui/snackbar";
-import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
+import { Dialog, DialogBody } from "ziran/ui/dialog";
+import { languageDirections } from "ziran/i18n/languages";
 import { Popover } from "ziran/ui/popover";
 import { reactions } from "./session";
 import type { Conversation } from "./session";
@@ -40,6 +41,7 @@ function bubble(
   content: string,
   user: boolean,
   id: string,
+  rtl: boolean,
   listening?: () => boolean,
   image?: { name: string; size: number; stored: boolean },
   reuse?: () => void,
@@ -51,6 +53,11 @@ function bubble(
   return (
     <div key={id} className={user ? "lumi-row lumi-user" : "lumi-row"}>
       {user ? undefined : <LumiSprite compact still={!listening} listening={listening} />}
+      {user ? undefined : (
+        <svg className="lumi-pointer" width={10} height={18} viewBox="0 0 10 18" aria-hidden={true}>
+          <path d={rtl ? "M0 0L10 9L0 18Z" : "M10 0L0 9L10 18Z"} fill="currentColor" />
+        </svg>
+      )}
       <div className="lumi-bubble" id={id} tabIndex={chat ? 0 : undefined}
         onContextMenu={chat ? (event) => { chat.openMenu(index, event.clientX, event.clientY); focus("lumi-reaction-0"); return true; } : undefined}
         onKeyDown={chat ? (event) => {
@@ -289,7 +296,7 @@ function ConnectionDialog(props: { chat: Conversation }) {
     >
       <h2>{title()}</h2>
       <DialogBody>{connection(chat)}</DialogBody>
-      <DialogActions>
+      <div className="lumi-connection-actions">
         <button id="lumi-connection-later" className="mui-outlined" onClick={chat.later}>
           {text(chat.online.value ? "agreement_withdraw" : "agreement_later")}
         </button>
@@ -304,7 +311,7 @@ function ConnectionDialog(props: { chat: Conversation }) {
             )}
           </button>
         )}
-      </DialogActions>
+      </div>
     </Dialog>
   );
 }
@@ -316,6 +323,7 @@ export function Chat(props: {
   inheritTheme?: boolean;
 }) {
   const chat = props.session;
+  const rtl = languageDirections[props.locale] === "rtl";
   chat.select(props.locale);
   const text = chat.word;
   const busy = chat.pending.value || chat.picking.value || chat.recording.value || chat.transcribing.value;
@@ -387,19 +395,20 @@ export function Chat(props: {
               {text("earlier")}
             </button>
           ) : (
-            bubble(text("greeting"), false, "welcome", !waiting() && latestReply() < 0 ? listening : undefined)
+            bubble(text("greeting"), false, "welcome", rtl, !waiting() && latestReply() < 0 ? listening : undefined)
           )}
           {chat.messages.value.map((item, index) =>
             item.deleted ? undefined : bubble(
               item.content,
               item.role === "user",
               "m" + (index + chat.first.value),
+              rtl,
               !waiting() && index === latestReply() ? listening : undefined,
               item.image,
               () => chat.reuse(index), chat, index, item.reaction, item.voice
             )
           )}
-          {waiting() ? bubble("…", false, "thinking", listening) : undefined}
+          {waiting() ? bubble("…", false, "thinking", rtl, listening) : undefined}
         </div>
         {command ? (
           <div className="lumi-commands">

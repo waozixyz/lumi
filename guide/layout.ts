@@ -45,6 +45,10 @@ export function spotlightRegion(
   const below = height - 12 - belowTop,
     above = focus.y - 24;
   if (topLeft) {
+    // In short landscape the guide can sit beside the carousel arrow.
+    if (focus.x >= panelWidth + 24) {
+      return { x: 12, width: panelWidth, top: 12, height: height - 24, below: false };
+    }
     const useBelow = above < 120 && below > above;
     return {
       x: 12,

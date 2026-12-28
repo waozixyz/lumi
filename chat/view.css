@@ -119,6 +119,20 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  padding: 0 12px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.lumi-connection-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lumi-connection-actions button {
+  width: 100%;
+  min-height: 44px;
+  text-transform: none;
 }
 .lumi-agreement {
   display: flex;
@@ -150,16 +164,21 @@
   gap: 10px;
 }
 .lumi-history .lumi-row {
-  gap: 8px;
+  --lumi-reply: color-mix(in srgb, var(--mui-text) 10%, var(--mui-background));
   flex-shrink: 0;
   margin-right: 22px;
+}
+.lumi-row .lumi-pointer {
+  flex-shrink: 0;
+  color: var(--lumi-reply);
+  margin: 0 -1px;
 }
 .lumi-row .lumi-bubble {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  background: var(--mui-surface-container);
+  background: var(--lumi-reply);
   border-radius: var(--mui-radius-card);
   padding: 10px 14px 14px;
   gap: 8px;

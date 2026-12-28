@@ -31,6 +31,7 @@ export interface SpotlightProps {
   iconActions?: boolean;
   centerPanel?: () => boolean;
   topLeftPanel?: () => boolean;
+  avoid?: () => string;
   shape?: () => "pill" | "rounded";
 }
 
@@ -49,14 +50,27 @@ export function Spotlight(props: SpotlightProps): Element {
       view().height
     );
   const side = props.mascot ? spotlightSide : 0;
-  const region = () =>
-    spotlightRegion(
+  const region = () => {
+    const area = spotlightRegion(
       focus(),
       view().width,
       view().height,
       side,
       props.topLeftPanel?.() === true
     );
+    const avoid = props.avoid?.();
+    const title = avoid ? bounds(avoid) : undefined;
+    if (!area.below && title && title.y > area.top + 230) {
+      area.height = Math.min(area.height, title.y - area.top - 28);
+    }
+    // Leave the toolbar below a highlighted tab strip unobstructed.
+    if (props.avoid && area.below && area.height >= 278) {
+      area.top += 56;
+      area.height -= 56;
+    }
+    return area;
+  };
+  const offset = () => props.topLeftPanel?.() && region().height >= 180 ? 104 : 0;
   const panelWidth = () => region().width - side;
   const actionWidth = () => (props.iconActions ? 44 : (panelWidth() - 44) / 2);
   const radius = () =>
@@ -128,7 +142,13 @@ export function Spotlight(props: SpotlightProps): Element {
         style={`max-height:${view().height}px`}
         onCancel={props.onClose}
       >
-        <div className="lumi-spotlight-stage" height={view().height}>
+        <svg className="lumi-spotlight-focus" width={view().width} height={view().height} aria-hidden={true}>
+          <rect width={view().width} height={focus().y} fill="#091320" fill-opacity={0.62} />
+          <rect y={focus().y} width={focus().x} height={focus().height} fill="#091320" fill-opacity={0.62} />
+          <rect x={focus().x + focus().width} y={focus().y} width={view().width - focus().x - focus().width} height={focus().height} fill="#091320" fill-opacity={0.62} />
+          <rect y={focus().y + focus().height} width={view().width} height={view().height - focus().y - focus().height} fill="#091320" fill-opacity={0.62} />
+        </svg>
+        <div className="lumi-spotlight-stage" height={view().height} style={`margin-top:-${view().height}px`}>
           <div className="lumi-spotlight-gap" height={region().top} />
           <div
             className={`lumi-spotlight-region${props.topLeftPanel?.() ? "" : props.centerPanel?.() ? " lumi-spotlight-center" : region().below ? "" : " lumi-spotlight-above"}`}
@@ -136,11 +156,12 @@ export function Spotlight(props: SpotlightProps): Element {
             style={`padding-left:${region().x}px`}
           >
             <div className="lumi-spotlight-row" width={region().width}>
-              <div className="lumi-spotlight-mascot" when={!!props.mascot}>
+              <div className="lumi-spotlight-mascot" when={!!props.mascot} style={`margin-top:${2 + offset()}px`}>
                 {props.mascot}
               </div>
               <div
                 className="lumi-spotlight-tail"
+                style={`margin-top:${22 + offset()}px`}
                 when={!!props.mascot}
                 aria-hidden={true}
               >
