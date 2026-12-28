@@ -73,8 +73,9 @@ new owner's guide. The controller imports only the Ziran signal API.
 The host's title label names the dialog for assistive technology. The decorative
 character in `guide/sprite.tsx` shares one local Ziran Three model with chat.
 The face, curved eyelids, smile, irises, antennae and wings use indexed meshes
-from `guide/surfaces.tsx`. The four local maps in `guide/materials` supply the
-velvet, irises and wing veins. The blush is interpolated across the face mesh.
+from `guide/surfaces.tsx`. The three local maps in `guide/materials` supply the
+velvet, honey and wing veins. Each iris uses a vertex gradient and one catchlight.
+The blush is interpolated across the face mesh.
 The arms share mirrored joints rooted in the torso. The elbows lead each
 gesture, followed by a wrist roll and a gentle curl of the fingers.
 The guide reserves 72 × 59 logical pixels and chat reserves 37 × 31. A scene-only

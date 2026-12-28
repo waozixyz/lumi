@@ -1,5 +1,5 @@
 // Build each patch once. A square grid gives the illustrator's maps a front-on
-// projection, including the catchlights, without a pole or seam down the face.
+// projection without a pole or seam down the face.
 type Point = [number, number, number];
 function patch(
   cols: number,
@@ -84,10 +84,20 @@ export const feeler = patch(18, 8, (u: number, v: number): Point => {
   ];
 });
 
-export const iris = patch(10, 10, (u: number, v: number): Point => {
+export const iris = patch(20, 20, (u: number, v: number): Point => {
   const p = disk(u, v);
-  return [0.154 * p[0], 0.188 * p[1], 0.069 * (1 - p[2])];
+  return [0.15 * p[0], 0.17 * p[1], 0.052 * (1 - p[2])];
 });
+
+// A soft teal crescent below a dark pupil. Bake it into the dome once so
+// fine texture detail cannot shimmer as the eyes move at chat size.
+for (let i = 0; i < iris.positions.length; i += 3) {
+  const y = iris.positions[i + 1] / 0.17;
+  const radius2 = 1 - iris.positions[i + 2] / 0.052;
+  const ring = Math.exp(-22 * (radius2 - 0.61) ** 2);
+  const light = ring * (0.5 - 0.5 * y);
+  iris.colors.push(0.009 + 0.012 * light, 0.005 + 0.34 * light, 0.017 + 0.31 * light);
+}
 
 export const lid = patch(12, 2, (u, v) => [
   0.146 * u,

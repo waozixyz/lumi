@@ -6,7 +6,6 @@ import { readSystemTheme } from "ziran/theme/system";
 import { face, feeler, iris, lid, petal, smile, surface } from "./surfaces";
 import creamMap from "./materials/cream.webp";
 import honeyMap from "./materials/honey.webp";
-import irisMap from "./materials/iris.webp";
 import wingMap from "./materials/wing.webp";
 
 const chatClock = signal(0);
@@ -105,8 +104,8 @@ function side(s: number, time: () => number, look: () => number) {
       </group>
       <group
         position={[
-          s * 0.306 + 0.026 * glance(time()),
-          0.012 - 0.038 * look(),
+          s * 0.306 + 0.014 * glance(time()),
+          0.012 - 0.022 * look(),
           0.683,
         ]}
         rotation={[0, s * 0.27, 0]}
@@ -118,12 +117,11 @@ function side(s: number, time: () => number, look: () => number) {
             Math.min(1, 8 * eyelids(time())),
           ]}
         >
-          {oval("#ffffff", -0.053, 0.08, 0.055, 0.038, 0.04, 0.018, 0, true)}
-          {oval("#e0ffff", 0.053, -0.078, 0.054, 0.014, 0.016, 0.012, 0, true)}
-          {oval("#271326", 0, 0.009, -0.015, 0.165, 0.199, 0.052)}
+          {oval("#fffdfa", -0.048, 0.066, 0.044, 0.034, 0.035, 0.013, 0, true)}
+          {oval("#271b28", 0, 0.006, -0.022, 0.159, 0.181, 0.035, 0, true)}
           <mesh sceneImmutable={true}>
             {surface(iris)}
-            <meshBasicMaterial map={irisMap} />
+            <meshBasicMaterial vertexColors={true} />
           </mesh>
         </group>
         <mesh scale={[1, Math.max(0.001, 1 - 3 * eyelids(time())), 1]}>
