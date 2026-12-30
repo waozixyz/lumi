@@ -60,6 +60,8 @@ small_goodbye_phrases|adiós¦adios¦hasta luego
 close|Cerrar
 back|Atrás
 cancel|Cancelar
+agreement_details|Detalles de privacidad
+agreement_summary|Z.ai procesa los mensajes según su política de conservación. Puedes desconectar a Lumi en cualquier momento.
 agreement_intro|Sin conexión, Lumi entiende las peticiones en este dispositivo y no envía nada. En línea, pregunta a un modelo de IA cuando no te entiende por sí misma.
 agreement_sent_title|Qué se envía
 agreement_sent|Tu mensaje y hasta tres mensajes anteriores de este chat, incluidas las respuestas de Lumi. Si conviertes un mensaje de voz en texto, su grabación. No se añaden tus hábitos, tareas, diario ni ajustes.

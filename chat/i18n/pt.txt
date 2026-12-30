@@ -60,6 +60,8 @@ small_goodbye_phrases|tchau¦até logo¦ate logo
 close|Fechar
 back|Voltar
 cancel|Cancelar
+agreement_details|Detalhes de privacidade
+agreement_summary|A Z.ai processa mensagens conforme sua política de retenção. Você pode deixar a Lumi offline a qualquer momento.
 agreement_intro|Offline, a Lumi entende os pedidos neste dispositivo e não envia nada. Online, ela pergunta a um modelo de IA quando não consegue entender você sozinha.
 agreement_sent_title|O que é enviado
 agreement_sent|Sua mensagem e até três mensagens anteriores deste chat, incluindo as respostas da Lumi. Se você converter uma mensagem de voz em texto, a gravação dela. Seus hábitos, tarefas, diário e configurações não são adicionados.

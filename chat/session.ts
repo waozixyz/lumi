@@ -27,6 +27,8 @@ export interface ChatHost {
   ask?: (messages: { role: string; content: string }[]) => Transcription;
   // Account-only disclosure replaces the ordinary message-only agreement.
   accountData?: { version: string; disclosure: (locale: number) => string };
+  // Undefined means the account node has not returned a choice yet.
+  agreement?: { read: () => string | undefined; save: (value: string) => boolean };
   canAsk?: () => boolean;
 }
 
@@ -48,6 +50,7 @@ export function createChat(host: ChatHost): Conversation {
   const draft = signal("");
   const mode = signal("system");
   const settings = signal(false);
+  const details = signal(false);
   const suggestions = signal(false);
   const online = signal(false);
   const custom = signal(false);
@@ -291,10 +294,34 @@ export function createChat(host: ChatHost): Conversation {
     online.value = false;
     token.value = "";
   }
+  let seenChoice: string | undefined;
+  function refreshAgreement() {
+    if (!current() || custom.value || !host.agreement) return false;
+    const choice = host.agreement.read();
+    if (choice === seenChoice) return false;
+    seenChoice = choice;
+    if (choice !== agreed()) {
+      cancelVoice();
+      offline();
+    }
+    online.value = choice === agreed();
+    settings.value = choice !== undefined && choice !== agreed() && choice !== "later";
+    return true;
+  }
+  function remember(value: string) {
+    if (custom.value || !host.agreement) return save("agreement", value);
+    if (!host.agreement.save(value)) {
+      error.value = "failed";
+      return false;
+    }
+    seenChoice = value;
+    return true;
+  }
   function select(language: number) {
     locale = language;
     const owner = host.scope();
     if (owner === scope) {
+      refreshAgreement();
       return;
     }
     closeMenu();
@@ -314,10 +341,12 @@ export function createChat(host: ChatHost): Conversation {
     custom.value = scope
       ? readData<string>(store, key("connection"), "account") === "custom"
       : false;
-    const agreement = scope
-      ? readData<string>(store, key("agreement"), "")
-      : "";
-    settings.value = !!scope && agreement !== agreed() && agreement !== "later";
+    details.value = false;
+    const agreement = scope && !custom.value && host.agreement
+      ? host.agreement.read()
+      : scope ? readData<string>(store, key("agreement"), "") : "";
+    seenChoice = agreement;
+    settings.value = !!scope && agreement !== undefined && agreement !== agreed() && agreement !== "later";
     online.value = !!scope && agreement === agreed() && !custom.value;
     suggestions.value = false;
     mode.value = scope ? readData<string>(store, key("mode"), "system") : "system";
@@ -449,7 +478,7 @@ export function createChat(host: ChatHost): Conversation {
         error.value = "online_unavailable";
         return;
       }
-      if (!save("connection", "account") || !save("agreement", agreed())) return;
+      if (!save("connection", "account") || !remember(agreed())) return;
       settings.value = false;
       error.value = "";
       online.value = true;
@@ -470,7 +499,7 @@ export function createChat(host: ChatHost): Conversation {
       return;
     }
     url.value = address;
-    if (!save("connection", "custom") || !save("agreement", agreed())) return;
+    if (!save("connection", "custom") || !remember(agreed())) return;
     error.value = "";
     settings.value = false;
     online.value = true;
@@ -478,7 +507,7 @@ export function createChat(host: ChatHost): Conversation {
   function later() {
     offline();
     error.value = "";
-    if (current() && save("agreement", "later")) settings.value = false;
+    if (current() && remember("later")) settings.value = false;
   }
   function reply(text: string) {
     append("assistant", text);
@@ -729,6 +758,8 @@ export function createChat(host: ChatHost): Conversation {
     first,
     mode,
     settings,
+    details,
+    refreshAgreement,
     suggestions,
     online,
     custom,
@@ -788,6 +819,8 @@ export interface Conversation {
   first: Signal<number>;
   mode: Signal<string>;
   settings: Signal<boolean>;
+  details: Signal<boolean>;
+  refreshAgreement: () => boolean;
   suggestions: Signal<boolean>;
   online: Signal<boolean>;
   custom: Signal<boolean>;

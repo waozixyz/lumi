@@ -224,3 +224,31 @@ test("local account tools require fresh consent and respect withdrawal", () => {
   chat.custom.value = true;
   assert.equal(chat.word("agreement_sent"), "agreement_sent");
 });
+
+test("account decisions arrive without a repeat prompt and withdrawal stops online use", () => {
+  const f = fixture();
+  let decision;
+  f.host.accountData = { version: "1", disclosure: () => "Saved habits" };
+  f.host.agreement = { read: () => decision, save: value => { decision = value; return true; } };
+  const chat = f.reopen();
+  assert.equal(chat.settings.value, false);
+  assert.equal(chat.online.value, false);
+  chat.draft.value = "keep me";
+  decision = "account-data-1";
+  chat.refreshAgreement();
+  assert.equal(chat.online.value, true);
+  assert.equal(chat.draft.value, "keep me");
+  assert.equal(chat.settings.value, false);
+  decision = "later";
+  chat.refreshAgreement();
+  assert.equal(chat.online.value, false);
+  decision = "account-data-0";
+  chat.refreshAgreement();
+  assert.equal(chat.settings.value, true);
+  chat.connect();
+  assert.equal(decision, "account-data-1");
+  assert.equal(f.reopen().online.value, true);
+  chat.later();
+  assert.equal(decision, "later");
+  assert.equal(f.reopen().online.value, false);
+});

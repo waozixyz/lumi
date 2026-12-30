@@ -60,6 +60,8 @@ small_goodbye_phrases|再见¦拜拜¦晚安¦回头见
 close|关闭
 back|返回
 cancel|取消
+agreement_details|隐私详情
+agreement_summary|Z.ai 按其数据保留政策处理消息。你可以随时将 Lumi 切换到离线模式。
 agreement_intro|离线时，Lumi 在这台设备上理解你的请求，不发送任何内容。在线时，若它自己理解不了，就会询问 AI 模型。
 agreement_sent_title|发送的内容
 agreement_sent|你的消息和此聊天中最多三条之前的消息，包括 Lumi 的回复。如果你把语音消息转成文字，还会发送它的录音。不会附加你的习惯、任务、日记和设置。

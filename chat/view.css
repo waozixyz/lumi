@@ -134,6 +134,13 @@
   min-height: 44px;
   text-transform: none;
 }
+.lumi-connection-actions.wide {
+  flex-direction: row;
+}
+.lumi-connection-actions.wide button {
+  flex: 1;
+  width: auto;
+}
 .lumi-agreement {
   display: flex;
   flex-direction: column;

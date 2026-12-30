@@ -1,5 +1,6 @@
 import { isAnthropic } from "./provider";
 import { bounds, focus, viewport } from "ziran";
+import { Accordion } from "ziran/mui/accordion";
 import { Snackbar } from "ziran/mui/snackbar";
 import { Dialog, DialogBody } from "ziran/ui/dialog";
 import { languageDirections } from "ziran/i18n/languages";
@@ -126,11 +127,21 @@ function connection(chat: Conversation) {
   );
   const terms = (where: string) => (
     <div className="lumi-agreement">
-      <p>{text("agreement_intro")}</p>
-      {part("agreement_sent", "agreement_sent")}
-      {part("agreement_where", where)}
-      {part("agreement_kept", "agreement_kept")}
-      {part("agreement_choice", "agreement_choice")}
+      <p>{text("agreement_sent")}</p>
+      <p>{text(chat.custom.value ? where : "agreement_summary")}</p>
+      <Accordion
+        id="lumi-privacy"
+        label={() => text("agreement_details")}
+        expanded={() => chat.details.value}
+        onChange={(expanded) => { chat.details.value = expanded; }}
+      >
+        <div className="lumi-agreement">
+          <p>{text("agreement_intro")}</p>
+          {chat.custom.value ? undefined : part("agreement_where", where)}
+          {part("agreement_kept", "agreement_kept")}
+          {part("agreement_choice", "agreement_choice")}
+        </div>
+      </Accordion>
     </div>
   );
   if (!chat.custom.value)
@@ -290,13 +301,13 @@ function ConnectionDialog(props: { chat: Conversation }) {
       open={() => chat.settings.value}
       label={title}
       closeLabel={() => text("close")}
-      width={() => Math.min(440, viewport().width - 32)}
+      width={() => Math.min(680, viewport().width - 32)}
       scrollable
       onCancel={close}
     >
       <h2>{title()}</h2>
       <DialogBody>{connection(chat)}</DialogBody>
-      <div className="lumi-connection-actions">
+      <div className={viewport().width >= 660 ? "lumi-connection-actions wide" : "lumi-connection-actions"}>
         <button id="lumi-connection-later" className="mui-outlined" onClick={chat.later}>
           {text(chat.online.value ? "agreement_withdraw" : "agreement_later")}
         </button>

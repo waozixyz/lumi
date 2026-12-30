@@ -60,6 +60,8 @@ small_goodbye_phrases|na shledanou¦dobrou noc¦měj se
 close|Zavřít
 back|Zpět
 cancel|Zrušit
+agreement_details|Podrobnosti o soukromí
+agreement_summary|Z.ai zpracovává zprávy podle svých pravidel uchovávání. Lumi můžete kdykoli přepnout do režimu offline.
 agreement_intro|Offline Lumi rozumí požadavkům přímo v tomto zařízení a nic neodesílá. Online se zeptá modelu AI, když vám sama neporozumí.
 agreement_sent_title|Co se odesílá
 agreement_sent|Vaše zpráva a až tři předchozí zprávy z tohoto chatu včetně odpovědí Lumi. Pokud převedete hlasovou zprávu na text, také její nahrávka. Vaše návyky, úkoly, deník ani nastavení se nepřidávají.

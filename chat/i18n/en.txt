@@ -60,6 +60,8 @@ small_goodbye_phrases|bye¦goodbye¦good night¦see you later
 close|Close
 back|Back
 cancel|Cancel
+agreement_details|Privacy details
+agreement_summary|Z.ai processes messages under its own retention policy. You can switch Lumi offline at any time.
 agreement_intro|Offline, Lumi understands requests on this device and sends nothing. Online, it asks an AI model when it can’t understand you on its own.
 agreement_sent_title|What is sent
 agreement_sent|Your message and up to three earlier messages of this chat, including Lumi’s replies. If you turn a voice message into text, its recording. Your habits, tasks, diary and settings are not added.

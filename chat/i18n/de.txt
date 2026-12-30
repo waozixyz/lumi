@@ -60,6 +60,8 @@ small_goodbye_phrases|tschüss¦auf wiedersehen¦gute nacht¦bis später
 close|Schließen
 back|Zurück
 cancel|Abbrechen
+agreement_details|Datenschutz
+agreement_summary|Z.ai verarbeitet Nachrichten gemäß seiner Aufbewahrungsrichtlinie. Du kannst Lumi jederzeit offline schalten.
 agreement_intro|Offline versteht Lumi Anfragen auf diesem Gerät und sendet nichts. Online fragt Lumi ein KI-Modell, wenn es dich allein nicht versteht.
 agreement_sent_title|Was gesendet wird
 agreement_sent|Deine Nachricht und bis zu drei frühere Nachrichten aus diesem Chat, auch Lumis Antworten. Wenn du eine Sprachnachricht in Text umwandelst, ihre Aufnahme. Deine Gewohnheiten, Aufgaben, dein Tagebuch und deine Einstellungen werden nicht hinzugefügt.

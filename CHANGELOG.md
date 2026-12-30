@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Lumi shows a shorter agreement with expandable privacy details and a wider desktop dialog. Connected apps can remember your choice on your account node.
 - Lumi stays centered beside the tour bubble, highlights controls with a seamless rounded opening and speaks in chat bubbles with a visible pointer.
 - Lumi has a seamless velvet face, soft teal eyes with a single glint, translucent wings and matching arms that gently open and curl their fingers.
 - Lumi glances toward the composer as you type or record and settles back when you finish.
