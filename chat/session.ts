@@ -29,6 +29,7 @@ export interface ChatHost {
   accountData?: { version: string; disclosure: (locale: number) => string };
   // Undefined means the account node has not returned a choice yet.
   agreement?: { read: () => string | undefined; save: (value: string) => boolean };
+  guest?: () => boolean;
   canAsk?: () => boolean;
 }
 
@@ -338,11 +339,10 @@ export function createChat(host: ChatHost): Conversation {
     draft.value = "";
     error.value = "";
     settings.value = false;
-    custom.value = scope
-      ? readData<string>(store, key("connection"), "account") === "custom"
-      : false;
+    custom.value = false;
+    const previousCustom = scope && readData<string>(store, key("connection"), "account") === "custom";
     details.value = false;
-    const agreement = scope && !custom.value && host.agreement
+    const agreement = previousCustom ? "" : scope && host.agreement
       ? host.agreement.read()
       : scope ? readData<string>(store, key("agreement"), "") : "";
     seenChoice = agreement;
@@ -507,7 +507,7 @@ export function createChat(host: ChatHost): Conversation {
   function later() {
     offline();
     error.value = "";
-    if (current() && remember("later")) settings.value = false;
+    if (current() && save("connection", "account") && remember("later")) settings.value = false;
   }
   function reply(text: string) {
     append("assistant", text);
@@ -759,6 +759,7 @@ export function createChat(host: ChatHost): Conversation {
     mode,
     settings,
     details,
+    guest: () => host.guest?.() === true,
     refreshAgreement,
     suggestions,
     online,
@@ -820,6 +821,7 @@ export interface Conversation {
   mode: Signal<string>;
   settings: Signal<boolean>;
   details: Signal<boolean>;
+  guest: () => boolean;
   refreshAgreement: () => boolean;
   suggestions: Signal<boolean>;
   online: Signal<boolean>;

@@ -66,7 +66,7 @@ agreement_intro|오프라인에서는 Lumi가 이 기기에서 요청을 이해�
 agreement_sent_title|보내는 내용
 agreement_sent|내 메시지와 이 채팅의 이전 메시지 최대 3개(Lumi의 답 포함). 음성 메시지를 글자로 바꾸면 그 녹음. 습관, 할 일, 일기, 설정은 추가하지 않아요.
 agreement_where_title|보내는 곳
-agreement_where|Inner Breeze 서버(api.waozi.xyz, Cloudflare 경유)로 보내고, 서버가 Lumi 지침을 덧붙여 메시지를 Z.ai의 GLM 모델에 전달해요. Z.ai는 계정 ID도 내 IP 주소도 받지 않으며, 무엇을 보관할지는 Z.ai의 약관을 따라요. 녹음은 서버에서 글자로 바뀌고 다른 곳으로 전달되지 않아요. 내 서버를 연결했다면 모두 그 서버로 가요.
+agreement_where|Inner Breeze 서버(api.waozi.xyz, Cloudflare 경유)로 보내고, 서버가 Lumi 지침을 덧붙여 메시지를 Z.ai의 GLM 모델에 전달해요. Z.ai는 계정 ID도 내 IP 주소도 받지 않으며, 무엇을 보관할지는 Z.ai의 약관을 따라요. 녹음은 서버에서 글자로 바뀌고 다른 곳으로 전달되지 않아요.
 agreement_where_own|이 기기에서 내가 입력한 서버로 API 키와 첨부한 이미지와 함께 바로 보내요. 무엇을 보관할지는 그 제공자의 약관을 따라요. 키는 저장하지 않아요. 글자로 바꾸는 음성 녹음만 내 계정의 서버로 가요.
 agreement_kept_title|서버가 보관하는 것
 agreement_kept|메시지, 녹음, Lumi의 답은 저장하거나 기록하지 않아요. 하루 요청 횟수를 계정 ID, 날짜와 함께 세고 그 횟수를 보관해요.
@@ -102,5 +102,5 @@ transcribe|텍스트로 변환
 transcribing|텍스트로 변환 중…
 transcribe_failed|변환하지 못했습니다. 녹음은 유지됩니다.
 default_server|계정 서버
-custom_server|사용자 지정 서버 (선택)
-image_provider|이미지에는 사용자 지정 제공업체가 필요합니다.
+guest_usage|로그인할 필요가 없습니다. 이 기기의 게스트 ID로 일일 사용량을 집계합니다.
+image_provider|이미지를 저장하려면 Lumi를 오프라인으로 전환하세요.

@@ -66,7 +66,7 @@ agreement_intro|Hors ligne, Lumi comprend les demandes sur cet appareil et n’e
 agreement_sent_title|Ce qui est envoyé
 agreement_sent|Ton message et jusqu’à trois messages précédents de ce chat, y compris les réponses de Lumi. Si tu convertis un message vocal en texte, son enregistrement. Tes habitudes, tâches, journal et réglages ne sont pas ajoutés.
 agreement_where_title|Où cela va
-agreement_where|Au serveur d’Inner Breeze (api.waozi.xyz, via Cloudflare), qui ajoute les instructions de Lumi et transmet les messages au modèle GLM de Z.ai. Z.ai ne reçoit ni identifiant de compte ni ton adresse IP ; ses propres conditions décident de ce qu’il conserve. Les enregistrements sont convertis en texte sur le serveur et ne sont pas transmis. Si tu as connecté ton propre serveur, tout va là-bas.
+agreement_where|Au serveur d’Inner Breeze (api.waozi.xyz, via Cloudflare), qui ajoute les instructions de Lumi et transmet les messages au modèle GLM de Z.ai. Z.ai ne reçoit ni identifiant de compte ni ton adresse IP ; ses propres conditions décident de ce qu’il conserve. Les enregistrements sont convertis en texte sur le serveur et ne sont pas transmis.
 agreement_where_own|Directement de cet appareil vers le serveur que tu indiques, avec ta clé d’API et l’image que tu joins. Les conditions de ce fournisseur décident de ce qu’il conserve. Ta clé n’est pas enregistrée. Seuls les enregistrements vocaux que tu convertis en texte vont au serveur de ton compte.
 agreement_kept_title|Ce que garde le serveur
 agreement_kept|Il ne stocke ni ne journalise tes messages, tes enregistrements ou les réponses de Lumi. Il compte tes demandes par jour avec ton identifiant de compte et la date, et conserve ces comptes.
@@ -102,5 +102,5 @@ transcribe|Convertir en texte
 transcribing|Conversion en texte…
 transcribe_failed|Transcription impossible. Votre enregistrement est conservé.
 default_server|Serveur du compte
-custom_server|Serveur personnalisé (facultatif)
-image_provider|Les images nécessitent un fournisseur personnalisé.
+guest_usage|Aucune connexion à un compte requise. Un identifiant invité sur cet appareil permet de suivre votre quota quotidien.
+image_provider|Passez Lumi hors ligne pour enregistrer une image.

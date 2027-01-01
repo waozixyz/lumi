@@ -31,6 +31,7 @@ function frame(time: number) {
 const locale = Math.max(0, languageCodes.indexOf(systemLanguage()));
 const chat = createChat({
   scope: () => accountOwner.value || "local",
+  guest: () => !accountOwner.value,
   ask: askLumi,
   canAsk: canUseLumi,
   transcribe: transcribeVoice,

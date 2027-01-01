@@ -1,4 +1,3 @@
-import { isAnthropic } from "./provider";
 import { bounds, focus, viewport } from "ziran";
 import { Accordion } from "ziran/mui/accordion";
 import { Snackbar } from "ziran/mui/snackbar";
@@ -127,8 +126,9 @@ function connection(chat: Conversation) {
   );
   const terms = (where: string) => (
     <div className="lumi-agreement">
+      {chat.guest() ? <p>{text("guest_usage")}</p> : undefined}
       <p>{text("agreement_sent")}</p>
-      <p>{text(chat.custom.value ? where : "agreement_summary")}</p>
+      <p>{text("agreement_summary")}</p>
       <Accordion
         id="lumi-privacy"
         label={() => text("agreement_details")}
@@ -137,127 +137,17 @@ function connection(chat: Conversation) {
       >
         <div className="lumi-agreement">
           <p>{text("agreement_intro")}</p>
-          {chat.custom.value ? undefined : part("agreement_where", where)}
+          {part("agreement_where", where)}
           {part("agreement_kept", "agreement_kept")}
           {part("agreement_choice", "agreement_choice")}
         </div>
       </Accordion>
     </div>
   );
-  if (!chat.custom.value)
-    return (
-      <div className="lumi-settings">
-        {terms("agreement_where")}
-        <button
-          id="lumi-custom-server"
-          className="mui-text"
-          onClick={() => {
-            chat.offline();
-            chat.custom.value = true;
-          }}
-        >
-          {text("custom_server")}
-        </button>
-      </div>
-    );
-  const switchProvider = (value: boolean) => {
-    if (value !== chat.anthropic.value) {
-      chat.resetModels();
-      chat.anthropic.value = value;
-      chat.model.value = "";
-    }
-  };
   return (
     <div className="lumi-settings">
-      <button
-        className="mui-text"
-        onClick={() => {
-          chat.offline();
-          chat.custom.value = false;
-        }}
-      >
-        {text("default_server")}
-      </button>
-      <label>{text("settings_url")}</label>
-      <input
-        type="url"
-        aria-label={text("settings_url")}
-        placeholder="https://"
-        value={chat.url.value}
-        onInput={(value) => {
-          chat.resetModels();
-          chat.token.value = "";
-          chat.model.value = "";
-          chat.url.value = value;
-          switchProvider(isAnthropic(value));
-        }}
-      />
-      <div className="lumi-providers">
-        <button
-          className={chat.anthropic.value ? "mui-outlined" : "mui-tonal"}
-          aria-pressed={!chat.anthropic.value}
-          onClick={() => switchProvider(false)}
-        >
-          OpenAI
-        </button>
-        <button
-          className={chat.anthropic.value ? "mui-tonal" : "mui-outlined"}
-          aria-pressed={chat.anthropic.value}
-          onClick={() => switchProvider(true)}
-        >
-          Anthropic
-        </button>
-      </div>
-      <label>{text("settings_key")}</label>
-      <input
-        type="password"
-        aria-label={text("settings_key")}
-        value={chat.token.value}
-        onInput={(value) => {
-          chat.resetModels();
-          chat.token.value = value;
-        }}
-      />
-      <label>{text("settings_model")}</label>
-      <div className="lumi-model">
-        {chat.models.value.length ? (
-          <select
-            aria-label={text("settings_model")}
-            value={chat.model.value}
-            onChange={(value) => {
-              chat.model.value = value;
-              if (!value) chat.resetModels();
-            }}
-          >
-            <option value="">{text("manual")}</option>
-            {chat.models.value.map((id) => (
-              <option key={id} value={id}>
-                {id}
-              </option>
-            ))}
-          </select>
-        ) : (
-          <input
-            aria-label={text("settings_model")}
-            value={chat.model.value}
-            onInput={(value) => {
-              chat.model.value = value;
-            }}
-          />
-        )}
-        <button
-          className="mui-icon-button"
-          aria-label={text("models")}
-          title={text("models")}
-          disabled={chat.discovering.value || !chat.url.value.trim()}
-          onClick={chat.discover}
-        >
-          {chat.discovering.value
-            ? "…"
-            : icon("M20 4V10H14M4 20V14H10M20 10A8 8 0 0 0 5 8M4 14A8 8 0 0 0 19 16")}
-        </button>
-      </div>
-      {terms("agreement_where_own")}
+      {terms("agreement_where")}
+      {chat.messages.value.length ? (
       <div className="lumi-clear">
         <button
           className="mui-text"
@@ -279,15 +169,16 @@ function connection(chat: Conversation) {
           <span>{sizeLabel(chat.storedBytes.value)}</span>
         ) : undefined}
       </div>
+      ) : undefined}
     </div>
   );
 }
 
-// The online agreement and the provider settings, on top of the conversation.
+// The online agreement, on top of the conversation.
 function ConnectionDialog(props: { chat: Conversation }) {
   const chat = props.chat;
   const text = chat.word;
-  const title = () => text(chat.custom.value ? "settings_connection" : "agreement_title");
+  const title = () => text("agreement_title");
   const close = () => {
     if (chat.online.value) {
       chat.settings.value = false;
@@ -311,15 +202,13 @@ function ConnectionDialog(props: { chat: Conversation }) {
         <button id="lumi-connection-later" className="mui-outlined" onClick={chat.later}>
           {text(chat.online.value ? "agreement_withdraw" : "agreement_later")}
         </button>
-        {chat.online.value && !chat.custom.value ? (
+        {chat.online.value ? (
           <button id="lumi-connection-close" className="mui-filled" onClick={close}>
             {text("close")}
           </button>
         ) : (
           <button id="lumi-connection-agree" className="mui-filled" onClick={chat.connect}>
-            {text(
-              chat.custom.value && !chat.model.value.trim() ? "models" : "agreement_agree"
-            )}
+            {text("agreement_agree")}
           </button>
         )}
       </div>

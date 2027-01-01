@@ -28,9 +28,7 @@ The shared chat supplies these actions in both Lumi and Breeze.
 The compact composer keeps the image picker on the left, with commands and
 emoji beside the send control. JPEG, PNG and
 WebP files up to 5 MiB work offline. Select a saved image to attach it again.
-Only a new send in online mode sends image bytes. Online images go directly in
-the current request. Lumi keeps the name and byte count, without creating a
-remote file. The selected provider controls its own retention. Local attachment
+Images stay on the device. Local attachment
 usage counts the original bytes of saved images and voice clips. Ordinary messages are excluded.
 The microphone records a voice clip up to 60 seconds. Finish to preview, send or
 discard it. Sent clips remain on this device, can be played after reopening, and
@@ -43,20 +41,11 @@ history; a failed conversion keeps the draft for retry. Scope changes cancel
 recording, playback and transcription. No audio goes to the external AI provider.
 Clear history in the wrench menu removes this user's messages and saved attachments.
 
-The first conversation asks whether to use the connected account server. Agree
-to enable online answers, or choose Not now to keep commands offline. The choice
-is remembered for that account. No server URL or API key is required. Hosts
-supply `ask(messages)` and `canAsk()` using their existing account connection;
-owner changes and clearing history cancel outstanding answers. Account-server
-requests include up to twenty recent, undeleted text messages.
-
-Custom server is optional. Enter an OpenAI-compatible or Anthropic Messages base
-URL and an optional key, then select or enter a model. Custom-provider consent
-is remembered, but reconnecting requires an explicit action because keys remain
-in memory only. This path includes the current message and up to three prior
-text messages, and supports image attachments. The account chat endpoint accepts
-text; selecting an online image there keeps the draft and asks for a custom
-image-capable provider. Recognized local commands stay local in either mode.
+Choose Agree and go online for model answers or Not now to keep commands offline.
+Guests use a separate device identity for the daily allowance. Signed-in users
+use their account node. Lumi sends the current text and up to three previous
+messages. Changing users or clearing history cancels outstanding answers.
+Recognized local commands stay local in either mode.
 
 ## Guides
 

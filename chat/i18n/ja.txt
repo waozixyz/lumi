@@ -66,7 +66,7 @@ agreement_intro|オフラインでは、Lumi はこの端末だけでリクエ�
 agreement_sent_title|送信される内容
 agreement_sent|あなたのメッセージと、このチャットの直前のメッセージ最大3件（Lumi の返信を含む）。音声メッセージを文字に変換するときは、その録音。習慣、タスク、日記、設定は追加されません。
 agreement_where_title|送信先
-agreement_where|Inner Breeze のサーバー（api.waozi.xyz、Cloudflare 経由）。サーバーが Lumi への指示を加え、メッセージを Z.ai の GLM モデルに渡します。Z.ai にはアカウント ID もあなたの IP アドレスも渡りません。Z.ai が何を保存するかは Z.ai 自身の規約によります。録音はサーバー上で文字に変換され、他には渡されません。自分のサーバーを接続している場合は、すべてそちらに送信されます。
+agreement_where|Inner Breeze のサーバー（api.waozi.xyz、Cloudflare 経由）。サーバーが Lumi への指示を加え、メッセージを Z.ai の GLM モデルに渡します。Z.ai にはアカウント ID もあなたの IP アドレスも渡りません。Z.ai が何を保存するかは Z.ai 自身の規約によります。録音はサーバー上で文字に変換され、他には渡されません。
 agreement_where_own|この端末から、入力したサーバーへ、API キーと添付した画像とともに直接送信します。何を保存するかはそのプロバイダーの規約によります。キーは保存されません。文字に変換する音声の録音だけが、アカウントのサーバーに送られます。
 agreement_kept_title|サーバーが保存するもの
 agreement_kept|メッセージ、録音、Lumi の回答は保存も記録もしません。1日あたりのリクエスト数をアカウント ID と日付とともに数え、その回数を保存します。
@@ -102,5 +102,5 @@ transcribe|文字に変換
 transcribing|文字に変換中…
 transcribe_failed|文字起こしできませんでした。録音は保持されています。
 default_server|アカウントのサーバー
-custom_server|カスタムサーバー（任意）
-image_provider|画像にはカスタムプロバイダーが必要です。
+guest_usage|ログインは不要です。この端末のゲストIDで1日の利用回数を管理します。
+image_provider|画像を保存するには、Lumi をオフラインにしてください。

@@ -177,7 +177,7 @@ test("account image rejection preserves the draft and attachment", () => {
   assert.equal(f.calls.length, 0);
 });
 
-test("custom providers remain optional and never reopen with an old key", () => {
+test("a previous custom connection never grants consent to use the default service", () => {
   const f = fixture(),
     chat = f.chat;
   chat.custom.value = true;
@@ -187,7 +187,8 @@ test("custom providers remain optional and never reopen with an old key", () => 
   chat.connect();
   assert.equal(chat.online.value, true);
   const reopened = f.reopen();
-  assert.equal(reopened.custom.value, true);
+  assert.equal(reopened.custom.value, false);
+  assert.equal(reopened.settings.value, true);
   assert.equal(reopened.url.value, "https://api.openai.com/v1");
   assert.equal(reopened.model.value, "chosen-model");
   assert.equal(reopened.online.value, false);
