@@ -21,9 +21,10 @@
     }
   },
   "dependencies": {
+    "ziran/assets": "4ad56c2b1acb5caa5717dd92d308a85a4ae99238",
     "ziran/theme": "619bef8c9b5a0378b9e7254708072db79beafa5b",
-    "ziran/three": "d0a82fd5779da773ef3f12ee1127e484b5326444",
-    "ziran/i18n": "7d6377f190078d420e9be8a351447dd75aece63f",
+    "ziran/three": "b9f1b934db26aae608fcf3a80cb45ebcb6cc1e46",
+    "ziran/i18n": "6d61e5b4b01c765e2c3d60218d386d064cbab1ae",
     "ziran/scroll": "6e7829b174b1ab03c72e27979e9f6f2b676b6621",
     "ziran/http": "be4138b26ce110f572856680280cc7430ac21fc7",
     "ziran/files": "20d83ff9b03734d14f689e9776599ab9dafa489c",
